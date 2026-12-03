@@ -1,8 +1,8 @@
 # Human checkpoint
 
-Updated 2026-12-03 by agent:Codex-effect-composition. The owner approved separate grants covering successive parent-relative changes on a shared path. The original canonical SELF counterexample now refuses. Fresh reviewers approved the SELF repair at aa08a2d and the cumulative amendment at 9b8587c with zero material findings.
+Updated 2026-12-03T06:53:28Z by agent:Codex-discovery-r2-attempt4. Discovery attempt 4 submitted `21b94f22315a24bf219d25c6ce61414643dd386b` for independent review. The four previous false passes are refused, and the complete control and real manual run 10 pass. Every required historical profile/case has coverage. No new live sessions or spend were authorized or used. [Controls and replay](EVIDENCE/discovery-attempt-4/README.md).
 
-The discovery issue retains attempt 3, its original base, digest and historical live evidence. Four entries now cite A, B, the scope amendment and the separately approved recovery work. Independent parent-tree inspection found 94 distinct outside effects on 12 files. The native pipeline submitted target 4752a80. Its [independent discovery review](EVIDENCE/EVIDENCE-20261203T035513Z-discovery-peer-round-3.md) returned CHANGES_REQUIRED with one open material finding, R2. The historical run-10 PASS was confirmed. The next task is an offline correction of the discovery evidence classifier. [Operational handoff](HANDOFF.md).
+The scope amendment remains accepted. Attempt 3's original base, target, review and verification receipt are preserved, including its [CHANGES_REQUIRED disposition](EVIDENCE/EVIDENCE-20261203T035513Z-discovery-peer-round-3.md). Order 6 has not started. [Operational handoff](HANDOFF.md).
 
 ## Owner decisions
 

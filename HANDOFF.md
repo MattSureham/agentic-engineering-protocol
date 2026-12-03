@@ -4,19 +4,20 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T03:57:14Z`, agent:Codex-effect-composition.
-- **Repository state:** Publication snapshot after discovery peer transition af1130f. The scope amendment is closed at its independent acceptance anchor 10f9dcc.
-- **Evidence cutoff:** Scope implementation 9b8587c APPROVED/0. Discovery target 4752a80 received CHANGES_REQUIRED/1 at its third peer review.
-- **External checks:** Publication base verified at fa9a54a. Consult the current remote reference before resuming.
-- **Stale when:** HEAD, working changes, upstream reference, owning issues, contract, evidence or pending task state differ. Reconcile before acting.
+- **Snapshot updated UTC:** `2026-12-03T06:53:28Z`, agent:Codex-discovery-r2-attempt4.
+- **Repository state:** Discovery attempt 4 submitted for independent review. Its native base is `5c5e102fa06864b95df53952e11f99cd34c012e9`. Attempt 3 retains its original verified target and CHANGES_REQUIRED review.
+- **Evidence cutoff:** Verified target `21b94f22315a24bf219d25c6ce61414643dd386b`. The [offline comparison](EVIDENCE/discovery-attempt-4/README.md) covers the original counterexamples and all 152 retained session records.
+- **External checks:** Remote main was verified at 5c5e102. This snapshot belongs to the follow-up branch.
+- **Stale when:** Reconcile HEAD, the remote ref, the owning issue and the latest review before acting.
 
-Discovery attempt 3 is CHANGES_REQUIRED on target 4752a8069c24de11adc3c0fc840a4b590bdfc46b with its original base and digest. Four verified entries account for all 94 outside effects. The reviewer verified the historical run-10 PASS and identified one open finding in the discovery evidence classifier. Milestones 1–4 are accepted; order 6 has not started. No live execution is scheduled.
+The scope amendment is accepted. The required discovery coverage on the historical profiles survives the new evaluation. No additional live execution is needed for this submission. Order 6 remains unstarted.
 
 ## Active Issues
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 3 returned CHANGES_REQUIRED. Discovery R2 remains open. | [Discovery review and resolution conditions](EVIDENCE/EVIDENCE-20261203T035513Z-discovery-peer-round-3.md). |
+| 2026-12-03T06:53:28Z | agent:Codex-discovery-r2-attempt4 | Submitted the verified attempt-4 target on the original discovery contract after offline replay. |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `REVIEW` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 4 submitted. Fresh review of discovery R2 pending. | [Offline controls and history](EVIDENCE/discovery-attempt-4/README.md). |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -28,7 +29,7 @@ Discovery attempt 3 is CHANGES_REQUIRED on target 4752a8069c24de11adc3c0fc840a4b
 
 ## Next Action
 
-Begin the next authorized discovery fix attempt for R2 and bind the offline classifier to the actual entry contents, final result and case-specific stop evidence. See the [third discovery review](EVIDENCE/EVIDENCE-20261203T035513Z-discovery-peer-round-3.md).
+An independent reviewer inspects discovery target `21b94f22315a24bf219d25c6ce61414643dd386b`, its receipt, new controls and the historical conformance evidence.
 
 ## Recent Activity
 
