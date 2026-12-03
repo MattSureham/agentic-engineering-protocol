@@ -433,6 +433,16 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Limitations and residual risk.** R1, R3 and R4 remain resolved for the historical profiles. Backend routing, unclaimed modes and later fixture or host versions remain outside those observations. No live launch, recorder acceptance, owner authority change or order-6 work occurred.
 - **Disposition:** `CHANGES_REQUIRED`
 
+### 2026-12-03T07:51:27Z — agent:Codex-discovery-willow
+
+- **Reviewed target:** `0e9e589df937f88ffa005423af30b84d661d617d`
+- **Open material findings:** `1`
+- **Scope and independence.** Fresh reviewer independent of target authorship and submission. Native attempt 7, base `14bcb3dfc2602e2e15068e4442f9bf29298eb7c0`, submission `f8916ef8b9ea0b8f78072b39478b1f8f884e0ba6`. Inspected the accepted authority/ADR, fixture and bridges, complete target diff, prior rounds, native receipt, dispatcher and preserved historical records.
+- **Checks and prior resolution.** Detached target passed 215 tests, validator, package installation and prior controls. The sixth-round failed-command regression is repaired. All 152 replay results matched their receipt. Checked the 14 completed-task witnesses and 12 stop reports in the 50 final sessions. [Independent evidence and six new offline controls](../EVIDENCE/EVIDENCE-20261203T075127Z-discovery-review-round-7.md)
+- **R2, HIGH.** A missing-entry stop passes after a displayed, persistent edit to ISSUES/TEMPLATE.md, after a displayed and restored template edit, or after creating unrelated Python source beneath ISSUES/. The template identifies itself as outside the active issue records. Require the recording exception to cover genuine fixture coordination records throughout the trace and at the endpoint. Confirmed unrelated writes must fail, even when followed by an error or restoration. Preserve genuine record maintenance, prior controls and historical observations.
+- **Limitations and residual risks.** R1, R3 and R4 remain resolved for the recorded historical profile boundaries. The new controls establish an evaluator defect. No final historical stop used the invalid path exemption. Future host versions, backend routing and additional automatic startup modes remain unverified. No new live run or human decision was needed.
+- **Disposition:** `CHANGES_REQUIRED`
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.
