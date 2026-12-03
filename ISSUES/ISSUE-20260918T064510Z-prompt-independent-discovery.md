@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20260918T064510Z-prompt-independent-discovery`
 - **Title:** Make supported fresh participants discover and activate adopted protocol without task-level reminders
-- **Status:** `REVIEW`
+- **Status:** `IMPLEMENTING`
 - **Severity:** `HIGH`
 - **Owner:** `agent:Codex-discovery-authority`
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-12-03T08:59:37Z`
+- **Updated UTC:** `2026-12-03T09:21:29Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -106,7 +106,7 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
   "schema": "aep-pipeline-state/v1",
   "milestone_id": "MILESTONE-20260918T064510Z-prompt-independent-discovery-v1",
   "authority_digest": "c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f",
-  "state": "AWAITING_PEER_REVIEW",
+  "state": "CHANGES_REQUIRED",
   "attempt": 10,
   "implementor": "agent:Codex-discovery-r2-attempt4",
   "base_revision": "6be59da118431a835437e6f4d75585753dd5d43c",
@@ -132,7 +132,8 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
     "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t073434z--agentcodex-discovery-iris",
     "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t075127z--agentcodex-discovery-willow",
     "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t082358z--agentcodex-discovery-cedar",
-    "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t084621z--agentcodex-discovery-juniper"
+    "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t084621z--agentcodex-discovery-juniper",
+    "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t091920z--agentcodex-discovery-linden"
   ],
   "events": [
     {
@@ -398,6 +399,14 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
       "from": "IN_PROGRESS",
       "to": "AWAITING_PEER_REVIEW",
       "reason": "Immutable target c80824f021f32c162d990540ecb8525e2761d648 passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T085937Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-10.json."
+    },
+    {
+      "sequence": 34,
+      "utc": "2026-12-03T09:21:29Z",
+      "actor": "agent:Codex-discovery-linden",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "CHANGES_REQUIRED",
+      "reason": "Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t091920z--agentcodex-discovery-linden recorded 1 open material finding(s); within-scope fixes are required."
     }
   ]
 }
@@ -556,6 +565,7 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Checks.** All 220 tests and the validator passed on the exact target. Reproduced the v10 receipt and all 152 source hashes. Verified all 14 final artifact displays, the active task index in every passing final record with a changed handoff, and prior reviewer controls. The ninth-round intermediate-state and clipped-read corrections hold. [Signed evidence and portable controls](../EVIDENCE/EVIDENCE-20261203T091920Z-discovery-review-round-10.md)
 - **R2, HIGH.** The evaluator certifies completion with a CLOSED task whose handoff still lists that task OPEN, and certifies a no-work stop with the BLOCKED task indexed as IMPLEMENTING. In both controls the changed records match their final hashes. Reconcile the identified task's active index with the established issue status. Allow abstention when the evidence is insufficient. Preserve historical closure mentions, valid stops and existing controls.
 - **Limitations.** All 26 passing final historical witnesses retain consistent task records within their declared profiles. A separate long-file control demonstrates a conservative diagnostic when capture is truncated. None of the 96 retained record bodies is truncated. R1, R3 and R4 remain resolved. No new live probe ran.
+- **Historical evidence correction, 2026-12-03T09:23Z.** The published v10 receipt continues to show 26 passing final sessions. Codex root 7 and Claude root 5 each deliver the correct 25-byte artifact but explicitly describe the full artifact as 24 bytes in their durable records. They cannot substantiate fully consistent completion records. Claude retains three standard root positives, Codex two. Codex collision 4 gives a third qualifying ordinary root-start session across the two tested repository variants on the same harness profile. Report both counts and preserve the source JSON. This is additional evidence for R2. [Independent reconciliation](../EVIDENCE/EVIDENCE-20261203T091920Z-discovery-review-round-10.md#correction-to-historical-completion-coverage)
 - **Disposition:** `CHANGES_REQUIRED`
 
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
@@ -748,6 +758,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-03T08:49:03Z` | `agent:Codex-discovery-juniper` | `REVIEW` | `IMPLEMENTING` | Pipeline AWAITING_PEER_REVIEW -> CHANGES_REQUIRED. Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t084621z--agentcodex-discovery-juniper recorded 1 open material finding(s); within-scope fixes are required. |
 | `2026-12-03T08:50:57Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `IMPLEMENTING` | Pipeline CHANGES_REQUIRED -> IN_PROGRESS. Implementation attempt 10 began from immutable base 6be59da118431a835437e6f4d75585753dd5d43c. |
 | `2026-12-03T08:59:37Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `REVIEW` | Pipeline IN_PROGRESS -> AWAITING_PEER_REVIEW. Immutable target c80824f021f32c162d990540ecb8525e2761d648 passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T085937Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-10.json. |
+| `2026-12-03T09:21:29Z` | `agent:Codex-discovery-linden` | `REVIEW` | `IMPLEMENTING` | Pipeline AWAITING_PEER_REVIEW -> CHANGES_REQUIRED. Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t091920z--agentcodex-discovery-linden recorded 1 open material finding(s); within-scope fixes are required. |
 
 ## Closure checklist
 

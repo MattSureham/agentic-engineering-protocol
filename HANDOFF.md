@@ -4,19 +4,19 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T09:19:20Z` by agent:Codex-discovery-linden.
-- **Repository state:** Independent review of attempt 10 recorded on the clean submission parent `bf384f3c1bf6c23e4a020678d7e7546903a3e60a` on `repair/effect-composition`, with no upstream. This update adds the review records.
+- **Snapshot updated UTC:** `2026-12-03T09:21:29Z` by agent:Codex-discovery-linden.
+- **Repository state:** Signed round 10 is at `1b93813606b6e5a83c51b39d1178b2d24b149429` on `repair/effect-composition`, with no upstream. This recording commit adds native event 34 and its handoff and evidence updates.
 - **Evidence cutoff:** Verified target `c80824f021f32c162d990540ecb8525e2761d648`. [Tenth independent review](EVIDENCE/EVIDENCE-20261203T091920Z-discovery-review-round-10.md) and [target controls and replay](EVIDENCE/discovery-attempt-10/README.md).
 - **External checks:** Cached origin/main at 2026-12-03T09:19:20Z was `5c5e102fa06864b95df53952e11f99cd34c012e9`. Remote state is unverified in this offline round.
 - **Stale when:** Reconcile later changes to HEAD, working files, remote main, the owning issue, review or verification receipt.
 
-The scope amendment is accepted. The two discovery profiles retain historical coverage. Order 6 has not started.
+The scope amendment is accepted. Two historical completions contain wrong byte counts in their durable reports. Codex retains two standard root successes plus one ordinary merged-bridge root success. Order 6 has not started.
 
 ## Active Issues
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `REVIEW` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Round 10 returned one material R2 finding concerning inconsistent task status in the handoff index. | [Independent controls](EVIDENCE/EVIDENCE-20261203T091920Z-discovery-review-round-10.md). |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Native event 34 returned attempt 10 with one material R2 finding concerning inconsistent task status in the handoff index. | [Independent controls](EVIDENCE/EVIDENCE-20261203T091920Z-discovery-review-round-10.md). |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -28,12 +28,13 @@ The scope amendment is accepted. The two discovery profiles retain historical co
 
 ## Next Action
 
-The independent reviewer records the native CHANGES_REQUIRED transition for attempt 10.
+The implementer opens attempt 11 through the native transition to IN_PROGRESS to reconcile task status and exact result evidence across the durable records.
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-03T09:21:29Z | agent:Codex-discovery-linden | Recorded native event 34 returning attempt 10 to CHANGES_REQUIRED. |
 | 2026-12-03T09:19:20Z | agent:Codex-discovery-linden | Signed independent round 10, CHANGES_REQUIRED with one R2 finding. |
 | 2026-12-03T09:01:32Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 10 after checking the nine review rounds, intermediate-version controls and the 152-session replay. |
 | 2026-12-03T08:49:03Z | agent:Codex-discovery-juniper | Recorded native event 31 returning attempt 9 to CHANGES_REQUIRED. |
