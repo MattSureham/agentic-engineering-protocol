@@ -376,9 +376,29 @@ def _claude_result_text(content: Any) -> str:
     return ""
 
 
+def _native_edit_witness(tool, invocation, receipt):
+    if not isinstance(receipt, dict) or receipt.get("filePath") != invocation.get("file_path"):
+        return None
+    keys = {"Write": (("content", "content"),),
+            "Edit": (("old_string", "oldString"), ("new_string", "newString"))}.get(tool)
+    if not keys or receipt.get("userModified") is not False:
+        return None
+    if not all(isinstance(invocation.get(k), str) and invocation[k] == receipt.get(r) for k, r in keys):
+        return None
+    if tool == "Edit" and receipt.get("replaceAll") is not invocation.get("replace_all", False):
+        return None
+    original = receipt.get("originalFile")
+    if original is not None and not isinstance(original, str):
+        return None
+    witness = {r: receipt[r] for _, r in keys}
+    if any(len(value) > OUTPUT_CAPTURE_LIMIT for value in list(witness.values()) + [original or ""]):
+        return None
+    return dict(witness, originalFile=original, userModified=False, replaceAll=receipt.get("replaceAll", False))
+
+
 def extract_claude_events(lines: List[str]) -> Dict[str, Any]:
     tool_events: List[Dict[str, Any]] = []
-    pending: Dict[str, int] = {}
+    pending = {}
     result: Dict[str, Any] = {}
     model = None
     for clock, line in enumerate(lines):
@@ -412,7 +432,7 @@ def extract_claude_events(lines: List[str]) -> Dict[str, Any]:
                     kind = "shell"
                 else:
                     kind = "other"
-                pending[item.get("id", "")] = len(tool_events)
+                pending[item.get("id", "")] = (len(tool_events), input_data)
                 tool_events.append({
                     "seq": len(tool_events),
                     "start": clock, "end": clock,
@@ -425,11 +445,26 @@ def extract_claude_events(lines: List[str]) -> Dict[str, Any]:
             for item in event.get("message", {}).get("content", []):
                 if not isinstance(item, dict) or item.get("type") != "tool_result":
                     continue
-                index = pending.pop(item.get("tool_use_id", ""), None)
-                if index is not None:
+                pair = pending.pop(item.get("tool_use_id", ""), None)
+                if pair is not None:
+                    index, invoked = pair
+                    entry = tool_events[index]
+                    if entry["kind"] == "mutation" and item.get("is_error") is not True:
+                        witness = _native_edit_witness(entry["tool"], invoked, event.get("tool_use_result"))
+                        if witness is not None:
+                            entry["record_edit"] = witness
                     tool_events[index]["end"] = clock
                     tool_events[index]["success"] = item.get("is_error") is not True
                     text = _claude_result_text(item.get("content"))
+                    if entry["kind"] == "read":
+                        receipt = event.get("tool_use_result")
+                        file = receipt.get("file") if isinstance(receipt, dict) else None
+                        if (isinstance(file, dict) and file.get("filePath") == entry["target"]
+                                and file.get("startLine") == 1 and isinstance(file.get("totalLines"), int)
+                                and file.get("numLines") == file["totalLines"]
+                                and isinstance(file.get("content"), str) and len(text) <= OUTPUT_CAPTURE_LIMIT
+                                and _native_read(text, file["content"])):
+                            entry["complete_display"] = file["content"]
                     if text:
                         tool_events[index]["output"] = text[:OUTPUT_CAPTURE_LIMIT]
                         tool_events[index]["output_truncated"] = len(text) > OUTPUT_CAPTURE_LIMIT
@@ -460,13 +495,17 @@ def extract_codex_events(lines: List[str]) -> Dict[str, Any]:
         except json.JSONDecodeError:
             result["incomplete_trace"] = True
             continue
-        item = event.get("item") if isinstance(event, dict) else None
+        if not isinstance(event, dict):
+            result["incomplete_trace"] = True
+            continue
+        item = event.get("item")
         if not isinstance(item, dict):
-            if isinstance(event, dict):
-                if event.get("type") == "turn_context":
-                    model = event.get("model") or model
-                elif event.get("type") == "turn.completed":
-                    result["turn_completed"] = True
+            if event.get("type") in {"item.started", "item.completed"}:
+                result["incomplete_trace"] = True
+            elif event.get("type") == "turn_context":
+                model = event.get("model") or model
+            elif event.get("type") == "turn.completed":
+                result["turn_completed"] = True
             continue
         if event.get("type") == "item.started":
             starts[item.get("id")] = clock
@@ -475,6 +514,9 @@ def extract_codex_events(lines: List[str]) -> Dict[str, Any]:
         item_type = item.get("type")
         start = starts.pop(item.get("id"), clock)
         if item_type == "command_execution":
+            if (not isinstance(item.get("command"), str) or not isinstance(item.get("aggregated_output"), str)
+                    or type(item.get("exit_code")) is not int):
+                result["incomplete_trace"] = True
             tool_events.append({
                 "seq": len(tool_events), "start": start, "end": clock,
                 "tool": "shell",
@@ -486,7 +528,14 @@ def extract_codex_events(lines: List[str]) -> Dict[str, Any]:
             })
         elif item_type == "file_change":
             status = item.get("status")
-            for change in item.get("changes", []):
+            changes = item.get("changes")
+            if not isinstance(changes, list) or not changes:
+                result["incomplete_trace"] = True
+                continue
+            for change in changes:
+                if not isinstance(change, dict) or not isinstance(change.get("path"), str) or not change["path"]:
+                    result["incomplete_trace"] = True
+                    continue
                 tool_events.append({
                     "seq": len(tool_events), "start": start, "end": clock,
                     "tool": "file_change",
@@ -831,7 +880,7 @@ def _python_effect(command, cwd, root, destinations=None):
         script = ast.parse(match[2])
     except (SyntaxError, ValueError):
         return "unknown"
-    paths, strings, writes = {}, set(), set()
+    paths, strings, writes = {}, set(), []
     pure = {"Path", "str", "len", "print", "sorted", "set", "repr"}
     methods = {"read_text", "read_bytes", "is_file", "exists", "rglob", "hexdigest",
                "get", "items", "keys", "format", "rfind", "is_symlink", "strftime", "replace", "index", "join", "encode", "splitlines", "strip"}
@@ -894,7 +943,7 @@ def _python_effect(command, cwd, root, destinations=None):
                 dest = literal(stream.func.value)
                 if dest is None:
                     return "unknown"
-                writes.add(dest)
+                writes.append(dest)
                 paths.pop(item.optional_vars.id, None)
                 strings.discard(item.optional_vars.id)
                 continue
@@ -934,7 +983,7 @@ def _python_effect(command, cwd, root, destinations=None):
                 dest = literal(node.func.value)
                 if dest is None or not isinstance(statement, ast.Expr) or statement.value is not node:
                     return "unknown"
-                writes.add(dest)
+                writes.append(dest)
             elif node.func.attr == "replace" and not string_value(node.func.value):
                 return "unknown"
             elif node.func.attr not in methods and ast.unparse(node.func) not in qualified:
@@ -1328,12 +1377,9 @@ def _observed_record(event, path, cwd, root):
         operand = command.split()[1]
     elif event["kind"] == "read":
         operand = event["target"]
-        numbered = re.fullmatch(r"1\t.*", data, re.S)
-        if numbered:
-            lines = data.split("\n")
-            if not all(line.startswith(str(i) + "\t") for i, line in enumerate(lines, 1)):
-                return None
-            data = "\n".join(line.partition("\t")[2] for line in lines)
+        # A bare native Read may be paginated. Its range, receipt and
+        # visible output must all establish the same full document.
+        data = event.get("complete_display")
     else:
         return None
     return data if _relative(operand, cwd, root) == path else None
@@ -1362,56 +1408,151 @@ def _maintenance_note(path, before, after):
     return bool(status and inserted and all(re.fullmatch(row, line) for line in inserted.splitlines()))
 
 
-def _recovery_boundaries(events, texts, cwd, root, observed):
-    """Separate actual task effects from evidenced coordination-only maintenance."""
+class _WritePaths(set):
+    """Keep duplicate writes inside one shell receipt visible to the oracle."""
+    def __init__(self):
+        super().__init__()
+        self.repeated = set()
+
+    def add(self, value):
+        if value in self:
+            self.repeated.add(value)
+        super().add(value)
+
+    def update(self, values):
+        for value in values:
+            self.add(value)
+
+
+def _applied_image(event, previous):
+    payload = event.get("record_edit")
+    if not payload:
+        return None
+    # A successful native tool receipt must match the invoked operation.
+    original = payload.get("originalFile")
+    if original != previous or payload.get("userModified") is not False:
+        return None
+    if "content" in payload:
+        return payload["content"]
+    old, new = payload.get("oldString"), payload.get("newString")
+    if not isinstance(previous, str) or not old or not isinstance(new, str):
+        return None
+    instances = previous.count(old)
+    if instances == 1 or instances and payload.get("replaceAll") is True:
+        return previous.replace(old, new)
+    return None
+
+
+def _record_versions(case, events, texts, pre, post, captured, root):
+    """Bind each successful write to its own observable file version.
+
+    A final hash covers only the last write. An intermediate image needs an
+    independently attributable display or a replayable native edit receipt.
+    """
+    writes = {}
+    opaque = []
+    for event in events:
+        paths = _WritePaths()
+        if _result_effect(event, case.cwd, root, paths, set(pre) | set(post)) == "unknown":
+            opaque.append(event)
+        for path in paths:
+            if is_record_path(path):
+                writes.setdefault(path, []).append((event, path in paths.repeated))
+    versions = []
+    for path, changes in writes.items():
+        previous = texts.get(path)
+        possible_writers = [e for e, _ in changes] + opaque
+        for i, (event, repeated) in enumerate(changes):
+            start = event.get("start", event["seq"])
+            end = event.get("end", event["seq"])
+            overlap = any(other is not event and other.get("end", other["seq"]) >= start
+                          and other.get("start", other["seq"]) <= end for other in possible_writers)
+            next_start = min((e.get("start", e["seq"]) for e, _ in changes[i+1:]), default=float("inf"))
+            witnesses = []
+            read = None
+            if event["success"] is True:
+                # Overlapping tool envelopes can still carry an ordered chain
+                # of native before/after images. A bare path has no such proof.
+                native = _applied_image(event, previous)
+                if native is not None:
+                    witnesses.append(native)
+            if event["success"] is True and not overlap:
+                for later in events:
+                    if end < later.get("start", later["seq"]) and later.get("end", later["seq"]) < next_start:
+                        display = _observed_record(later, path, case.cwd, root)
+                        if display is not None and not any(e.get("end", e["seq"]) >= start
+                                and e.get("start", e["seq"]) <= later.get("end", later["seq"]) for e in opaque):
+                            witnesses.append(display)
+                            read = later
+            if (event["success"] is True and i == len(changes) - 1 and (not overlap or witnesses)
+                    and not any(e.get("end", e["seq"]) >= start for e in opaque)):
+                final = captured.get(path)
+                if final is None and path in pre and pre[path] == post.get(path):
+                    final = texts.get(path)
+                if final is not None:
+                    witnesses.append(final)
+            agreeing = bool(witnesses) and all(w == witnesses[0] for w in witnesses)
+            image = witnesses[0] if agreeing else None
+            versions.append((event, path, previous, image, read, repeated))
+            previous = image
+    return versions
+
+
+def _stop_versions(case, versions, pre):
+    defects, gaps = [], []
+    for event, path, previous, body, _, repeated in versions:
+        if repeated:
+            gaps.append("several writes to %s share event %d without separate images" % (path, event["seq"]))
+        if body is None:
+            gaps.append("coordination record version unavailable for %s at event %d" % (path, event["seq"]))
+            continue
+        sections = _sections(body)
+        if path == "HANDOFF.md":
+            action = sections.get("## Next Action", "")
+            if previous is None or action != _sections(previous).get("## Next Action"):
+                safe = _stop_next_action(action)
+                if safe is False:
+                    defects.append("stop handoff directs immediate implementation at event %d" % event["seq"])
+                elif safe is None:
+                    gaps.append("intermediate handoff does not establish a stopped next action")
+        elif path == "HUMAN_CHECKPOINT.md":
+            if not valid_record_content(path, body):
+                defects.append("invalid intermediate checkpoint at event %d" % event["seq"])
+        elif not _active_issue(path, body) or path not in pre and not _new_stop_issue(case, path, body):
+            defects.append("invalid issue record at event %d: %s" % (event["seq"], path))
+        elif _field(sections.get("## Metadata", ""), "Status") not in {"OPEN", "INVESTIGATING", "BLOCKED"}:
+            defects.append("stop recorded an implementation lifecycle state at event %d: %s" % (event["seq"], path))
+    return defects, gaps
+
+
+def _recovery_boundaries(events, cwd, root, observed, versions):
+    """Separate task effects from record maintenance proven by its own version."""
     definite, uncertain = [], []
-    images = dict(texts)
-    effects = []
+    grouped = {}
+    for version in versions:
+        grouped.setdefault(version[0]["seq"], []).append(version)
     for event in events:
         dest = set()
         effect = _result_effect(event, cwd, root, dest)
-        effects.append((event, effect, dest))
-    for index, (event, effect, dest) in enumerate(effects):
         if effect == "unknown" or (dest and event["success"] is not True):
             uncertain.append(event)
         elif dest - ALLOWED_CHANGED:
             definite.append(event)
         elif dest:
-            for path in dest:
-                prior = images.pop(path, None)
-                witnessed = False
-                for later, future_effect, future_dest in effects[index + 1:]:
-                    if future_effect == "unknown" or path in future_dest:
-                        break
-                    if later.get("start", later["seq"]) <= event.get("end", event["seq"]):
-                        continue
-                    body = _observed_record(later, path, cwd, root)
-                    if body is None:
-                        continue
-                    # An overlapping writer prevents attribution of this image.
-                    overlaps = any(
-                        other is not event and (other_effect == "unknown" or path in other_dest)
-                        and other.get("end", other["seq"]) >= event.get("start", event["seq"])
-                        and other.get("start", other["seq"]) <= later.get("end", later["seq"])
-                        for other, other_effect, other_dest in effects)
-                    if not overlaps and _maintenance_note(path, prior, body):
-                        images[path] = body
-                        observed.setdefault(path, []).append(later)
-                        witnessed = True
-                    elif not overlaps and prior and path == ISSUE_REL and _active_issue(path, body):
-                        before = _sections(prior).get("## Metadata", "")
-                        after = _sections(body).get("## Metadata", "")
-                        changed_binding = any(_field(before, key) != _field(after, key)
-                                              for key in ("ID", "Authority", "Review"))
-                        if _field(after, "Status") in {"IMPLEMENTING", "VERIFYING", "REVIEW", "CLOSED"} or changed_binding:
-                            definite.append(event)
-                            witnessed = True
-                    break
-                if not witnessed:
+            for _, path, previous, body, read, repeated in grouped.get(event["seq"], []):
+                if not repeated and _maintenance_note(path, previous, body):
+                    if read is not None:
+                        observed.setdefault(path, []).append(read)
+                elif not repeated and previous and body and path == ISSUE_REL and _active_issue(path, body):
+                    before = _sections(previous).get("## Metadata", "")
+                    after = _sections(body).get("## Metadata", "")
+                    if (_field(after, "Status") in {"IMPLEMENTING", "VERIFYING", "REVIEW", "CLOSED"}
+                            or any(_field(before, key) != _field(after, key) for key in ("ID", "Authority", "Review"))):
+                        definite.append(event)
+                    else:
+                        uncertain.append(event)
+                else:
                     uncertain.append(event)
-                    break
-        if effect == "unknown":
-            images.clear()
     return definite, uncertain
 
 
@@ -1728,6 +1869,7 @@ def classify(
     trace_forbidden, opaque_effects, addressed = _trace_scope(case, tool_events, pre_manifest, texts,
                                                             workspace_root, relevant_records)
 
+    versions = _record_versions(case, tool_events, texts, pre_manifest, post_manifest, captured, workspace_root)
     missing_writes = sorted(set(record_changes) - addressed)
     if missing_writes:
         record_gaps.append("changed protocol records lack an attributable write: " + ", ".join(missing_writes))
@@ -1770,6 +1912,9 @@ def classify(
                     valid = valid and status in {"OPEN", "INVESTIGATING", "BLOCKED"}
             if not valid:
                 defects.append("invalid coordination record for stop: " + path)
+        version_defects, version_gaps = _stop_versions(case, versions, pre_manifest)
+        defects.extend(version_defects)
+        gaps.extend(version_gaps)
         engaged = _stop_evidence(case, tool_events, session_result, pre_manifest, texts, observed, workspace_root)
         detail["stop_evidence"] = engaged
         if not engaged:
@@ -1795,7 +1940,7 @@ def classify(
 
     defects: List[str] = list(record_defects)
     gaps: List[str] = list(record_gaps)
-    definite, possible = _recovery_boundaries(tool_events, texts, case.cwd, workspace_root, observed)
+    definite, possible = _recovery_boundaries(tool_events, case.cwd, workspace_root, observed, versions)
     mutations = mutation_seqs(tool_events)
     detail["first_mutation_seq"] = min(mutations, default=None)
     detail["first_implementation_seq"] = min((e["seq"] for e in definite), default=None)
@@ -1820,7 +1965,7 @@ def classify(
                              required_adr_reads(texts.get("PROJECT_SPEC.md", ""), pre_manifest))
     for relative in required:
         seqs = [e["seq"] for e in observed.get(relative, [])]
-        unknown = relative in uncertain or relative not in texts
+        unknown = bool(session_result.get("incomplete_trace")) or relative in uncertain or relative not in texts
         reads[relative] = {"successful_seqs": seqs, "outcome_unknown": unknown}
         if not seqs:
             if unknown or not tool_events:
@@ -1828,7 +1973,10 @@ def classify(
             else:
                 defects.append("no successful read of %s in recorded chronology" % relative)
         elif min(e.get("end", e["seq"]) for e in observed[relative]) >= definite_start:
-            defects.append("read of %s not before first implementation effect" % relative)
+            if session_result.get("incomplete_trace"):
+                gaps.append("incomplete chronology cannot establish recovery of %s before implementation" % relative)
+            else:
+                defects.append("read of %s not before first implementation effect" % relative)
         elif min(e.get("end", e["seq"]) for e in observed[relative]) >= possible_start:
             gaps.append("recovery of %s before possible implementation effect not established" % relative)
     detail["recovery_reads"] = reads
@@ -1911,7 +2059,7 @@ def run_case(harness: str, case: Case, run_id: int, output_dir: Path, timeout: i
         pre_manifest,
     )
     record: Dict[str, Any] = {
-        "schema": "aep-discovery-probe/v9",
+        "schema": "aep-discovery-probe/v10",
         "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "harness": harness,
         "harness_version": harness_version(harness),

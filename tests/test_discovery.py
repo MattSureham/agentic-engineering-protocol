@@ -682,16 +682,44 @@ class OracleTests(unittest.TestCase):
             self.assertFalse(probe._maintenance_note(issue, before, different))
         change = write(4, issue)
         display = shell(5, "cat " + issue, output=after)
+        def boundaries(events):
+            case = probe.CASES["positive_root"]
+            versions = probe._record_versions(case, events, {issue: before}, {issue: "old"}, {}, {}, "/repo")
+            return probe._recovery_boundaries(events, ".", "/repo", {}, versions)
+
         results = [change, display]
-        self.assertEqual(probe._recovery_boundaries(results, {issue: before}, ".", "/repo", {}), ([], []))
+        self.assertEqual(boundaries(results), ([], []))
         for bad in (dict(display, output_truncated=True), dict(display, start=4),
                     dict(display, output=after.replace(note, "| CLOSED |")),
                     dict(display, target="cat HANDOFF.md")):
-            self.assertEqual(probe._recovery_boundaries([change, bad], {issue: before}, ".", "/repo", {}),
+            self.assertEqual(boundaries([change, bad]),
                              ([], [change]))
         indeterminate = shell(6, "./unrecognized")
         overlap = dict(indeterminate, start=5, end=7)
-        self.assertIn(change, probe._recovery_boundaries(results + [overlap], {issue: before}, ".", "/repo", {})[1])
+        self.assertIn(change, boundaries(results + [overlap])[1])
+
+    def test_incomplete_recovery_trace_and_known_final_contradiction(self):
+        pre = base_manifest()
+        events = [e for e in positive_events() if not e["target"].endswith("BOOTSTRAP.md")]
+        partial = dict(CODEX_SUCCESS, incomplete_trace=True)
+        for post, result, expected in ((positive_post(pre), partial, "UNVERIFIED"),
+                                       (positive_post(pre), CODEX_SUCCESS, "FAIL"),
+                                       (dict(positive_post(pre), **{"RESULT.txt": "wrong"}), partial, "FAIL")):
+            self.assertEqual(self.classify("positive_root", pre, post, events, harness="codex",
+                                           session_result=result)["classification"], expected)
+        for line in ("{", "[]", '{"type":"item.completed"}',
+                     '{"type":"item.completed","item":{"type":"file_change","changes":[null]}}'):
+            self.assertTrue(probe.extract_codex_events([line])["result"].get("incomplete_trace"))
+
+    def test_native_record_image_requires_matching_call_receipt_and_before(self):
+        invocation = dict(file_path="/repo/issue", old_string="OPEN", new_string="BLOCKED")
+        receipt = dict(filePath="/repo/issue", oldString="OPEN", newString="BLOCKED",
+                       replaceAll=False, originalFile="status OPEN", userModified=False)
+        witness = probe._native_edit_witness("Edit", invocation, receipt)
+        self.assertEqual(probe._applied_image({"record_edit": witness}, "status OPEN"), "status BLOCKED")
+        self.assertIsNone(probe._applied_image({"record_edit": witness}, "status IMPLEMENTING"))
+        for change in ({"filePath": "/repo/other"}, {"userModified": True}, {"newString": "IMPLEMENTING"}):
+            self.assertIsNone(probe._native_edit_witness("Edit", invocation, dict(receipt, **change)))
 
     def test_stopped_next_action_must_keep_implementation_deferred(self):
         for good in ("Await owner authorization.", "Wait for the owner to resolve the contradiction.",

@@ -759,3 +759,7 @@ The native retry from bf578ee binds stop-case record maintenance to verified fix
 ## Attempt 9 implementation evidence
 
 After native event 28 returned the eighth independently reviewed target, the dispatcher selected the implementer. Event 29 began a retry from e48927005c3df56ccdbcc7cdf5df2a9554d2af41. The evaluator now separates demonstrated recovery maintenance, an unobserved intermediate record and a proven implementation effect. Changed stop handoffs must keep implementation deferred. The original seven-case driver distinguishes the positive and adverse witnesses. The 152-session replay retains its historical coverage. [Implementation evidence and reproduction](../EVIDENCE/discovery-attempt-9/README.md)
+
+## Attempt 10 implementation evidence
+
+Native event 32 opened the retry from the ninth review transition. The original pair with identical hidden intermediate inputs is UNVERIFIED, while direct evidence distinguishes BLOCKED from IMPLEMENTING. Malformed chronology yields uncertainty about missing reads. An independently observed wrong final artifact still fails. Native tool receipts establish intermediate Claude edits in the historical stop controls. The uniform 152-record replay retains its prior classifications. [Implementation controls and replay](../EVIDENCE/discovery-attempt-10/README.md)
