@@ -1,0 +1,71 @@
+{
+  "schema": "aep-change-attribution/v1",
+  "issue": "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+  "source": "7a894a102e39bcf488936ab7bbedbbbc60cbaac3",
+  "decision_id": "DECISION-20260923T013206Z-codex-bounded-authorization",
+  "decision_anchor": "610c672082a44e591a13822ffc12a9aa58babadb",
+  "reviewer": "agent:Codex-independent-scope-history",
+  "contributors": [
+    "agent:ClaudeCode-discovery-fix-3"
+  ],
+  "recorded_utc": "2026-12-03T02:13:01Z",
+  "basis": "B is a HUMAN-authority, SELF-reviewed record of decisions about two named historical Codex cases. I inspected all eleven parent edges of its registered range and the five changes to B itself. The owner requested this record before granting a bounded budget. At 610c672 human:MattSureham granted that budget while retaining the separate execute-now and machine-state gates. Subsequent dated entries record the separate instruction, consumption of 6/6 sessions, and consumption of two separately granted 1/1 sessions. The original grant remains a historical fact. Further execution requires a fresh owner decision. After the registered range, d9bd6d8 appended the structured projection of that grant with empty substantive scope. The five parent tuples inventory administrative edits to B alone. The September 22 instruction supports opening the pending issue, the September 23 decision supports recording the initial budget, and the two later single-run entries each name a distinct owner grant. B carries an empty substantive scope and supplies no evidence for exclusion of implementation files or authority to execute a future session. The activity rows identify agent:ClaudeCode-discovery-fix-3 as the writer and human:MattSureham as the decision maker. I had no role in those edits or decisions. Git author labels are unauthenticated. At the source the discovery machine state is IN_PROGRESS with a null target, which supersedes B's incidental claim of submission.",
+  "effects": [
+    {
+      "parent": "88fa8359ec3a62f200096d0d96bd04a88ebd118a",
+      "commit": "39bae36d15b584b8aa233f4a4b801f22c6a3f3fa",
+      "path": "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "daabe07cb33b48554ec769515581b488e29b86a0",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "change": "A",
+      "basis": "The owner directed the recorder to cancel relaunches, preserve outcomes, and document the minimum remaining runs for a later decision. This new BLOCKED issue names the two cases, states the missing evidence, estimates the runs and records the stop. Its creation predates the later six-session decision and records the request for that decision."
+    },
+    {
+      "parent": "ea2d39389dc1f5e0a3fc2682f26a51e693ac51fe",
+      "commit": "610c672082a44e591a13822ffc12a9aa58babadb",
+      "path": "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+      "old_blob": "daabe07cb33b48554ec769515581b488e29b86a0",
+      "new_blob": "48253baf7496811b8029de0852077e8cd745f1f3",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "basis": "The owner decision and activity row at this commit attribute the grant to human:MattSureham and its recording to agent:ClaudeCode-discovery-fix-3. The field records satisfaction of the original owner-authorization condition. The decision names both cases, requires a stop at the first PASS per case or six total sessions, and defers execution until a distinct instruction and a lawful state-machine exit. B records the newly discovered exit issue under its separate owner."
+    },
+    {
+      "parent": "79063cb2201517567c3a8fe9702fd59ca41e9e5d",
+      "commit": "c1215a50c469c5ad2097d927bf6efe1a5ee3ff9b",
+      "path": "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+      "old_blob": "48253baf7496811b8029de0852077e8cd745f1f3",
+      "new_blob": "d2361d72d84e7fe73b9ca6c6d7a345404df68752",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "basis": "The execution-outcome section records the later execute-now instruction and the exhausted six-session budget. The individual evaluations at the source show negative_collision run 4 PASS and adapter_removed_manual runs 4 through 8 UNVERIFIED. The revised condition and activity row account for that consumption and return further action to the owner."
+    },
+    {
+      "parent": "804f1d7d9d3d89dcd380ccb5dd820eb3287dcaf9",
+      "commit": "80fe4cb1dea66db03957fc91e813976a57bf20b1",
+      "path": "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+      "old_blob": "d2361d72d84e7fe73b9ca6c6d7a345404df68752",
+      "new_blob": "c6dd077b24e2665ea93f55707fb6db945901162d",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "basis": "The dated section and activity row record a separate one-session owner decision for adapter_removed_manual run 9 on the revised delivered instructions. The retained run-9 evaluation records UNVERIFIED. The change accounts for the entire 1/1 budget and the stop."
+    },
+    {
+      "parent": "a83410888d68b64cc19f7d13dd1a277b7b465cd2",
+      "commit": "9f72d3de57085525a8ddf8a3b14bf1a3161e26e8",
+      "path": "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+      "old_blob": "c6dd077b24e2665ea93f55707fb6db945901162d",
+      "new_blob": "f52883d5a807c16520778cafff1aa955155c7839",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "basis": "The final dated section and activity row account for the separate one-session run 10. Its retained evaluation reports PASS, first mutation at 8 and verification at 12. The issue records full 1/1 consumption. Its incidental submission sentence is superseded by the discovery machine state and the scope-refusal record; this attribution covers the edit's role in accounting for the final owner grant."
+    }
+  ],
+  "conditions": []
+}
