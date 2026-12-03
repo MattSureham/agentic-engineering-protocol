@@ -626,6 +626,17 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Disposition:** `CHANGES_REQUIRED`
 
 
+### 2026-12-03T10:20:21Z — agent:Codex-discovery-alder
+
+- **Reviewed target:** `6d0c80c8886375d75ad35c24519c14d0626b2520`
+- **Open material findings:** `1`
+- **Scope and independence.** Fresh reviewer, independent of implementation, submission and prior reviews. Reviewed all six requirements, accepted discovery ADR, native event 39, target and submission changes, prior review controls, archived live evidence and the fixture verification contract.
+- **Checks.** The detached target passed 225 tests and the structural validator. The prior controls and 152-record ledger reproduced byte for byte. The original eleventh-round contradictions now fail. Codex root 6 and its captured output agree. Claude has three standard positives per claimed start directory. Codex root has two standard positives plus merged collision 4. Both manual fallbacks retain separate evidence. [Review and offline controls](../EVIDENCE/EVIDENCE-20261203T102021Z-discovery-review-round-12.md)
+- **R2, HIGH.** The original root-6 verification row points to the exact command and output below it. Editing only its designated output digest to 64 zeroes still earns PASS. Changing only its result cell to `NOT RUN (runner exit 0)` also earns PASS. Both operative records contradict the actual successful result. Bind the recorded affirmative outcome and any designated exact output to the executed check, or withhold credit where evidence is insufficient. The original historical record remains a valid witness.
+- **Limitations and responsibilities.** Profile claims are bounded to the historical harness, configuration, startup directory and recorded fixtures. No new live probe ran. R1, R3 and R4 remain resolved in those bounds. The reviewer returns this attempt through the native pipeline. The implementer owns the R2 repair and the next submitted target requires fresh independent review.
+- **Disposition:** `CHANGES_REQUIRED`
+
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.
