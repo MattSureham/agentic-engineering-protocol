@@ -40,3 +40,17 @@ Criterion 1 counts sessions per supported profile and requires coverage of the c
 On the clean detached target, `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v` reported `Ran 223 tests in 121.034s` and `OK`, exit 0. `python3 -B scripts/validate_protocol.py` returned `PASS structural protocol validation (package_files=10 handoffs=2)`, exit 0. Both base-to-target and target-to-submission Git whitespace checks passed. The independent round-2 probes returned 12 FAIL and seven UNVERIFIED. The package installation portion of its audit passed fresh adoption, existing README preservation, normative collision and existing-file/directory/dangling-link bridge collisions. The executable block from round 3 and the original round 4–10 drivers all exited 0. Round 9 still distinguishes missing from observed entry and intermediate issue states. [Installation checks](discovery-review-round-2/reviewer_audit.py) · [Ninth round](EVIDENCE-20261203T084621Z-discovery-review-round-9.md)
 
 Order 6 remains AUTHORIZED at attempt 0. The existing authority covers the R2 repair and a new independent review of a verified target.
+
+## Native transition
+
+Review commit `ed8f8d8766556f37f0e6ed97dad709fe8712ac3e` persisted this round. I then ran `python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-rowan --to CHANGES_REQUIRED`. Exit 0. The command printed `PASS MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 AWAITING_PEER_REVIEW -> CHANGES_REQUIRED`. A separate subsequent `rg -A7 -B2 '"sequence": 37' ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md` displayed these recorded fields.
+
+```json
+      "sequence": 37,
+      "utc": "2026-12-03T09:49:42Z",
+      "actor": "agent:Codex-discovery-rowan",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "CHANGES_REQUIRED",
+```
+
+The owning issue displays `Status: IMPLEMENTING`. Read-only native dispatch reports `ROLE implementer`, `STATE CHANGES_REQUIRED` and fix attempt 12.
