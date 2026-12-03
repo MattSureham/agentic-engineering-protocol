@@ -7,7 +7,8 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 - **Snapshot updated UTC:** `2026-12-03T07:12:15Z`, agent:Codex-discovery-r2-attempt4.
 - **Repository state:** Follow-up branch, discovery attempt 5 submitted after the fourth independent review returned R2. Its native base is `8359017191757f50f1b170575766b5eda89c0896`.
 - **Evidence cutoff:** Verified target `be75791848eb684f2c61369d00f744ca76f00e70`. All 152 archives and the independent offline controls were evaluated. [Repair and evidence](EVIDENCE/discovery-attempt-5/README.md).
-- **External checks:** Origin main verified at 5c5e102. Reconcile the ref, issue, receipt and latest review on resume.
+- **External checks:** Origin main verified at 5c5e102.
+- **Stale when:** Reconcile changes to HEAD, working files, the remote ref, owning issue, receipt or latest review on resume.
 
 The scope amendment is accepted. Discovery has a complete historical matrix for its two declared profiles. Order 6 remains unstarted.
 
