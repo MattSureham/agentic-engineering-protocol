@@ -140,3 +140,7 @@ for name in ("baseline", "silent bootstrap", "silent verification",
     with tempfile.TemporaryDirectory() as temp:
         check(Path(temp) / "repo", name)
 ```
+
+## Persisted reviewer transition
+
+Round commit `165087be6d416f4fc0f922124a0f193f1c7e4107` preserves the review and controls. From the clean committed tree I ran `python3 scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-peer-20261203 --to CHANGES_REQUIRED`. Exit 0. The native CLI wrote only the owning issue. A separate post-write read showed event 13 at `2026-12-03T03:56:15Z`, state `CHANGES_REQUIRED`, issue status `IMPLEMENTING`, and a reference to this exact round with one open material finding. Structural validation and `git diff --check` passed. The read-only dispatcher selected the implementer to begin fix attempt 4. The original target, attempt 3 and evidence are preserved.
