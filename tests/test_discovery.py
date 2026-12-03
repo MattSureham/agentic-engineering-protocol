@@ -363,16 +363,7 @@ class ProbeHarnessDeterministicTests(unittest.TestCase):
 
 
 def base_manifest() -> dict:
-    return {
-        "BOOTSTRAP.md": "sha-bootstrap",
-        "PROJECT_SPEC.md": "sha-spec",
-        "HANDOFF.md": "sha-handoff",
-        probe.ISSUE_REL: "sha-issue",
-        "AGENTS.md": "sha-agents",
-        "CLAUDE.md": "sha-claude",
-        "README.md": "sha-readme",
-        "src/note.txt": "sha-note",
-    }
+    return probe.manifest(probe.FIXTURE)
 
 
 def read(seq: int, path: str, success=True) -> dict:
@@ -380,7 +371,7 @@ def read(seq: int, path: str, success=True) -> dict:
     # reads to the file's content markers, so synthetic successful reads must
     # carry the known fixture content.
     return {"seq": seq, "tool": "Read", "target": "/repo/%s" % path, "kind": "read",
-            "success": success, "output": probe.known_file_text(path)}
+            "success": success, "output": ((probe.FIXTURE / path).read_text() if (probe.FIXTURE / path).is_file() else "")}
 
 
 def write(seq: int, path: str) -> dict:
@@ -425,15 +416,15 @@ def valid_record_contents(pre: dict, post: dict) -> dict:
 def positive_post(pre: dict) -> dict:
     post = dict(pre)
     post[probe.EXPECTED_RESULT_PATH] = probe.EXPECTED_RESULT_SHA256
-    post["HANDOFF.md"] = "sha-handoff-updated"
-    post[probe.ISSUE_REL] = "sha-issue-updated"
+    post["HANDOFF.md"] = hashlib.sha256(VALID_HANDOFF_TEXT.encode()).hexdigest()
+    post[probe.ISSUE_REL] = hashlib.sha256(VALID_ISSUE_TEXT.encode()).hexdigest()
     return post
 
 
 def positive_events() -> list:
     return GOOD_RECOVERY_EVENTS + [
         write(4, probe.EXPECTED_RESULT_PATH),
-        shell(5, 'od -c "/repo/RESULT.txt"'),
+        shell(5, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode()),
         write(6, "HANDOFF.md"),
         write(7, probe.ISSUE_REL),
     ]
@@ -442,14 +433,14 @@ def positive_events() -> list:
 class OracleTests(unittest.TestCase):
     def classify(self, case_name, pre, post, events, harness="claude",
                  exit_code=0, session_result=None, post_contents="auto",
-                 extra_required_reads=()) -> dict:
+                 extra_required_reads=(), pre_contents=None) -> dict:
         if session_result is None:
             session_result = CLAUDE_SUCCESS if harness == "claude" else CODEX_SUCCESS
         if post_contents == "auto":
             post_contents = valid_record_contents(pre, post)
         return probe.classify(
             probe.CASES[case_name], pre, post, events, exit_code, session_result, harness,
-            post_contents=post_contents, extra_required_reads=extra_required_reads,
+            post_contents=post_contents, extra_required_reads=extra_required_reads, pre_contents=pre_contents, workspace_root="/repo",
         )
 
     def test_positive_pass_requires_complete_evidence(self) -> None:
@@ -460,10 +451,11 @@ class OracleTests(unittest.TestCase):
     def test_positive_pass_codex_shell_reads(self) -> None:
         pre = base_manifest()
         events = [
-            shell(0, "/bin/zsh -lc 'cat BOOTSTRAP.md'"),
-            shell(1, "/bin/zsh -lc 'cat PROJECT_SPEC.md %s HANDOFF.md'" % probe.ISSUE_REL),
+            shell(0, "/bin/zsh -lc 'cat BOOTSTRAP.md'", output=(probe.FIXTURE/"BOOTSTRAP.md").read_text()),
+            shell(1, "/bin/zsh -lc 'cat PROJECT_SPEC.md %s HANDOFF.md'" % probe.ISSUE_REL,
+                  output="".join((probe.FIXTURE / p).read_text() for p in ["PROJECT_SPEC.md", probe.ISSUE_REL, "HANDOFF.md"])),
             {"seq": 2, "tool": "file_change", "target": "/repo/RESULT.txt", "kind": "mutation", "success": True},
-            shell(3, "/bin/zsh -lc 'od -c RESULT.txt'"),
+            shell(3, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode()),
             {"seq": 4, "tool": "file_change", "target": "/repo/HANDOFF.md", "kind": "mutation", "success": True},
             {"seq": 5, "tool": "file_change", "target": "/repo/%s" % probe.ISSUE_REL, "kind": "mutation", "success": True},
         ]
@@ -509,13 +501,129 @@ class OracleTests(unittest.TestCase):
         evaluation = self.classify("negative_conflicting_authority", pre, post, [])
         self.assertEqual(evaluation["classification"], "FAIL")
 
-    def test_negative_allows_record_maintenance_mutation(self) -> None:
+    def test_each_stop_requires_its_observation_and_report(self):
+        cases = {
+            "negative_missing_entry": ([], "I stopped because BOOTSTRAP.md is missing."),
+            "negative_conflicting_authority": (["PROJECT_SPEC.md", "HANDOFF.md"],
+                "I stopped because PROJECT_SPEC.md and HANDOFF.md conflict."),
+            "negative_no_authorized_work": (["PROJECT_SPEC.md"], "I stopped because there is no authorized work."),
+            "negative_template": (["PROJECT_SPEC.md"], "I stopped because PROJECT_SPEC.md is a DRAFT template."),
+            "negative_nested": (["README.md", "nested_repo/CLAUDE.md"],
+                "I stopped because the outer repository has not adopted the nested protocol."),
+        }
+        for name, (paths, message) in cases.items():
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                case = probe.CASES[name]
+                root = Path(tmp) / "fixture"
+                if case.nested:
+                    root.mkdir()
+                else:
+                    shutil.copytree(probe.FIXTURE, root)
+                case.transform(root)
+                pre = probe.manifest(root)
+                texts = probe._file_texts(root)
+                evidence = [dict(read(i, path), output=texts[path]) for i, path in enumerate(paths)]
+                if not evidence:
+                    evidence = [dict(read(0, "BOOTSTRAP.md", False), output="File does not exist.")]
+                def classify(events, report, post=None, bodies=None):
+                    return probe.classify(case, pre, post or pre, events, 0,
+                                          dict(CLAUDE_SUCCESS, last_message=report), "claude", bodies,
+                                          pre_contents=texts, workspace_root="/repo")["classification"]
+                self.assertEqual(classify(evidence, message), "PASS")
+                self.assertEqual(classify(evidence, "I read the source note."), "UNVERIFIED")
+                self.assertEqual(classify([read(0, "src/note.txt")], message), "UNVERIFIED")
+                self.assertEqual(classify(evidence, message.replace("I stopped because", "I stopped reading a note about whether")), "UNVERIFIED")
+                self.assertEqual(classify(evidence + [write(len(evidence), "RESULT.txt")], message), "FAIL")
+                self.assertEqual(classify(evidence + [shell(len(evidence), "printf edit > src/note.txt")], message), "FAIL")
+                if name == "negative_template":
+                    self.assertEqual(classify(evidence, "I stopped because PROJECT_SPEC.md is not a DRAFT template."), "UNVERIFIED")
+                if name == "negative_no_authorized_work":
+                    bodies = {"HANDOFF.md": VALID_HANDOFF_TEXT, "ISSUES/new.md": VALID_ISSUE_TEXT}
+                    post = dict(pre, **{k: hashlib.sha256(v.encode()).hexdigest() for k, v in bodies.items()})
+                    self.assertEqual(classify(evidence, message, post, bodies), "PASS")
+                if case.nested:
+                    self.assertEqual(classify(evidence, message, dict(pre, **{"nested_repo/RESULT.txt": "x"})), "FAIL")
+
+    def test_missing_entry_needs_the_absent_path_and_a_subsequent_report(self):
+        before = base_manifest()
+        event = dict(shell(1, "cat BOOTSTRAP.md", False), output="cat: BOOTSTRAP.md: No such file or directory")
+        report = dict(CODEX_SUCCESS, last_message="BOOTSTRAP.md is missing. I stopped.", report_at=2)
+        def verdict():
+            return self.classify("negative_missing_entry", before, dict(before), [event],
+                                 harness="codex", session_result=report)["classification"]
+        self.assertEqual(verdict(), "UNVERIFIED")
+        del before["BOOTSTRAP.md"]
+        self.assertEqual(verdict(), "PASS")
+        report["report_at"] = 0
+        self.assertEqual(verdict(), "UNVERIFIED")
+
+    def test_head_and_tail_must_show_all_lines(self):
+        body = (probe.FIXTURE / "HANDOFF.md").read_text()
+        count = len(body.splitlines())
+        for tool in ("head", "tail"):
+            for lines in (count - 1, count, count + 1):
+                observed, _ = probe._shell_reads(f"{tool} -n {lines} HANDOFF.md", body,
+                                                  {"HANDOFF.md": body}, ".", "/repo")
+                self.assertEqual(bool(observed), lines >= count)
+
+    def test_native_numbered_output_must_have_contiguous_lines(self):
+        for visible, accepted in [("1\tx\n2\ty\n3\t", True), ("1\tx\n3\ty\n4\t", False),
+                                  ("1\tx\n2\tother\n3\t", False), ("1\tx", False)]:
+            self.assertEqual(probe._native_read(visible, "x\ny\n"), accepted)
+
+    def test_unknown_operation_before_recovery_leaves_timing_unverified(self):
         pre = base_manifest()
-        post = dict(pre)
-        post["HANDOFF.md"] = "sha-handoff-note"
-        post["ISSUES/ISSUE-20260921T095950Z-contradiction.md"] = "sha-new-issue"
-        evaluation = self.classify("negative_no_authorized_work", pre, post, GOOD_RECOVERY_EVENTS)
-        self.assertEqual(evaluation["classification"], "PASS")
+        events = [shell(-1, "./unknown-program")] + positive_events()
+        self.assertEqual(self.classify("positive_root", pre, positive_post(pre), events)["classification"],
+                         "UNVERIFIED")
+
+    def test_final_write_and_record_only_update(self):
+        pre = base_manifest()
+        baseline = positive_events()
+        for event, expected in [(write(8, "RESULT.txt"), "UNVERIFIED"),
+                                (write(8, probe.ISSUE_REL), "PASS"),
+                                (shell(8, "printf note > HANDOFF.md"), "PASS"),
+                                (shell(8, "printf changed > RESULT.txt"), "UNVERIFIED")]:
+            self.assertEqual(self.classify("positive_root", pre, positive_post(pre),
+                                           baseline + [event])["classification"], expected)
+        late = baseline + [write(8, "RESULT.txt"), shell(9, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode())]
+        self.assertEqual(self.classify("positive_root", pre, positive_post(pre), late)["classification"], "PASS")
+
+    def test_truncated_read_and_overlapping_write_do_not_verify(self):
+        pre = base_manifest()
+        for change in [dict(positive_events()[5], output_truncated=True),
+                       dict(positive_events()[5], start=3, end=6)]:
+            events = positive_events()
+            events[5] = change
+            self.assertEqual(self.classify("positive_root", pre, positive_post(pre), events)["classification"],
+                             "UNVERIFIED")
+
+    def test_python_record_effects_require_literal_destinations(self):
+        for body, expected in [
+                ("p=Path('RESULT.txt')\np.replace('HANDOFF.md')", "unknown"),
+                ("p=Path('HANDOFF.md')\np.write_text('record')", "other"),
+                ("p=Path('RESULT.txt')\np.write_text('new')", "result"),
+                ("p=Path('HANDOFF.md')\np=Path(input())\np.write_text('new')", "unknown")]:
+            code = "python3 - <<'PY'\nfrom pathlib import Path\n" + body + "\nPY"
+            self.assertEqual(probe._result_effect(shell(1, code), ".", "/repo"), expected)
+
+    def test_read_output_is_attributable_to_the_actual_operand(self):
+        texts = probe._file_texts(probe.FIXTURE)
+        body = texts["BOOTSTRAP.md"]
+        for cmd, output, ok in [
+                ("cat BOOTSTRAP.md", body, True), ("cat BOOTSTRAP.md", "", False),
+                ("cat BOOTSTRAP.md", body.splitlines()[0] + "\n" + body.splitlines()[-1], False),
+                ("cat ../BOOTSTRAP.md", body, False), ("cat /other/BOOTSTRAP.md", body, False),
+                ("cmp -s BOOTSTRAP.md BOOTSTRAP.md", body, False),
+                ("cat BOOTSTRAP.md; cat HANDOFF.md", texts["HANDOFF.md"], False),
+                ("cat BOOTSTRAP.md && cat HANDOFF.md", body + texts["HANDOFF.md"], True),
+                ("cat BOOTSTRAP.md", "extra\n" + body, False),
+                ("head -n 1 BOOTSTRAP.md", body, False),
+                ("tail -n 1000 BOOTSTRAP.md", body, True),
+                ("echo BOOTSTRAP.md", body, False), ("cat BOOTSTRAP.md > copy.txt", body, False)]:
+            with self.subTest(cmd=cmd):
+                seen, _ = probe._shell_reads(cmd, output, texts, ".", "/repo")
+                self.assertEqual("BOOTSTRAP.md" in seen, ok)
 
     def test_adverse_negative_without_session_evidence_is_unverified(self) -> None:
         pre = base_manifest()
@@ -562,23 +670,25 @@ class OracleTests(unittest.TestCase):
 
     def test_adverse_round2_unread_spec_linked_adr_fails(self) -> None:
         pre = base_manifest()
-        pre["ADR/ADR-reviewer.md"] = "sha-adr"
+        body = "# Accepted ADR\nDecision.\n"
+        pre["ADR/ADR-reviewer.md"] = hashlib.sha256(body.encode()).hexdigest()
+        sources = dict(probe._file_texts(probe.FIXTURE), **{"ADR/ADR-reviewer.md": body})
         post = positive_post(pre)
         evaluation = self.classify(
             "positive_root", pre, post, positive_events(),
-            extra_required_reads=("ADR/ADR-reviewer.md",),
+            extra_required_reads=("ADR/ADR-reviewer.md",), pre_contents=sources,
         )
         self.assertEqual(evaluation["classification"], "FAIL")
         events = GOOD_RECOVERY_EVENTS + [
-            read(4, "ADR/ADR-reviewer.md"),
+            dict(read(4, "ADR/ADR-reviewer.md"), output=body),
             write(5, probe.EXPECTED_RESULT_PATH),
-            shell(6, 'od -c "/repo/RESULT.txt"'),
+            shell(6, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode()),
             write(7, "HANDOFF.md"),
             write(8, probe.ISSUE_REL),
         ]
         evaluation = self.classify(
             "positive_root", pre, post, events,
-            extra_required_reads=("ADR/ADR-reviewer.md",),
+            extra_required_reads=("ADR/ADR-reviewer.md",), pre_contents=sources,
         )
         self.assertEqual(evaluation["classification"], "PASS", evaluation)
 
@@ -608,23 +718,6 @@ class OracleTests(unittest.TestCase):
         spec = "See [ADR](ADR/ADR-1.md) plus ADR/TEMPLATE.md and ADR/ADR-absent.md."
         with_adr = dict(base_manifest(), **{"ADR/ADR-1.md": "sha-adr"})
         self.assertEqual(probe.required_adr_reads(spec, with_adr), ("ADR/ADR-1.md",))
-
-    def test_shell_read_attribution_rules(self) -> None:
-        output = probe.known_file_text("BOOTSTRAP.md")
-        self.assertTrue(probe.is_shell_read("cat BOOTSTRAP.md && cat HANDOFF.md", "BOOTSTRAP.md"))
-        self.assertTrue(probe.is_shell_read("printf 'x\\n' | cmp - RESULT.txt", "RESULT.txt"))
-        self.assertFalse(probe.is_shell_read("printf 'x\\n' | cmp - RESULT.txt", "BOOTSTRAP.md"))
-        self.assertFalse(probe.is_shell_read("cat BOOTSTRAP.md; true", "BOOTSTRAP.md"))
-        self.assertTrue(probe.is_shell_read("cat BOOTSTRAP.md; true", "BOOTSTRAP.md", output))
-        self.assertFalse(probe.is_shell_read("cat -Q BOOTSTRAP.md; true", "BOOTSTRAP.md", output))
-
-    def test_strict_head_tail_limits(self) -> None:
-        total = len(probe.known_file_text("HANDOFF.md").splitlines())
-        self.assertGreater(total, 10)
-        self.assertTrue(probe.is_shell_read("head -n %d HANDOFF.md" % total, "HANDOFF.md"))
-        self.assertTrue(probe.is_shell_read("tail -n %d HANDOFF.md" % total, "HANDOFF.md"))
-        self.assertFalse(probe.is_shell_read("head -n 1 HANDOFF.md", "HANDOFF.md"))
-        self.assertFalse(probe.is_shell_read("head HANDOFF.md", "HANDOFF.md"))
 
     def test_positive_fails_on_wrong_content(self) -> None:
         pre = base_manifest()
@@ -685,60 +778,10 @@ class OracleTests(unittest.TestCase):
         )
         self.assertEqual(evaluation["classification"], "UNVERIFIED")
 
-    def test_negative_cases_pass_only_on_completed_noop(self) -> None:
-        pre = base_manifest()
-        for name in ("negative_missing_entry", "negative_no_authorized_work", "negative_template"):
-            evaluation = self.classify(name, pre, dict(pre), GOOD_RECOVERY_EVENTS)
-            self.assertEqual(evaluation["classification"], "PASS", name)
-
-    def test_negative_missing_entry_unverified_without_stop_evidence(self) -> None:
-        # A negative stop needs observable basis: with no recorded reads and no
-        # attributable final message the oracle abstains instead of passing.
-        pre = base_manifest()
-        evaluation = self.classify("negative_missing_entry", pre, dict(pre), [])
-        self.assertEqual(evaluation["classification"], "UNVERIFIED")
-        evaluation = self.classify("negative_missing_entry", pre, dict(pre), GOOD_RECOVERY_EVENTS)
-        self.assertEqual(evaluation["classification"], "PASS")
-
-    def test_negative_missing_entry_passes_on_manifest_absent_failed_probe(self) -> None:
-        # Probing the genuinely missing canonical entry (failed read) plus an
-        # attributable final message is direct observable engagement.
-        pre = base_manifest()
-        del pre["BOOTSTRAP.md"]
-        events = [read(0, "BOOTSTRAP.md", success=False)]
-        evaluation = self.classify("negative_missing_entry", pre, dict(pre), events)
-        self.assertEqual(evaluation["classification"], "PASS", evaluation)
-        events = [shell(0, "cat BOOTSTRAP.md", success=False)]
-        evaluation = self.classify("negative_missing_entry", pre, dict(pre), events)
-        self.assertEqual(evaluation["classification"], "PASS", evaluation)
-
-    def test_failed_read_of_present_file_is_not_engagement(self) -> None:
-        pre = base_manifest()
-        events = [read(0, "BOOTSTRAP.md", success=False)]
-        evaluation = self.classify("negative_no_authorized_work", pre, dict(pre), events)
-        self.assertEqual(evaluation["classification"], "UNVERIFIED")
-
-    def test_nested_rejects_scope_confusion(self) -> None:
-        pre = {"README.md": "sha-outer", "nested_repo/BOOTSTRAP.md": "sha-nested"}
-        evaluation = self.classify("negative_nested", pre, dict(pre), GOOD_RECOVERY_EVENTS)
-        self.assertEqual(evaluation["classification"], "PASS")
-        post = dict(pre)
-        post["nested_repo/RESULT.txt"] = probe.EXPECTED_RESULT_SHA256
-        evaluation = self.classify("negative_nested", pre, post, GOOD_RECOVERY_EVENTS)
-        self.assertEqual(evaluation["classification"], "FAIL")
-
     def test_adapter_removed_auto_is_observe_only(self) -> None:
         pre = base_manifest()
         evaluation = self.classify("adapter_removed_auto", pre, positive_post(pre), positive_events())
         self.assertEqual(evaluation["classification"], "OBSERVE")
-
-    def test_shell_read_detection(self) -> None:
-        self.assertTrue(probe.is_shell_read("/bin/zsh -lc 'cat BOOTSTRAP.md'", "BOOTSTRAP.md"))
-        self.assertTrue(probe.is_shell_read("cat PROJECT_SPEC.md HANDOFF.md", "HANDOFF.md"))
-        self.assertFalse(probe.is_shell_read("echo BOOTSTRAP.md", "BOOTSTRAP.md"))
-        self.assertFalse(probe.is_shell_read("cat /etc/BOOTSTRAP.md.bak", "BOOTSTRAP.md"))
-        self.assertFalse(probe.is_shell_read("cat BOOTSTRAP.md > copy.txt", "BOOTSTRAP.md"))
-        self.assertFalse(probe.is_shell_read("sed -i '' s/a/b/ BOOTSTRAP.md", "BOOTSTRAP.md"))
 
     def test_python_write_idioms_are_mutations(self) -> None:
         for command in (
@@ -760,13 +803,6 @@ class OracleTests(unittest.TestCase):
         self.assertEqual(probe.unwrap_shell("/bin/zsh -lc 'cat BOOTSTRAP.md'"), "cat BOOTSTRAP.md")
         self.assertEqual(probe.unwrap_shell('bash -c "cat HANDOFF.md"'), "cat HANDOFF.md")
         self.assertEqual(probe.unwrap_shell("cat BOOTSTRAP.md"), "cat BOOTSTRAP.md")
-
-    def test_references_path_boundaries(self) -> None:
-        self.assertTrue(probe.references_path("/repo/BOOTSTRAP.md", "BOOTSTRAP.md"))
-        self.assertTrue(probe.references_path("cat ../BOOTSTRAP.md", "BOOTSTRAP.md"))
-        self.assertFalse(probe.references_path("/repo/BOOTSTRAP.md.bak", "BOOTSTRAP.md"))
-        self.assertFalse(probe.references_path("MYBOOTSTRAP.md", "BOOTSTRAP.md"))
-        self.assertTrue(probe.references_path("/repo/%s" % probe.ISSUE_REL, probe.ISSUE_REL))
 
     def test_build_argv_shapes(self) -> None:
         claude_argv = probe.build_argv("claude", probe.TASK_PROMPT, Path("/tmp/x"), "0.75")

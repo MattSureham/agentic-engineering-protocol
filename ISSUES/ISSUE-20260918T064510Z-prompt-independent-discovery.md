@@ -488,3 +488,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 - [ ] Recorder verifies closure and the pipeline records acceptance.
 - [ ] Complexity and residual uncertainty are covered or explicitly owned.
 - [ ] HANDOFF reflects the resulting state and one next action.
+
+## Attempt 4 implementation evidence
+
+On 2026-12-03 agent:Codex-discovery-r2-attempt4 used the native retry transition from CHANGES_REQUIRED. The retry base is 5c5e102fa06864b95df53952e11f99cd34c012e9. Attempt 3 and its immutable target retain their original meaning. The four third-round false passes reproduced at the base and fail to earn credit on v4. The complete control and historical manual run 10 pass. All retained records were re-evaluated offline. The required historical matrix is covered. A fresh reviewer decides R2 and the milestone disposition. [Controls, historical comparison and replay](../EVIDENCE/discovery-attempt-4/README.md)
