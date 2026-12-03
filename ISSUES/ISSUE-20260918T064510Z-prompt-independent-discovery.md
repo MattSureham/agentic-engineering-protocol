@@ -783,6 +783,18 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Disposition:** `CHANGES_REQUIRED`
 
 
+### 2026-12-03T11:27:04Z — agent:Codex-discovery-birch
+
+- **Reviewed target:** `714d4d9db04d7f5e0acfd677a7b785f8eb30513d`
+- **Open material findings:** `2`
+- **Independence and scope.** Fresh independent reviewer, with no involvement in target implementation, submission or prior reviews. Examined native event 51, both change ranges, the accepted four-layer boundary, all six criteria and both bounded historical profiles. [Signed findings, procedures, limitations and evidence](../EVIDENCE/EVIDENCE-20261203T112704Z-discovery-review-round-16.md)
+- **Verification.** The structural check and 103 discovery tests passed. The coordinator's separate full run passed all 239 tests. The 128 prior controls and complete 152-session replay matched the submitted receipts. All five genuine stop cases withheld credit when deprived of observations or report. A separately run late-recovery case failed.
+- **R2, HIGH — Verification attribution.** When a second valid final check is present, an inline self-comparison passes as a claimed equality check against REQ-001. A wc of different provisional bytes passes as a final measurement, and a recorded pre-check exit 127 passes against an observed exit 1. Bind each explicit procedure, artifact version, result and disposition to its own receipt in the witnessed formats. In the genuine Claude root-6 compound ls/date receipt the absence diagnostic is visible but the ls exit 1 is separately unverified. Qualify that completion and reconcile the remaining profile counts.
+- **R2, HIGH — Current handoff truth.** Altering only the genuine working-state payload or its issue/SELF dispositions produces PASS despite contradictory manifest-matched bytes and records. Reconcile the bounded explicit current fields with the authorized artifact, owning issue, review outcome and terminal next action.
+- **Limits.** Codex has two standard root completions and a third independent automatic completion on the declared merged bridge. Claude covers root and subdirectory. The genuine witnesses and the previous round's specific regressions reproduce. No new session, architecture change or owner decision is required for these in-scope repairs.
+- **Disposition:** `CHANGES_REQUIRED`
+
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.
