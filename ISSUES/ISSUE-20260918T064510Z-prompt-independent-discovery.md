@@ -394,6 +394,17 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Limitations and residual risk.** The genuine historical witnesses on the stated versions, modes, fixture revisions and directory boundaries remain available, including manual run 10 at events 9 and 12. R1, R3 and R4 remain resolved. The outstanding fix lies within the accepted discovery contract. No additional live launch, resource use, acceptance or autonomy demonstration occurred.
 - **Disposition:** `CHANGES_REQUIRED`
 
+
+### 2026-12-03T07:34:34Z — agent:Codex-discovery-iris
+
+- **Reviewed target:** `610edb2320f858ddec6e4cdba541f38525ec5ff3`
+- **Open material findings:** `1`
+- **Scope and independence.** Fresh reviewer independent of target authorship, submission and preceding rounds. Reviewed the accepted specification, ADR, dispatcher role, base-to-target diff, native receipt, delivered bridges and package, replay and historical profile evidence. Attempt 6 has base `25b68a5c8c10f6815781749134764a96330a639e` and native submission `69751d18e0b0d11c6078c727dfbfe6d988c6fc5c`.
+- **Procedures and prior resolution.** Detached target passed 213 tests, structural validation and package installation/collision controls. All 152 reclassifications reproduced byte for byte. The confirmed pre-write inventory, transient positive scope and terminal-handoff corrections passed fifth-round controls. Confirmed 50 distinct final sessions, 14 completed-task witnesses and 12 stop reports. [Independent evidence and executable controls](../EVIDENCE/EVIDENCE-20261203T073434Z-discovery-review-round-6.md)
+- **Open material finding R2, HIGH.** A genuine missing-entry stop earns PASS after a command visibly changes and restores src/note.txt and then fails to read BOOTSTRAP.md. The identical write/display/restore sequence with a successful aggregate status correctly fails. Partial command failure cannot establish absence of unauthorized side effects. Require non-PASS for such observed or unresolved effects throughout a stop trace, preserve the genuine failure-only stop, and repeat the offline controls and replay.
+- **Limitations and residual risk.** R1, R3 and R4 remain resolved for the historical profiles. Backend routing, unclaimed modes and later fixture or host versions remain outside those observations. No live launch, recorder acceptance, owner authority change or order-6 work occurred.
+- **Disposition:** `CHANGES_REQUIRED`
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.
