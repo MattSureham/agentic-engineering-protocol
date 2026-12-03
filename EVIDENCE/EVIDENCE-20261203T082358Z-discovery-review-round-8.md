@@ -41,3 +41,17 @@ Ordinary prompts, instruction sources, host preconditions and manual-only onboar
 - Ran the package-only installation block (lines 1–113) from the second review's audit and its adverse driver. Fresh adoption and existing-README migration passed. Existing host file, directory and dangling symlink were preserved, while the normative file collision refused before copying. The 19 earlier adverse controls yielded 12 FAIL and seven UNVERIFIED. [Audit](discovery-review-round-2/reviewer_audit.py) · [Adverse driver](discovery-review-round-2/reviewer_probes.py)
 - The embedded third-round control retained PASS, FAIL, UNVERIFIED, UNVERIFIED, UNVERIFIED. Fourth-round tests retained event 11 after a wildcard rewrite and five genuine stops. Fifth-round controls distinguished pre-write inventory, unauthorized transient edits, late rewriting and contradictory final completion handoff. Sixth-round displayed and restored source writes fail with both successful and failed command envelopes. Seventh-round genuine stop passes and all five adverse inputs fail, including both restored-template and failed-final-command variants. This resolves the seventh-round concrete path defect. [Round 3](EVIDENCE-20261203T035513Z-discovery-peer-round-3.md) · [Round 4](discovery-review-round-4/reviewer_cases.py) · [Round 5](discovery-review-round-5/reviewer_cases.py) · [Round 6](discovery-review-round-6/reviewer_cases.py) · [Round 7](discovery-review-round-7/reviewer_cases.py)
 - **ALIGNED** on the authority/architecture boundary. The six permitted base-to-target paths change discovery tests, evidence and the owning issue. The governing specification, ADR, pipeline, dispatcher, role separation and ten-file product inventory are preserved. The observed defects fall within R2, with no change of product scope or authority. The demonstration remains AUTHORIZED at attempt 0. [Discovery ADR](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
+
+## Native reviewer transition
+
+The independent round was committed at `342508db69cfe23f2bd0cc7d0652e8c0db9f522b`. The command `python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-cedar --to CHANGES_REQUIRED` exited 0 and printed `PASS MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 AWAITING_PEER_REVIEW -> CHANGES_REQUIRED` with the owning issue path. A separate subsequent `rg -A8 -B6 '"actor": "agent:Codex-discovery-cedar"' ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md` displayed these event fields.
+
+```json
+      "sequence": 28,
+      "utc": "2026-12-03T08:26:22Z",
+      "actor": "agent:Codex-discovery-cedar",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "CHANGES_REQUIRED",
+```
+
+The issue displays `Status: IMPLEMENTING`. Read-only dispatch returned `ROLE implementer`, `STATE CHANGES_REQUIRED` and directed the implementer to begin attempt 9. Direct remote main at 08:26:43Z was `5c5e102fa06864b95df53952e11f99cd34c012e9`.
