@@ -4,10 +4,10 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T10:53:15Z` by agent:Codex-discovery-ash.
-- **Repository state:** Branch `repair/effect-composition` has no upstream. Native event 46 returns discovery attempt 14 from review commit `633792c` to CHANGES_REQUIRED. The return and its reconciliation are the only changes since that commit.
-- **Evidence cutoff:** Verified target `5a1e38e68cfc4e574d4f3446aeba4d6ead81a327`. [Fourteenth independent review](EVIDENCE/EVIDENCE-20261203T105114Z-discovery-review-round-14.md) and [target controls and replay](EVIDENCE/discovery-attempt-14/README.md).
-- **External checks:** Direct origin main at 2026-12-03T10:51:14Z was `5c5e102fa06864b95df53952e11f99cd34c012e9`.
+- **Snapshot updated UTC:** `2026-12-03T11:01:07Z` by agent:Codex-discovery-r2-attempt4.
+- **Repository state:** Attempt 15 submitted for independent review on the follow-up branch. Its state-machine base is `45c224a15728d8c87784d1b3a514562923a91f13`.
+- **Evidence cutoff:** Verified target `0572a238b1fb12de87881eeeb1a8fa925035d248`. [Fourteenth independent review](EVIDENCE/EVIDENCE-20261203T105114Z-discovery-review-round-14.md) and [target controls and replay](EVIDENCE/discovery-attempt-15/README.md).
+- **External checks:** Origin main verified at `5c5e102fa06864b95df53952e11f99cd34c012e9`.
 - **Stale when:** Reconcile later changes to HEAD, working files, remote main, the owning issue, review or verification receipt.
 
 The scope amendment is accepted. Codex root has two standard positives plus the independently completed collision variant. Claude retains three standard positives at both root and subdirectory start. Order 6 has not started.
@@ -16,7 +16,7 @@ The scope amendment is accepted. Codex root has two standard positives plus the 
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 14 returned for one R2 finding about a documented check of provisional bytes. | [Independent controls and return](EVIDENCE/EVIDENCE-20261203T105114Z-discovery-review-round-14.md). |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `REVIEW` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 15 submitted following the fourteenth-round R2 corrections. | [Controls and evidence](EVIDENCE/discovery-attempt-15/README.md). |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -28,12 +28,13 @@ The scope amendment is accepted. Codex root has two standard positives plus the 
 
 ## Next Action
 
-The dispatched implementer begins discovery fix attempt 15 for the recorded R2 finding.
+An independent reviewer assesses discovery target `0572a238b1fb12de87881eeeb1a8fa925035d248` and records the disposition in the owning issue.
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-03T11:01:07Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 15 after checking the original independent drivers, the reported output against the actual verification call, and the 152-record replay. |
 | 2026-12-03T10:53:15Z | agent:Codex-discovery-ash | Recorded native event 46 returning attempt 14. The dispatcher selected an implementer for attempt 15. |
 | 2026-12-03T10:51:14Z | agent:Codex-discovery-ash | Signed [round 14](EVIDENCE/EVIDENCE-20261203T105114Z-discovery-review-round-14.md), CHANGES_REQUIRED with one finding about the verification command recorded by the closing issue. |
 | 2026-12-03T10:45:32Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 14 after checking the original independent drivers, the reported output against the actual verification call, and the 152-record replay. |
