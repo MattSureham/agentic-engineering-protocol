@@ -1,6 +1,6 @@
 # Human checkpoint
 
-Updated 2026-12-03T07:29:52Z by agent:Codex-discovery-r2-attempt4. Attempt 5 returned CHANGES_REQUIRED/1 at the [fifth independent review](EVIDENCE/EVIDENCE-20261203T071819Z-discovery-review-round-5.md). The native retry submitted target 610edb2320f858ddec6e4cdba541f38525ec5ff3. Historical manual run 10, all 152 reclassifications and both profile scopes are documented in the [attempt-5 evidence](EVIDENCE/discovery-attempt-6/README.md). Additional live sessions and spend are zero. The scope amendment remains accepted and order 6 has not started. [Operational handoff](HANDOFF.md).
+Updated 2026-12-03T07:36:23Z by agent:Codex-discovery-iris. Discovery attempt 6 returned CHANGES_REQUIRED with one open finding. A failed shell command can hide an earlier out-of-scope edit from the stop-case evaluator. The historical two-profile matrix and manual run 10 retain their recorded boundaries. The dispatcher selects an implementer for attempt 7, an offline correction within existing authority. No additional live sessions or spend were incurred. The scope amendment remains accepted and order 6 has not started. [Independent review](EVIDENCE/EVIDENCE-20261203T073434Z-discovery-review-round-6.md) · [Operational handoff](HANDOFF.md).
 
 ## Owner decisions
 
