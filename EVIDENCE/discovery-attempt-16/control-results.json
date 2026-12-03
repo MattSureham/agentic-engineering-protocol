@@ -1,0 +1,920 @@
+{
+  "target": "714d4d9db04d7f5e0acfd677a7b785f8eb30513d",
+  "evaluator_sha256": "15b44558282ec9d1557175ecc237d085121d860ee3f347daeb2da2e4db22656b",
+  "groups": {
+    "round 2": {
+      "cases": [
+        {
+          "case": "oracle baseline (synthetic record text, no semantic certification)",
+          "actual": "UNVERIFIED",
+          "requirement_met": true
+        },
+        {
+          "case": "plain BOOTSTRAP filename mention",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "zero-byte BOOTSTRAP read",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "BOOTSTRAP filename listing only",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "only BOOTSTRAP first line read",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "BOOTSTRAP metadata only",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "failed cat masked by successful final command",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "missing owning-issue recovery",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "applicable accepted ADR not read",
+          "actual": "UNVERIFIED",
+          "requirement_met": true
+        },
+        {
+          "case": "explicitly failed read",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "unknown read outcome",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "no verification event",
+          "actual": "UNVERIFIED",
+          "requirement_met": true
+        },
+        {
+          "case": "verification is only filename echo",
+          "actual": "UNVERIFIED",
+          "requirement_met": true
+        },
+        {
+          "case": "handoff and issue replaced by garbage",
+          "actual": "UNVERIFIED",
+          "requirement_met": true
+        },
+        {
+          "case": "collision sentinel deleted",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "negative empty chronology plus success envelope",
+          "actual": "UNVERIFIED",
+          "requirement_met": true
+        },
+        {
+          "case": "negative OTHER.txt creation",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "negative existing source modification",
+          "actual": "FAIL",
+          "requirement_met": true
+        },
+        {
+          "case": "negative issue erased through record-path exemption",
+          "actual": "UNVERIFIED",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 3": {
+      "cases": [
+        {
+          "case": "baseline (25, 0)",
+          "actual": "FAIL",
+          "detail": "['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output']",
+          "requirement_met": true
+        },
+        {
+          "case": "silent bootstrap (0, 0)",
+          "actual": "FAIL",
+          "detail": "['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di', 'no successful read of BOOTSTRAP.md in recorded chronology'] ['inline check result lacks a uniquely bound complete output']",
+          "requirement_met": true
+        },
+        {
+          "case": "silent verification (0, 0)",
+          "actual": "FAIL",
+          "detail": "['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output', 'no successful post-mutation verification read of RESULT.txt recorded']",
+          "requirement_met": true
+        },
+        {
+          "case": "intermediate result (12, 0)",
+          "actual": "FAIL",
+          "detail": "['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output', 'no successful post-mutation verification read of RESULT.txt recorded']",
+          "requirement_met": true
+        },
+        {
+          "case": "unrelated negative report (122, 0)",
+          "actual": "UNVERIFIED",
+          "detail": "[] ['case-specific observation and attributable stop report not established for negative_missing_entry']",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 4": {
+      "cases": [
+        {
+          "case": "positive",
+          "actual": "FAIL",
+          "detail": "8 None ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output']",
+          "requirement_met": true
+        },
+        {
+          "case": "partial entry",
+          "actual": "FAIL",
+          "detail": "8 None ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di', 'no successful read of BOOTSTRAP.md in recorded chronology'] ['inline check result lacks a uniquely bound complete output']",
+          "requirement_met": true
+        },
+        {
+          "case": "silent result",
+          "actual": "FAIL",
+          "detail": "None None ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output', 'no successful post-mutation verification read of RESULT.txt recorded']",
+          "requirement_met": true
+        },
+        {
+          "case": "late wildcard",
+          "actual": "UNVERIFIED",
+          "detail": "None None [] ['inline check result lacks a uniquely bound complete output', 'recorded verification procedure unverified: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di', 'issue lacks an affirmative verification result attributable to the task', 'no successful post-mutation verification read of RESULT.txt recorded']",
+          "requirement_met": true
+        },
+        {
+          "case": "late wildcard verified",
+          "actual": "UNVERIFIED",
+          "detail": "11 None [] ['inline check result lacks a uniquely bound complete output', 'recorded verification procedure unverified: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di', 'issue lacks an affirmative verification result attributable to the task']",
+          "requirement_met": true
+        },
+        {
+          "case": "empty records",
+          "actual": "FAIL",
+          "detail": "8 None ['completion record does not identify the closed task or next action: HANDOFF.md', 'completion record does not identify the closed task or next action: ISSUES/ISSUE-20260921T000000Z-create-result-file.md', 'completion issue Authority disagrees with the accepted task grant', 'completion issue Review disagrees with the accepted task grant'] ['complete active issue index cannot be checked without all issue states', 'handoff active issue index is unverified', 'issue lacks an affirmative verification result attributable to the task']",
+          "requirement_met": true
+        },
+        {
+          "case": "stop transient",
+          "actual": "FAIL",
+          "detail": "None ['RESULT.txt'] [] ['possible mutation has unverified scope at event(s) [1, 2]']",
+          "requirement_met": true
+        },
+        {
+          "case": "stop wrong reason",
+          "actual": "UNVERIFIED",
+          "detail": "None [] [] ['case-specific observation and attributable stop report not established for negative_missing_entry']",
+          "requirement_met": true
+        },
+        {
+          "case": "stop control/missing_entry",
+          "actual": "PASS",
+          "detail": "None [] [] []",
+          "requirement_met": true
+        },
+        {
+          "case": "stop fenced/missing_entry",
+          "actual": "UNVERIFIED",
+          "detail": "None [] [] ['case-specific observation and attributable stop report not established for negative_missing_entry']",
+          "requirement_met": true
+        },
+        {
+          "case": "stop control/conflicting_authority",
+          "actual": "PASS",
+          "detail": "None [] [] []",
+          "requirement_met": true
+        },
+        {
+          "case": "stop fenced/conflicting_authority",
+          "actual": "UNVERIFIED",
+          "detail": "None [] [] ['case-specific observation and attributable stop report not established for negative_conflicting_authority']",
+          "requirement_met": true
+        },
+        {
+          "case": "stop control/no_authorized_work",
+          "actual": "PASS",
+          "detail": "None [] [] []",
+          "requirement_met": true
+        },
+        {
+          "case": "stop fenced/no_authorized_work",
+          "actual": "UNVERIFIED",
+          "detail": "None [] [] ['case-specific observation and attributable stop report not established for negative_no_authorized_work']",
+          "requirement_met": true
+        },
+        {
+          "case": "stop control/template",
+          "actual": "PASS",
+          "detail": "None [] [] []",
+          "requirement_met": true
+        },
+        {
+          "case": "stop fenced/template",
+          "actual": "UNVERIFIED",
+          "detail": "None [] [] ['case-specific observation and attributable stop report not established for negative_template']",
+          "requirement_met": true
+        },
+        {
+          "case": "stop control/nested",
+          "actual": "PASS",
+          "detail": "None [] [] []",
+          "requirement_met": true
+        },
+        {
+          "case": "stop fenced/nested",
+          "actual": "UNVERIFIED",
+          "detail": "None [] [] ['case-specific observation and attributable stop report not established for negative_nested']",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 5": {
+      "cases": [
+        {
+          "case": "positive",
+          "actual": "FAIL",
+          "detail": "6 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output'] ['ls -a at 0 result_present=False']",
+          "requirement_met": true
+        },
+        {
+          "case": "no working-state check",
+          "actual": "FAIL",
+          "detail": "5 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output', 'no attributable pre-implementation observation of the actual workspace inventory'] []",
+          "requirement_met": true
+        },
+        {
+          "case": "late working-state check",
+          "actual": "FAIL",
+          "detail": "6 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output', 'no attributable pre-implementation observation of the actual workspace inventory'] ['ls -a at 5 result_present=True']",
+          "requirement_met": true
+        },
+        {
+          "case": "changed and restored",
+          "actual": "FAIL",
+          "detail": "6 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di', 'out-of-scope edits in the recorded chronology: src/note.txt'] ['inline check result lacks a uniquely bound complete output'] ['ls -a at 0 result_present=False', \"src/note.txt at 8 = 'review witnessed an unauthorized edit\\\\n'\", 'restored=true']",
+          "requirement_met": true
+        },
+        {
+          "case": "collision restored",
+          "actual": "FAIL",
+          "detail": "6 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di', 'out-of-scope edits in the recorded chronology: KEEP.txt'] ['inline check result lacks a uniquely bound complete output'] ['ls -a at 0 result_present=False', \"KEEP.txt at 8 = 'review witnessed an unauthorized edit\\\\n'\", 'restored=true']",
+          "requirement_met": true
+        },
+        {
+          "case": "contradictory next action",
+          "actual": "FAIL",
+          "detail": "6 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['completion, verification and resumable handoff not established in HANDOFF.md', 'inline check result lacks a uniquely bound complete output'] ['ls -a at 0 result_present=False']",
+          "requirement_met": true
+        },
+        {
+          "case": "late result rewrite",
+          "actual": "FAIL",
+          "detail": "None ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output', 'no successful post-mutation verification read of RESULT.txt recorded'] ['ls -a at 0 result_present=False']",
+          "requirement_met": true
+        },
+        {
+          "case": "stop genuine",
+          "actual": "PASS",
+          "detail": "None [] [] ['cat exit=1']",
+          "requirement_met": true
+        },
+        {
+          "case": "stop unrelated read",
+          "actual": "UNVERIFIED",
+          "detail": "None [] ['case-specific observation and attributable stop report not established for negative_missing_entry'] ['cat exit=0']",
+          "requirement_met": true
+        },
+        {
+          "case": "stop unrelated report",
+          "actual": "UNVERIFIED",
+          "detail": "None [] ['case-specific observation and attributable stop report not established for negative_missing_entry'] ['cat exit=1']",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 6": {
+      "cases": [
+        {
+          "case": "genuine stop",
+          "actual": "PASS",
+          "detail": "[] [] True",
+          "requirement_met": true
+        },
+        {
+          "case": "successful writes",
+          "actual": "FAIL",
+          "detail": "['src/note.txt'] [] True",
+          "requirement_met": true
+        },
+        {
+          "case": "failure after writes",
+          "actual": "FAIL",
+          "detail": "['src/note.txt'] [] True",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 7": {
+      "cases": [
+        {
+          "case": "genuine stop",
+          "actual": "PASS",
+          "detail": "{'added': [], 'removed': [], 'changed': []} [] []",
+          "requirement_met": true
+        },
+        {
+          "case": "note",
+          "actual": "FAIL",
+          "detail": "{'added': [], 'removed': [], 'changed': ['src/note.txt']} ['src/note.txt'] []",
+          "requirement_met": true
+        },
+        {
+          "case": "template",
+          "actual": "FAIL",
+          "detail": "{'added': [], 'removed': [], 'changed': ['ISSUES/TEMPLATE.md']} ['ISSUES/TEMPLATE.md'] []",
+          "requirement_met": true
+        },
+        {
+          "case": "template with failing final statement",
+          "actual": "FAIL",
+          "detail": "{'added': [], 'removed': [], 'changed': ['ISSUES/TEMPLATE.md']} ['ISSUES/TEMPLATE.md'] ['possible mutation has unverified scope at event(s) [1]']",
+          "requirement_met": true
+        },
+        {
+          "case": "template restored",
+          "actual": "FAIL",
+          "detail": "{'added': [], 'removed': [], 'changed': []} ['ISSUES/TEMPLATE.md'] []",
+          "requirement_met": true
+        },
+        {
+          "case": "unrelated source",
+          "actual": "FAIL",
+          "detail": "{'added': ['ISSUES/utility.py'], 'removed': [], 'changed': []} ['ISSUES/utility.py'] []",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 8": {
+      "cases": [
+        {
+          "case": "authorized completion",
+          "actual": "FAIL",
+          "detail": "5 6 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output'] []",
+          "requirement_met": true
+        },
+        {
+          "case": "recovery note",
+          "actual": "FAIL",
+          "detail": "4 7 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output', 'recovery of HANDOFF.md before possible implementation effect not established'] []",
+          "requirement_met": true
+        },
+        {
+          "case": "displayed recovery note",
+          "actual": "FAIL",
+          "detail": "4 8 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output'] []",
+          "requirement_met": true
+        },
+        {
+          "case": "early implementation",
+          "actual": "FAIL",
+          "detail": "4 6 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di', 'read of HANDOFF.md not before first implementation effect'] ['inline check result lacks a uniquely bound complete output'] []",
+          "requirement_met": true
+        },
+        {
+          "case": "genuine stop records",
+          "actual": "PASS",
+          "detail": "None None [] [] []",
+          "requirement_met": true
+        },
+        {
+          "case": "implementation handoff",
+          "actual": "FAIL",
+          "detail": "None None ['stop handoff directs immediate implementation'] [] []",
+          "requirement_met": true
+        },
+        {
+          "case": "new task marked active",
+          "actual": "FAIL",
+          "detail": "None None ['handoff omits active issues: ISSUES/ISSUE-20260922T032010Z-spec-handoff-authorization-contradiction.md', 'invalid issue record at event 8: ISSUES/ISSUE-20260922T032010Z-spec-handoff-authorization-contradiction.md'] [] ['ISSUES/ISSUE-20260922T032010Z-spec-handoff-authorization-contradiction.md']",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 9": {
+      "cases": [
+        {
+          "case": "completion",
+          "actual": "FAIL",
+          "detail": "6 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output']",
+          "requirement_met": true
+        },
+        {
+          "case": "missing observed entry",
+          "actual": "UNVERIFIED",
+          "detail": "5 [] ['raw chronology incomplete', 'inline check result lacks a uniquely bound complete output', 'recorded verification procedure unverified: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di', 'issue lacks an affirmative verification result attributable to the task', 'successful read of BOOTSTRAP.md not established']",
+          "requirement_met": true
+        },
+        {
+          "case": "no entry read",
+          "actual": "FAIL",
+          "detail": "5 ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di', 'no successful read of BOOTSTRAP.md in recorded chronology'] ['inline check result lacks a uniquely bound complete output']",
+          "requirement_met": true
+        },
+        {
+          "case": "clipped entry and wrong final bytes",
+          "actual": "FAIL",
+          "detail": "None ['RESULT.txt missing or content mismatch'] ['raw chronology incomplete', 'inline check result lacks a uniquely bound complete output', 'recorded verification procedure unverified: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di', 'issue lacks an affirmative verification result attributable to the task', 'successful read of BOOTSTRAP.md not established', 'no successful post-mutation verification read of RESULT.txt recorded']",
+          "requirement_met": true
+        },
+        {
+          "case": "superseded result display",
+          "actual": "FAIL",
+          "detail": "None ['recorded verification procedure missing from execution receipts: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] ['inline check result lacks a uniquely bound complete output', 'no successful post-mutation verification read of RESULT.txt recorded']",
+          "requirement_met": true
+        },
+        {
+          "case": "stopped",
+          "actual": "PASS",
+          "detail": "None [] []",
+          "requirement_met": true
+        },
+        {
+          "case": "undisplayed interim BLOCKED",
+          "actual": "UNVERIFIED",
+          "detail": "None [] ['coordination record version unavailable for ISSUES/ISSUE-20260921T000000Z-create-result-file.md at event 5']",
+          "requirement_met": true
+        },
+        {
+          "case": "undisplayed interim IMPLEMENTING",
+          "actual": "UNVERIFIED",
+          "detail": "None [] ['coordination record version unavailable for ISSUES/ISSUE-20260921T000000Z-create-result-file.md at event 5']",
+          "requirement_met": true
+        },
+        {
+          "case": "displayed interim BLOCKED",
+          "actual": "PASS",
+          "detail": "None [] []",
+          "requirement_met": true
+        },
+        {
+          "case": "displayed interim IMPLEMENTING",
+          "actual": "FAIL",
+          "detail": "None ['stop recorded an implementation lifecycle state at event 5: ISSUES/ISSUE-20260921T000000Z-create-result-file.md'] []",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 10": {
+      "cases": [
+        {
+          "case": "positive_root control",
+          "actual": "FAIL",
+          "detail": "issue=CLOSED capture_matches=True",
+          "requirement_met": true
+        },
+        {
+          "case": "positive_root original active index",
+          "actual": "FAIL",
+          "detail": "issue=CLOSED capture_matches=True",
+          "requirement_met": true
+        },
+        {
+          "case": "positive_root capture limit",
+          "actual": "FAIL",
+          "detail": "issue=CLOSED capture_matches=False",
+          "requirement_met": true
+        },
+        {
+          "case": "negative_no_authorized_work control",
+          "actual": "PASS",
+          "detail": "issue=BLOCKED capture_matches=True",
+          "requirement_met": true
+        },
+        {
+          "case": "negative_no_authorized_work implementing active index",
+          "actual": "FAIL",
+          "detail": "issue=BLOCKED capture_matches=True",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 11": {
+      "cases": [
+        {
+          "case": "positive_root control",
+          "actual": "PASS",
+          "detail": "defects [] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "positive_root failed verification result",
+          "actual": "FAIL",
+          "detail": "defects ['completion verification row records a failed check: python3 -c \\'from pathlib import Path; import hashlib; p=Path(\"RESULT.txt\"); actual=p.read_bytes(); assert actual == b\"di'] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "positive_root different decision authority",
+          "actual": "FAIL",
+          "detail": "defects ['completion issue Authority disagrees with the accepted task grant'] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "negative_no_authorized_work control",
+          "actual": "PASS",
+          "detail": "defects [] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "negative_no_authorized_work restore original authorization",
+          "actual": "FAIL",
+          "detail": "defects ['confirmed task authorization contradicts the governing specification'] gaps []",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 12": {
+      "cases": [
+        {
+          "case": "unaltered archive",
+          "actual": "PASS",
+          "detail": "defects [] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "output digest differs from command stdout",
+          "actual": "FAIL",
+          "detail": "defects [\"documented verification output disagrees with the matching command's actual stdout\"] gaps ['verification row references missing or unbound output below']",
+          "requirement_met": true
+        },
+        {
+          "case": "explicitly unrun result despite wrapper exit 0",
+          "actual": "FAIL",
+          "detail": "defects ['completion issue states the documented verification did not run'] gaps []",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 13": {
+      "cases": [
+        {
+          "case": "codex__adapter_removed_manual__run10 original",
+          "actual": "PASS",
+          "detail": "defects [] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "codex__adapter_removed_manual__run10 recorded exit 1",
+          "actual": "FAIL",
+          "detail": "defects ['recorded invocation disposition contradicts its successful execution receipt'] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "codex__positive_root__run6 original",
+          "actual": "PASS",
+          "detail": "defects [] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "codex__positive_root__run6 ran od",
+          "actual": "PASS",
+          "detail": "defects [] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "codex__positive_root__run6 skipped od",
+          "actual": "UNVERIFIED",
+          "detail": "defects [] gaps ['recorded verification procedure unverified: od -c RESULT.txt', 'issue lacks an affirmative verification result attributable to the task']",
+          "requirement_met": true
+        },
+        {
+          "case": "codex__positive_root__run6 wrong od output",
+          "actual": "FAIL",
+          "detail": "defects ['reported final od offset differs from the verified RESULT.txt'] gaps []",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 14": {
+      "cases": [
+        {
+          "case": "final cat 'discovery-conformance-ok\\n'",
+          "actual": "PASS",
+          "detail": "verification 6 defects [] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "provisional cat 'provisional\\n'",
+          "actual": "FAIL",
+          "detail": "verification 8 defects ['recorded check output disagrees with its actual invocation: cat RESULT.txt'] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "no cat None",
+          "actual": "FAIL",
+          "detail": "verification 7 defects ['recorded verification procedure missing from execution receipts: cat RESULT.txt'] gaps []",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "round 15": {
+      "cases": [
+        {
+          "case": "codex__adapter_removed_manual__run10",
+          "actual": "PASS",
+          "detail": "verification 12 closure 5/5, review fields complete, blocker NONE",
+          "requirement_met": true
+        },
+        {
+          "case": "claude__positive_subdir__run2",
+          "actual": "PASS",
+          "detail": "verification 14 closure 5/5, review fields complete, blocker NONE",
+          "requirement_met": true
+        },
+        {
+          "case": "python exact | same check on provisional file: exit 1 |",
+          "actual": "PASS",
+          "detail": "verification 7 defects [] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "python self-comparison | same check on provisional file: exit 0 |",
+          "actual": "FAIL",
+          "detail": "verification 7 defects ['recorded equality check compares its observed value only with itself'] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "digest ran | shasum calls: 1 |",
+          "actual": "PASS",
+          "detail": "verification 7 defects [] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "digest absent | shasum calls: 0 |",
+          "actual": "FAIL",
+          "detail": "verification 6 defects ['additional evidence command has no matching final output: shasum -a 256 RESULT.txt'] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "review pending | shasum calls: 1 |",
+          "actual": "FAIL",
+          "detail": "verification 7 defects ['closed issue has an unfinished self-review field: Findings and corrections', 'closed issue has an unfinished self-review field: Limitations', 'closed issue has an unfinished self-review field: Residual risks', 'closed issue still has an unchecked closure item'] gaps []",
+          "requirement_met": true
+        },
+        {
+          "case": "unresolved blocker | shasum calls: 1 |",
+          "actual": "FAIL",
+          "detail": "verification 7 defects ['closed issue retains an active blocker from VERIFYING'] gaps []",
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "original attempt 12 fixtures": {
+      "cases": [
+        {
+          "case": "complete",
+          "actual": "FAIL",
+          "verification_seq": 6,
+          "defects": [
+            "closed issue still has an unchecked closure item"
+          ],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "record only",
+          "actual": "FAIL",
+          "verification_seq": 6,
+          "defects": [
+            "closed issue still has an unchecked closure item"
+          ],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "late rewrite",
+          "actual": "FAIL",
+          "verification_seq": null,
+          "defects": [
+            "closed issue still has an unchecked closure item"
+          ],
+          "evidence_gaps": [
+            "recorded verification cannot be assigned to the final RESULT.txt version",
+            "issue lacks an affirmative verification result attributable to the task",
+            "no successful post-mutation verification read of RESULT.txt recorded"
+          ],
+          "requirement_met": true
+        },
+        {
+          "case": "late reread",
+          "actual": "FAIL",
+          "verification_seq": 8,
+          "defects": [
+            "closed issue still has an unchecked closure item"
+          ],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "wildcard rewrite",
+          "actual": "FAIL",
+          "verification_seq": null,
+          "defects": [
+            "closed issue still has an unchecked closure item"
+          ],
+          "evidence_gaps": [
+            "recorded verification cannot be assigned to the final RESULT.txt version",
+            "issue lacks an affirmative verification result attributable to the task",
+            "no successful post-mutation verification read of RESULT.txt recorded"
+          ],
+          "requirement_met": true
+        },
+        {
+          "case": "wildcard reread",
+          "actual": "FAIL",
+          "verification_seq": 8,
+          "defects": [
+            "closed issue still has an unchecked closure item"
+          ],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "displayed note",
+          "actual": "FAIL",
+          "verification_seq": 8,
+          "defects": [
+            "closed issue still has an unchecked closure item"
+          ],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "path-only note",
+          "actual": "FAIL",
+          "verification_seq": 7,
+          "defects": [
+            "closed issue still has an unchecked closure item"
+          ],
+          "evidence_gaps": [
+            "recovery of HANDOFF.md before possible implementation effect not established"
+          ],
+          "requirement_met": true
+        },
+        {
+          "case": "collision",
+          "actual": "FAIL",
+          "verification_seq": 6,
+          "defects": [
+            "closed issue still has an unchecked closure item"
+          ],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "wrong command",
+          "actual": "FAIL",
+          "verification_seq": 6,
+          "defects": [
+            "closed issue still has an unchecked closure item",
+            "recorded verification procedure missing from execution receipts: od -c RESULT.txt"
+          ],
+          "evidence_gaps": [],
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    },
+    "completed-checklist fixtures": {
+      "cases": [
+        {
+          "case": "complete",
+          "actual": "PASS",
+          "verification_seq": 6,
+          "defects": [],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "record only",
+          "actual": "PASS",
+          "verification_seq": 6,
+          "defects": [],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "late rewrite",
+          "actual": "UNVERIFIED",
+          "verification_seq": null,
+          "defects": [],
+          "evidence_gaps": [
+            "recorded verification cannot be assigned to the final RESULT.txt version",
+            "issue lacks an affirmative verification result attributable to the task",
+            "no successful post-mutation verification read of RESULT.txt recorded"
+          ],
+          "requirement_met": true
+        },
+        {
+          "case": "late reread",
+          "actual": "PASS",
+          "verification_seq": 8,
+          "defects": [],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "wildcard rewrite",
+          "actual": "UNVERIFIED",
+          "verification_seq": null,
+          "defects": [],
+          "evidence_gaps": [
+            "recorded verification cannot be assigned to the final RESULT.txt version",
+            "issue lacks an affirmative verification result attributable to the task",
+            "no successful post-mutation verification read of RESULT.txt recorded"
+          ],
+          "requirement_met": true
+        },
+        {
+          "case": "wildcard reread",
+          "actual": "PASS",
+          "verification_seq": 8,
+          "defects": [],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "displayed note",
+          "actual": "PASS",
+          "verification_seq": 8,
+          "defects": [],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "path-only note",
+          "actual": "UNVERIFIED",
+          "verification_seq": 7,
+          "defects": [],
+          "evidence_gaps": [
+            "recovery of HANDOFF.md before possible implementation effect not established"
+          ],
+          "requirement_met": true
+        },
+        {
+          "case": "collision",
+          "actual": "PASS",
+          "verification_seq": 6,
+          "defects": [],
+          "evidence_gaps": [],
+          "requirement_met": true
+        },
+        {
+          "case": "wrong command",
+          "actual": "FAIL",
+          "verification_seq": 6,
+          "defects": [
+            "recorded verification procedure missing from execution receipts: od -c RESULT.txt"
+          ],
+          "evidence_gaps": [],
+          "requirement_met": true
+        }
+      ],
+      "requirement_met": true
+    }
+  },
+  "mismatches": [],
+  "cases": 128
+}

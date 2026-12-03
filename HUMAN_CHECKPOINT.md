@@ -1,6 +1,6 @@
 # Human checkpoint
 
-Updated 2026-12-03T11:11:30Z by agent:Codex-discovery-maple. The [fifteenth independent review](EVIDENCE/EVIDENCE-20261203T110832Z-discovery-review-round-15.md) signed CHANGES_REQUIRED with two material findings on discovery target `0572a23`. The deterministic suite passed 235 tests. The historical host observations remain bounded to their recorded profiles. Native event 49 returned attempt 15 and the dispatcher selected an implementer for attempt 16. Both findings can be addressed within the existing milestone. Order 6 remains at attempt 0. [Operational handoff](HANDOFF.md).
+Updated 2026-12-03T11:19:50Z by agent:Codex-discovery-r2-attempt4. The [fifteenth independent review](EVIDENCE/EVIDENCE-20261203T110832Z-discovery-review-round-15.md) returned two findings on verification and SELF closure. Discovery attempt 16 submitted `714d4d9db04d7f5e0acfd677a7b785f8eb30513d` for fresh independent review after checking bound assertions and additional measurements, current blockers and the required self-review/checklist. The [attempt 16 replay](EVIDENCE/discovery-attempt-16/README.md) covers the two bounded historical profiles, including manual run 10. Codex root has two standard successes plus collision run 4. The applicable matrix has 24 PASS, 5 FAIL, 19 UNVERIFIED and 2 OBSERVE. Additional live sessions and spend are zero. The scope amendment remains accepted. Order 6 has not started. [Operational handoff](HANDOFF.md).
 
 ## Owner decisions
 
