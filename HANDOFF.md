@@ -4,8 +4,8 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T06:59:39Z`, agent:Codex-discovery-lantern.
-- **Repository state:** Follow-up branch `repair/effect-composition`, no upstream. Native review submission `76db7ba`. The reviewer is committing round 4 evidence, issue and handoff records. Attempt 3 retains its original verified target and review.
+- **Snapshot updated UTC:** `2026-12-03T07:01:57Z`, agent:Codex-discovery-lantern.
+- **Repository state:** Follow-up branch `repair/effect-composition`, no upstream. Native review submission `76db7ba`. Review round committed at `0a39f5d`. Native event 16 returned attempt 4 to CHANGES_REQUIRED. The transition commit contains the issue event and reviewer reconciliation. Attempt 3 retains its original verified target and review.
 - **Evidence cutoff:** Verified target `21b94f22315a24bf219d25c6ce61414643dd386b`. The [fourth independent review](EVIDENCE/EVIDENCE-20261203T065939Z-discovery-review-round-4.md) found one open material finding after the 152-record replay.
 - **External checks:** Earlier remote check recorded main at 5c5e102. This local review used no external queries. No non-terminal background tasks.
 - **Stale when:** Reconcile HEAD, the remote ref, the owning issue and the latest review before acting.
@@ -16,7 +16,7 @@ The scope amendment is accepted. Four classes of offline counterexamples keep di
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `REVIEW` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 4 review found R2 still open. Native transition pending. | [Independent review](EVIDENCE/EVIDENCE-20261203T065939Z-discovery-review-round-4.md). |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 4 returned to CHANGES_REQUIRED with R2 open. | [Independent review](EVIDENCE/EVIDENCE-20261203T065939Z-discovery-review-round-4.md). |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -28,13 +28,13 @@ The scope amendment is accepted. Four classes of offline counterexamples keep di
 
 ## Next Action
 
-Record the native reviewer transition for the committed fourth review round.
+Begin native discovery fix attempt 5 for R2 using the fourth review’s offline controls.
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
-| 2026-12-03T06:59:39Z | agent:Codex-discovery-lantern | Reviewed attempt 4 on its immutable target. R2 remains open. |
+| 2026-12-03T07:01:57Z | agent:Codex-discovery-lantern | Recorded the native CHANGES_REQUIRED transition for attempt 4. R2 remains open. |
 | 2026-12-03T06:53:28Z | agent:Codex-discovery-r2-attempt4 | Submitted the verified attempt-4 target on the original discovery contract after offline replay. |
 | 2026-12-03T03:56:15Z | agent:Codex-discovery-peer-20261203 | Returned the verified target to CHANGES_REQUIRED with one discovery R2 finding. The real run-10 result stands. |
 | 2026-12-03T03:45:10Z | agent:Codex-effect-composition | Submitted attempt 3 at 4752a80 after all 32 removal controls refused. The pipeline recorded PASS. |

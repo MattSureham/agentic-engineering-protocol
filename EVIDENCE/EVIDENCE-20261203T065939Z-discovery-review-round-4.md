@@ -46,3 +46,7 @@ I examined the verification command and output for all 14 completed-task PASS ob
 | `git diff --check 5c5e102..HEAD` and `git status --short --ignored` in detached target | Exit 0, no issues or generated repository files |
 
 **UNKNOWN.** Future harness behavior, version changes, backend model routing, and reliability outside the recorded profiles. Historical automatic runs used the archived bridge and fixture bytes. The later run-10 verification text supports its documented manual fallback observation. New live sessions, rotation, remote mutation and the autonomy demonstration were outside this review and were not run. This review supplies no live authorization.
+
+## Native transition
+
+The committed round is `0a39f5d57bea0b9c64eb6f22a3ccc63056d2634d`. On that clean tree, `python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-lantern --to CHANGES_REQUIRED` exited 0. A subsequent read of the owning issue showed event 16 at 2026-12-03T07:01:57Z with actor `agent:Codex-discovery-lantern`, one open material finding, native state CHANGES_REQUIRED and issue status IMPLEMENTING. The read-only dispatcher selected an implementer for attempt 5.
