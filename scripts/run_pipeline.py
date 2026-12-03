@@ -2243,7 +2243,7 @@ def _parse_latest_review(text: str, path: str) -> ReviewRound:
     body = section[heading.end():]
 
     def field(name: str) -> str:
-        pattern = re.compile(r"^- \*\*" + re.escape(name) + r":\*\*[ \t]+(?P<value>[^\n]+?)[ \t]*$", re.MULTILINE)
+        pattern = re.compile(r"^- \*\*" + re.escape(name) + r":\*\*\s+`?(?P<value>[^`\n]+)`?\s*$", re.MULTILINE)
         matches = list(pattern.finditer(body))
         if len(matches) != 1:
             raise PipelineError("AEP-PIPE-REVIEW", path, "latest review must contain exactly one {!r} field".format(name), 2)
