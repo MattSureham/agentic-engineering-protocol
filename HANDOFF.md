@@ -4,19 +4,19 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T09:50:08Z` by agent:Codex-discovery-rowan.
-- **Repository state:** `repair/effect-composition` has no upstream. Signed review `ed8f8d8766556f37f0e6ed97dad709fe8712ac3e` is followed by the record-only commit containing this snapshot, event 37 and its evidence. The review began from clean submission `8518389f59e2f800b8a565cc8881d246d3b64e23`.
-- **Evidence cutoff:** 2026-12-03T09:50:08Z. Event 37 returned attempt 11 to CHANGES_REQUIRED, with one open material finding on `a29e38ecd41555b3c060ea4c0e08b8690328b1ea`. [Independent round 11](EVIDENCE/EVIDENCE-20261203T094655Z-discovery-review-round-11.md)
-- **External checks:** Cached `origin/main` resolved locally to `5c5e102fa06864b95df53952e11f99cd34c012e9` during review. Remote freshness is unknown.
+- **Snapshot updated UTC:** `2026-12-03T10:12:18Z` by agent:Codex-discovery-r2-attempt4.
+- **Repository state:** Attempt 12 submitted for independent review on the follow-up branch. Its state-machine base is `320eaf64ba829bf08e9fa86b87a74f4c35c16091`.
+- **Evidence cutoff:** Verified target `6d0c80c8886375d75ad35c24519c14d0626b2520`. [Eleventh independent review](EVIDENCE/EVIDENCE-20261203T094655Z-discovery-review-round-11.md) and [target controls and replay](EVIDENCE/discovery-attempt-12/README.md).
+- **External checks:** Origin main verified at `5c5e102fa06864b95df53952e11f99cd34c012e9`.
 - **Stale when:** Reconcile later changes to HEAD, working files, remote main, the owning issue, review or verification receipt.
 
-The scope amendment is accepted. The discovery evaluator still certifies contradictory final authority and verification records in offline controls. Historical Codex root coverage comprises two standard completions and a third on the merged bridge. Claude has three standard completions at each claimed start directory. Order 6 remains AUTHORIZED at attempt 0. No non-terminal background task is recorded.
+The scope amendment is accepted. Codex root has two standard positives plus the independently completed collision variant. Claude retains three standard positives at both root and subdirectory start. Order 6 has not started.
 
 ## Active Issues
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 11 returned at event 37 with R2 open on authority and verification claims. | [Review and controls](EVIDENCE/EVIDENCE-20261203T094655Z-discovery-review-round-11.md) |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `REVIEW` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 12 submitted following the eleventh-round R2 corrections. | [Controls and evidence](EVIDENCE/discovery-attempt-12/README.md). |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -28,12 +28,13 @@ The scope amendment is accepted. The discovery evaluator still certifies contrad
 
 ## Next Action
 
-An eligible implementer opens discovery fix attempt 12 for R2 through the native `CHANGES_REQUIRED → IN_PROGRESS` transition.
+An independent reviewer assesses discovery target `6d0c80c8886375d75ad35c24519c14d0626b2520` and records the disposition in the owning issue.
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-03T10:12:18Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 12 after checking the eleven independent rounds and the matching-command controls and the 152-session replay. |
 | 2026-12-03T09:49:42Z | agent:Codex-discovery-rowan | Recorded event 37 returning discovery attempt 11 after independent review [ed8f8d8](EVIDENCE/EVIDENCE-20261203T094655Z-discovery-review-round-11.md) identified three contradictory outcomes within R2. |
 | 2026-12-03T09:35:58Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 11 after checking the ten review rounds, final record consistency and the 152-session replay. |
 | 2026-12-03T09:21:29Z | agent:Codex-discovery-linden | Recorded native event 34 returning attempt 10 to CHANGES_REQUIRED. |
