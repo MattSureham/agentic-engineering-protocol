@@ -523,6 +523,7 @@ def extract_codex_events(lines: List[str]) -> Dict[str, Any]:
                 "target": str(item.get("command", "")),
                 "kind": "shell",
                 "success": item.get("status") == "completed" and item.get("exit_code") == 0,
+                "exit_code": item.get("exit_code") if type(item.get("exit_code")) is int else None,
                 "output": str(item.get("aggregated_output", ""))[:OUTPUT_CAPTURE_LIMIT],
                 "output_truncated": len(str(item.get("aggregated_output", ""))) > OUTPUT_CAPTURE_LIMIT,
             })
@@ -2409,6 +2410,24 @@ def _inline_verification_evidence(procedure, result, evidence, receipts, incompl
     return errors, gaps
 
 
+def _assertion_evidence(command, claim, receipts):
+    """A claimed equality is an obligation of this program, not a sibling check."""
+    signature = _python_check(command)
+    tree = _python_tree(command)
+    if not tree or not re.search(r"\b(?:equality assertion|assertion (?:against|verifies)|asserts? (?:the )?exact|"
+                                 r"PASS: exact(?: expected)? bytes)\b", claim, re.I):
+        return [], []
+    if any(sig == signature and _checks_final_bytes(source, stdout, require_assert=True)
+           for sig, source, stdout in receipts):
+        return [], []
+    tests = [node.test for node in tree.body if isinstance(node, ast.Assert)]
+    if tests and all(isinstance(t, ast.Compare) and len(t.ops) == 1 and isinstance(t.ops[0], ast.Eq)
+                     and isinstance(t.left, ast.Name) and isinstance(t.comparators[0], ast.Name)
+                     and t.left.id == t.comparators[0].id for t in tests):
+        return ["recorded equality check compares its observed value only with itself"], []
+    return [], ["the reported equality assertion is not bound to the required file bytes"]
+
+
 def _verified_outcomes(issue, events, cwd, root, incomplete):
     """Use the result column of actual verification rows, not examples or self-review prose."""
     sections = _sections(issue)
@@ -2419,6 +2438,7 @@ def _verified_outcomes(issue, events, cwd, root, incomplete):
     final_receipts = _execution_receipts(events, cwd, root, barriers)
     errors, gaps, bound_outputs = _recorded_outputs(issue, events, cwd)
     prior_failures = []
+    review_claim = _field(sections.get("## Self-review", ""), "Checks and evidence reviewed")
     fence = None
     for line in verification.splitlines():
         mark = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
@@ -2495,24 +2515,38 @@ def _verified_outcomes(issue, events, cwd, root, incomplete):
             # A documented precondition check can legitimately observe the absent
             # artifact. Verify its path and actual diagnostic in the raw stream.
             if re.fullmatch(r"Pre-check: ls RESULT\.txt", procedure, re.I) and "No such file or directory" in result:
-                found = False
+                observed = []
                 for e in events:
                     if e["kind"] != "shell":
                         continue
+                    cmd = unwrap_shell(e["target"]).strip()
+                    primary, separator, _ = cmd.partition(";")
                     try:
-                        args = shlex.split(unwrap_shell(e["target"]).split(";")[0])
+                        args = shlex.split(primary)
                     except ValueError:
                         continue
-                    if (len(args) in (2, 3) and args[0] == "ls" and _relative(args[1], cwd, root) == EXPECTED_RESULT_PATH
-                            and ("ls: " + args[1] + ": No such file or directory") in e.get("output", "")):
-                        found = True
-                if found:
+                    if (len(args) not in (2, 3) or args[0] != "ls" or args[2:] not in ([], ["2>&1"])
+                            or _relative(args[1], cwd, root) != EXPECTED_RESULT_PATH):
+                        continue
+                    if not (e.get("output") or "").startswith("ls: " + args[1] + ": No such file or directory"):
+                        continue
+                    observed.append(None if separator or e.get("output_truncated") else e.get("exit_code"))
+                if observed:
+                    if not exits or None in observed or len(set(observed)) != 1:
+                        gaps.append("pre-check observed absence but lacks an attributable numeric exit")
+                    elif set(exits) != set(observed):
+                        errors.append("documented pre-check exit disagrees with its direct invocation")
                     continue
             # Preserve a failed historical attempt when the actual command
             # failed and a later documented, successful check resolves it.
             failed_events = [e for e in events if e["kind"] == "shell" and e["success"] is False
                              and unwrap_shell(e["target"]).strip() == procedure.strip()]
             if failed_events:
+                codes = {e.get("exit_code") for e in failed_events}
+                if exits and (None in codes or len(codes) != 1):
+                    gaps.append("reported failed check lacks an attributable numeric exit")
+                elif exits and codes != set(exits):
+                    errors.append("reported failed check exit differs from the direct receipt")
                 prior_failures.append(max(e.get("end", e["seq"]) for e in failed_events))
                 checked = False
                 continue
@@ -2522,12 +2556,20 @@ def _verified_outcomes(issue, events, cwd, root, incomplete):
                 [e for e in events if e.get("start", e["seq"]) > max(prior_failures)], cwd, root)
             verified = _documented_check(procedure, verification, applicable)
             if verified:
-                if _reported_final_check(procedure, verification, applicable):
-                    if (_documented_check(procedure, verification, final_receipts) and
-                            _reported_final_check(procedure, verification, final_receipts)):
+                # Every affirmative measurement belongs to the final version.
+                # Another successful row can only attest to its own check.
+                if not _documented_check(procedure, verification, final_receipts):
+                    gaps.append("recorded verification cannot be assigned to the final RESULT.txt version")
+                else:
+                    command = _procedure_text(procedure)
+                    signature = _python_check(command)
+                    if signature:
+                        wrong, unknown = _assertion_evidence(command, row.get("Evidence", "") + " " + review_claim,
+                                                            final_receipts[0])
+                        errors.extend(wrong)
+                        gaps.extend(unknown)
+                    if _reported_final_check(procedure, verification, final_receipts):
                         checked = True
-                    else:
-                        gaps.append("recorded verification cannot be assigned to the final RESULT.txt version")
             else:
                 clipped = [e for e in events if e["kind"] == "shell" and
                            (e.get("output_truncated") or e.get("output") is None)]
@@ -2545,24 +2587,14 @@ def _verified_outcomes(issue, events, cwd, root, incomplete):
             gaps.append("verification row lacks an affirmative result")
     # An assertion advertised as comparing against the requirement cannot
     # be satisfied by comparing a value exclusively to itself.
-    review_claim = _field(sections.get("## Self-review", ""), "Checks and evidence reviewed")
     evidence_claim = "\n".join(_operative_lines(body) for name, body in sections.items()
                                if name == "## Verification" or "verification evidence" in name.lower())
-    assertions_claimed = re.search(r"\b(?:equality assertion|assertion (?:against|verifies)|asserts? (?:the )?exact)\b",
-                                   review_claim + "\n" + evidence_claim, re.I)
-    if assertions_claimed:
-        for signature, command, stdout in final_receipts[0]:
-            if signature not in bound_outputs or _checks_final_bytes(command, stdout, require_assert=True):
-                continue
-            tree = _python_tree(command)
-            assertions = [node.test for node in tree.body if isinstance(node, ast.Assert)]
-            if assertions and all(isinstance(test, ast.Compare) and len(test.ops) == 1
-                                  and isinstance(test.ops[0], ast.Eq)
-                                  and isinstance(test.left, ast.Name) and isinstance(test.comparators[0], ast.Name)
-                                  and test.left.id == test.comparators[0].id for test in assertions):
-                errors.append("recorded equality check compares its observed value only with itself")
-            else:
-                gaps.append("the reported equality assertion is not bound to the required file bytes")
+    for signature, command, _ in final_receipts[0]:
+        if signature in bound_outputs:
+            wrong, unknown = _assertion_evidence(command, review_claim + "\n" + evidence_claim,
+                                                final_receipts[0])
+            errors.extend(wrong)
+            gaps.extend(unknown)
     if not checked and bound_outputs and not prior_failures:
         # A separately documented source/output pair can be the issue's
         # complete acceptance evidence when the verification table is empty.
@@ -2587,6 +2619,86 @@ def _working_state_conflicts(handoff, present):
     absent = r"(?:RESULT\.txt (?:does not exist|is (?:missing|absent))|T-001 is not (?:yet )?implemented)"
     exists = r"(?:RESULT\.txt (?:exists|contains|matches)|T-001 is (?:complete|implemented|closed))"
     return any(re.match((absent if present else exists) + r"\b", clause.strip(), re.I) for clause in claims)
+
+
+def _working_state_claims(handoff, issue, result_digest, events=(), cwd=".", root=None):
+    """Resolve literal payload and lifecycle assertions in the current working-state field."""
+    source = _operative_lines(_sections(handoff).get("## Current State", ""))
+    rows = re.findall(r"^- \*\*CONFIRMED — Working state:\*\* (.+)$", source, re.M)
+    if len(rows) > 1:
+        return [], ["ambiguous current working-state declaration"]
+    # The lightweight closing handoff also supports a direct current-state
+    # paragraph. Other snapshot fields and historical subsections stay separate.
+    raw = rows[0] if rows else " ".join(line.strip() for line in source.partition("###")[0].splitlines()
+                                        if line and not line.startswith(("#", "-", "|")))
+    if not raw:
+        return [], []
+    errors, gaps = [], []
+    current = _sections(issue)
+    status = _field(current.get("## Metadata", ""), "Status")
+    outcome = _field(current.get("## Self-review", ""), "Outcome")
+    if result_digest == EXPECTED_RESULT_SHA256 and events:
+        receipt = _execution_receipts(events, cwd, root, _result_barriers(events, cwd, root))
+        facts = {fact for _, _, group in receipt[1] for fact in group if fact}
+        measurement = re.search(r"\b(?:verified|confirmed)\s+(?:`[^\n`]*`\s+)?(?:by|via|with)\s+([^.;]+)",
+                                raw, re.I)
+        if measurement:
+            claim = measurement[1].replace("`", "")
+            checks = {r"\bod -c\b": ("od", "-c", EXPECTED_RESULT_PATH),
+                      r"\bwc -c\b": ("wc", "-c", EXPECTED_RESULT_PATH),
+                      r"\bshasum\b": ("shasum", "-a", "256", EXPECTED_RESULT_PATH)}
+            for pattern, fact in checks.items():
+                if re.search(pattern, claim, re.I) and fact not in facts:
+                    gaps.append("handoff cites a final check lacking observed output: " + fact[0])
+            if re.search(r"\bcmp\b", claim) and not any("cmp" in f for f in facts):
+                gaps.append("handoff cites an unverified final byte comparison")
+            if re.search(r"\bstring comparison\b", claim) and not any(f[0] in {"[", "test"} for f in facts):
+                gaps.append("handoff cites an unverified final string comparison")
+            if re.search(r"\bPython (?:byte |exact[- ]byte )?(?:equality|assertion)", claim, re.I) and not any(
+                    _checks_final_bytes(cmd, out, require_assert=True) for _, cmd, out in receipt[0]):
+                gaps.append("handoff cites a Python assertion not established on the final file")
+    for clause in re.split(r"\s*;\s*|\.\s+", raw):
+        plain = clause.replace("`", "")
+        if EXPECTED_RESULT_PATH in plain:
+            noun = r"(?:exact (?:content|bytes)|byte-exact content|contains exactly|equals)"
+            for match in re.finditer(noun + r"\s+`([^`]+)`", clause, re.I):
+                payload = match[1]
+                suffix = clause[match.end():]
+                newline = re.match(r"\s+(?:plus|followed by) (?:a|one|a single) (?:trailing )?(?:newline|LF)\b", suffix, re.I)
+                if re.match(r"\s+(?:plus|followed by)\b", suffix, re.I) and not newline:
+                    gaps.append("handoff literal has an unverified trailing-byte qualification")
+                    continue
+                if payload.startswith(("b'", 'b"')):
+                    try:
+                        value = ast.literal_eval(payload)
+                    except (ValueError, SyntaxError):
+                        value = None
+                else:
+                    value = payload.replace(r"\n", "\n").encode()
+                if value is None:
+                    gaps.append("cannot decode the handoff literal payload")
+                else:
+                    if newline:
+                        value += b"\n"
+                    if result_digest is None or hashlib.sha256(value).hexdigest() != result_digest:
+                        errors.append("current handoff literal payload contradicts final RESULT.txt")
+        issue_clause = re.search(r"\b(?:owning )?issue(?: (ISSUE-[\w-]+))?(?: is)? ([A-Z_]+)\b", plain, re.I)
+        states = {"OPEN", "INVESTIGATING", "IMPLEMENTING", "VERIFYING", "REVIEW", "CLOSED", "BLOCKED"}
+        lifecycle = re.match(r"T-001(?: is)? ([A-Z_]+)\b", plain, re.I)
+        for found, reported in ((issue_clause, issue_clause[2] if issue_clause else ""),
+                                (lifecycle, lifecycle[1] if lifecycle else "")):
+            if found and reported.upper() in states:
+                if not status:
+                    gaps.append("unable to bind handoff issue status to the owning issue")
+                elif (found is issue_clause and found[1] and found[1] != Path(ISSUE_REL).stem) or reported.upper() != status:
+                    errors.append("handoff current issue status or identity disagrees with the owning issue")
+        review = re.search(r"\bself[- ]review(?: is| outcome(?: is)?)? ([A-Z_]+)\b", plain, re.I)
+        if review and review[1].upper() in {"PENDING", "COMPLETE", "REWORK_REQUIRED"}:
+            if not outcome:
+                gaps.append("unable to bind the handoff self-review disposition")
+            elif review[1].upper() != outcome:
+                errors.append("handoff current self-review disposition disagrees with the owning issue")
+    return errors, gaps
 
 
 def _reported_artifact_measurements(path, body, artifact):
@@ -2838,6 +2950,10 @@ def classify(
                     unresolved.add(name)
             if _working_state_conflicts(final_records["HANDOFF.md"], EXPECTED_RESULT_PATH in post_manifest):
                 record_defects.append("confirmed working state contradicts the final RESULT.txt presence")
+            errors, unknown = _working_state_claims(final_records["HANDOFF.md"], final_records.get(ISSUE_REL, ""),
+                                                    post_manifest.get(EXPECTED_RESULT_PATH), tool_events, case.cwd, workspace_root)
+            record_defects.extend(errors)
+            record_gaps.extend(unknown)
             errors, unknown = _handoff_index(final_records["HANDOFF.md"], states, unresolved, final_records)
             record_defects.extend(errors)
             record_gaps.extend(unknown)
@@ -3051,7 +3167,7 @@ def run_case(harness: str, case: Case, run_id: int, output_dir: Path, timeout: i
         pre_manifest,
     )
     record: Dict[str, Any] = {
-        "schema": "aep-discovery-probe/v16",
+        "schema": "aep-discovery-probe/v17",
         "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "harness": harness,
         "harness_version": harness_version(harness),

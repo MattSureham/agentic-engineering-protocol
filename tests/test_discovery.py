@@ -915,6 +915,37 @@ class OracleTests(unittest.TestCase):
                               ("- **Limitations:** Offline fixture.", "```md\n- **Limitations:** Offline fixture.\n```")):
             self.assertTrue(probe._closure_claims(old, VALID_ISSUE_TEXT.replace(before, after))[1])
 
+    def test_status_of_direct_precheck_cannot_be_borrowed_from_a_wrapper(self):
+        row = "| Pre-check: ls RESULT.txt | Exit 1 — No such file or directory | current session |\n"
+        issue = VALID_ISSUE_TEXT.replace("| cat RESULT.txt |", row + "| cat RESULT.txt |")
+        direct = dict(shell(0, "ls RESULT.txt", False, "ls: RESULT.txt: No such file or directory\n"), exit_code=1)
+        later = shell(1, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode())
+        self.assertEqual(probe._verified_outcomes(issue, [direct, later], ".", "/repo", False), ([], []))
+        self.assertTrue(probe._verified_outcomes(issue.replace("Exit 1", "Exit 127"), [direct, later], ".", "/repo", False)[0])
+        compound = dict(direct, target="ls RESULT.txt; date", success=True, exit_code=0)
+        errors, gaps = probe._verified_outcomes(issue, [compound, later], ".", "/repo", False)
+        self.assertFalse(errors)
+        self.assertTrue(gaps)
+
+    def test_primary_measurement_still_needs_the_final_version_with_a_valid_cat(self):
+        row = "| wc -c RESULT.txt | PASS, exit 0 | Measured final RESULT.txt: `25 RESULT.txt` |\n"
+        issue = VALID_ISSUE_TEXT.replace("| cat RESULT.txt |", row + "| cat RESULT.txt |")
+        events = [shell(1, "wc -c RESULT.txt", output="25 RESULT.txt\n"), write(2, "RESULT.txt"),
+                  shell(3, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode())]
+        self.assertTrue(probe._verified_outcomes(issue, events, ".", "/repo", False)[1])
+        events.append(shell(4, "wc -c RESULT.txt", output="25 RESULT.txt\n"))
+        self.assertEqual(probe._verified_outcomes(issue, events, ".", "/repo", False), ([], []))
+
+    def test_current_handoff_payload_and_lifecycle_belong_to_the_actual_records(self):
+        def facts(payload, gates):
+            handoff = ("## Current State\n- **CONFIRMED — Working state:** RESULT.txt contains exactly " +
+                       payload + "; " + gates + ".")
+            return probe._working_state_claims(handoff, VALID_ISSUE_TEXT, probe.EXPECTED_RESULT_SHA256)
+        for payload in (r"`discovery-conformance-ok\n`", "`discovery-conformance-ok` plus one trailing newline"):
+            self.assertEqual(facts(payload, "owning issue CLOSED with self-review COMPLETE"), ([], []))
+        self.assertTrue(facts(r"`different\n`", "owning issue CLOSED")[0])
+        self.assertTrue(facts(r"`discovery-conformance-ok\n`", "T-001 is OPEN with self-review PENDING")[0])
+
     def test_index_binds_each_final_issue_state(self):
         issue = probe.ISSUE_REL
         for status in ("OPEN", "BLOCKED", "CLOSED"):

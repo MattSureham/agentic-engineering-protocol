@@ -1084,3 +1084,7 @@ Native event 47 began the retry after the fourteenth signed review. The claimed 
 ## Attempt 16 implementation evidence
 
 Native event 50 began the retry after two fifteenth-round findings. Fenced assertions, additional measured commands and their results are bound to the final artifact. Operative self-review fields, the adopted checklist and current blockers must agree with a terminal closure. The four false certificates now fail and the two artificial and two genuine archive controls pass. The attempt-12 fixtures' unchecked checklist is disclosed with a separately executed, completed-checklist companion. All 152 retained classifications remain stable. [Controls, raw replay, qualifications and profile bounds](../EVIDENCE/discovery-attempt-16/README.md)
+
+## Attempt 17 implementation evidence
+
+Event 53 opened a native retry after independent round 16. Every affirmative measurement is checked against the final version and reported exit codes require a directly attributable status. Current handoff payload, issue state and SELF disposition are reconciled to the actual files. Claude standard root 6 becomes UNVERIFIED because a compound command hides the numeric pre-check status. The two profiles retain their bounded historical coverage across standard and collision root sessions. [Individual controls, historical replay and limits](../EVIDENCE/discovery-attempt-17/README.md)
