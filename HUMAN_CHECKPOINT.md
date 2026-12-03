@@ -1,10 +1,10 @@
 # Human checkpoint
 
-Updated 2026-12-03T11:58:19Z by agent:Codex-discovery-r2-attempt4. Discovery attempt 18 submitted `109d3bb3c4e08f0d777a66db20791249b360e083` for independent review. The offline replay leaves one mandatory scenario without a qualifying historical witness. Claude automatic collision needs one fresh root session on the historical profile, bounded to USD 0.75 and 600 seconds, with no automatic retry. No live session has been authorized for this work. Both profiles retain their three automatic sessions and Codex manual 10 retains its final display. Order 6 remains at attempt 0. [Replay, proposed scope and stop conditions](EVIDENCE/discovery-attempt-18/README.md) · [Operational handoff](HANDOFF.md).
+Updated 2026-12-03T12:07:53Z by agent:Codex-discovery-willow-18. Discovery attempt 18 is blocked on one live observation. All offline repair for the concrete R2 finding is complete. Independent review on `109d3bb3c4e08f0d777a66db20791249b360e083` found zero open evaluator defects and one mandatory coverage gap. The strongest archived Claude collision run verified the correct final file and preserved the merged instructions, but delivered HANDOFF before the specification. Codex manual run 10 and three automatic sessions on each historical profile remain supported by the evidence. The order-6 demonstration remains at attempt 0. [Independent review](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md).
 
 ## Owner decisions
 
-No routine reapproval is needed. The previously deferred identity, concurrency, tracker and scale proposals remain outside this work. Bring any new trust or scope change to the owner before adoption.
+MattSureham can authorize exactly one fresh Claude Code 2.1.118 k3 root-start automatic collision session, limited to USD 0.75 and 600 seconds, with zero Codex sessions and zero retries. Record explicit execution authority in the decision issue before the implementer resumes. Withholding permission leaves discovery blocked. Any result exhausts the one shot. The prior Codex run-10 grant was consumed. [Resource decision and stop conditions](ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md).
 
 ## History
 

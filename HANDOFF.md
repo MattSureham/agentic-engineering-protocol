@@ -4,19 +4,20 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T11:58:19Z` by agent:Codex-discovery-r2-attempt4.
-- **Repository state:** Attempt 18 was submitted at native event 57. Its state-machine base is `e2d663ca065546f555c7c8a9626ef09139044ec1`.
-- **Evidence cutoff:** Target `109d3bb3c4e08f0d777a66db20791249b360e083`. [Ordered recovery, stop receipts and live coverage](EVIDENCE/discovery-attempt-18/README.md).
-- **External checks:** Direct origin main at submission was `5c5e102fa06864b95df53952e11f99cd34c012e9`.
-- **Stale when:** Reconcile subsequent changes to the branch, working files, remote, authority, review or evidence.
+- **Snapshot updated UTC:** `2026-12-03T12:07:53Z` by agent:Codex-discovery-willow-18.
+- **Repository state:** Local branch `repair/effect-composition`, no upstream. Native event 58 was recorded from the clean review commit `5f47c2b819954185c7a0c4d9c92dd3bd2d319b59`. This record-only reconciliation covers the owning issue, signed evidence, handoff and owner checkpoint.
+- **Evidence cutoff:** Detached target `109d3bb3c4e08f0d777a66db20791249b360e083`, review round 18 and native event 58. [Signed observations](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md).
+- **External checks:** At the 11:58 UTC submission the recorded direct origin main was `5c5e102fa06864b95df53952e11f99cd34c012e9`. This offline review did not refresh remote state.
+- **Stale when:** Branch, files, remote, linked evidence, owner decision, host profile or milestone state changes.
 
-Scope amendment accepted. Three qualifying automatic sessions remain on each profile. Only Claude automatic collision lacks a qualifying observation. Codex manual 10 remains verified and its launch authorization was consumed. No live sessions ran during this repair. Order 6 remains at attempt 0.
+Discovery attempt 18 is BLOCKED_HUMAN_AUTHORITY. Offline R2 repair is complete. The one open acceptance gap is a qualifying Claude automatic collision trace. Both profiles have three qualifying automatic sessions and manual fallback evidence. No background or live session is running for this review. The order-6 demonstration is authorized at attempt 0.
 
 ## Active Issues
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `REVIEW` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 18 awaits fresh review. Claude automatic collision lacks an ordered live witness. | [Replay and bounded one-session proposal](EVIDENCE/discovery-attempt-18/README.md). |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `BLOCKED` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 18 is blocked on live Claude collision evidence. Offline R2 is resolved. | [Round 18](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md). |
+| [`ISSUE-20261203T120436Z-claude-discovery-collision-authorization`](ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md) | `BLOCKED` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | One-shot Claude collision resource decision. | Owner records the bounded grant in this issue or leaves discovery blocked. |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -28,12 +29,13 @@ Scope amendment accepted. Three qualifying automatic sessions remain on each pro
 
 ## Next Action
 
-A fresh independent reviewer assesses discovery target `109d3bb3c4e08f0d777a66db20791249b360e083` and records the disposition.
+Human owner MattSureham records whether to authorize one bounded Claude collision session in the [decision issue](ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md).
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-03T12:07:53Z | agent:Codex-discovery-willow-18 | Recorded round 18 and native event 58. Dispatcher selects human escalation for the one missing live observation. |
 | 2026-12-03T11:58:19Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 18 after checking 160 controls and all 152 archived records. |
 | 2026-12-03T11:49:14Z | agent:Codex-discovery-elm | Persisted the signed seventeenth review and recorded native event 55. The dispatcher selects an implementer for attempt 18. |
 | 2026-12-03T11:37:00Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 17 after checking the original independent drivers, the reported output against the actual verification call, and the 152-record replay. |

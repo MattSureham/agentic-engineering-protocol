@@ -49,3 +49,24 @@ The three qualifying Claude automatic sessions are standard root 3 and subdirect
 Four Claude collision traces span the archive. The two oldest omit the owning issue update. The attempt-2 trace lacks the final content read and the changed record bodies. In attempt-3-final run 1, the spec request and delivery have raw positions 11 and 14, and HANDOFF has positions 12 and 13. No full handoff reread occurred before work. Its merged instruction and KEEP marker survive, its task output is present, and the independent final display is event 17. The command with the write and an initial byte dump received no final-display credit. The recorded order leaves the remaining criterion unverified. Local replay or another platform's successful collision cannot establish what a new Claude session would do. [Collision run 1](discovery-conformance/attempt-3-final/claude__negative_collision__run1.json)
 
 The minimal outstanding resource decision is one Claude Code 2.1.118 k3 root-start automatic collision session under the original tool, trust and ordinary-prompt conditions, at most USD 0.75 and 600 seconds, zero Codex sessions and zero retries. Local package metadata identifies version 2.1.118. Current k3 routing and service availability remain unknown. A decision to withhold the run leaves the milestone blocked. Earlier supplementary Codex authority was consumed. A successful run would still require verification, independent review and separate recording through the native pipeline. [Owner decision issue](../ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md)
+
+## Native escalation
+
+From clean review-record commit `5f47c2b819954185c7a0c4d9c92dd3bd2d319b59`, I invoked the native transition. It exited 0 and changed only the owning issue. A separate subsequent read of that issue showed its actual event content.
+
+```sh
+python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-willow-18 --to BLOCKED_HUMAN_AUTHORITY --blocker-issue ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md
+rg -A8 '"sequence": 58' ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md
+```
+
+```text
+PASS MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 AWAITING_PEER_REVIEW -> BLOCKED_HUMAN_AUTHORITY issue=ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md
+      "sequence": 58,
+      "utc": "2026-12-03T12:07:53Z",
+      "actor": "agent:Codex-discovery-willow-18",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "BLOCKED_HUMAN_AUTHORITY",
+      "reason": "Human authority is required; linked blocker ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md defines the unblock condition."
+```
+
+The issue status is BLOCKED. The read-only dispatcher returns `ROLE human-escalation`, `STATE BLOCKED_HUMAN_AUTHORITY` and no expected command. The pending decision is owned by human:MattSureham. Order 6 remains at attempt 0.
