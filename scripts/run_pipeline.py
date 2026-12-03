@@ -1237,17 +1237,31 @@ def _verify_record_history(root: Path, issue: str, anchor: str, tip: str,
     if parents and _git(root, ["log", "--full-history", "-m", "-1", "--format=%H",
                                "-S" + heading, *parents, "--", issue]).stdout.strip():
         raise PipelineError("AEP-PIPE-SCOPE", issue, "anchor skips an earlier version of this dated record")
-    revisions = _git(root, ["rev-list", "--reverse", "--topo-order", "--ancestry-path",
+    revisions = _git(root, ["rev-list", "--reverse", "--topo-order", "--parents",
                             anchor + ".." + tip]).stdout.splitlines()
     qualified_conditions: Set[str] = set()
     needs_self_assessment = False
     native = {}
     checked = {}
-    for revision in [anchor] + revisions:
-        blob = _git(root, ["rev-parse", "--verify", revision + ":" + issue], check=False)
-        if blob.returncode:
+    versions = {}
+
+    def version(revision: str) -> str:
+        if revision not in versions:
+            result = _git(root, ["rev-parse", "--verify", revision + ":" + issue], check=False)
+            versions[revision] = result.stdout.strip() if result.returncode == 0 else ""
+        return versions[revision]
+
+    for line in [anchor] + revisions:
+        revision, *parents = line.split()
+        oid = version(revision)
+        # Follow the approved lineage, plus every incoming edge that changes
+        # the issue on a branch forked before approval. Unrelated commits on
+        # that branch can inherit an older (or absent) record.
+        if revision != anchor and not any(parent in native for parent in parents):
+            if all(version(parent) == oid for parent in parents) and (parents or not oid):
+                continue
+        if not oid:
             raise PipelineError("AEP-PIPE-SCOPE", issue, "record absent during registered history")
-        oid = blob.stdout.strip()
         if oid not in checked:
             snapshot = _git(root, ["cat-file", "blob", oid]).stdout
             checked[oid] = _verify_historical_record(snapshot, issue, review_class, block, kind, qualified_conditions)
@@ -1255,7 +1269,6 @@ def _verify_record_history(root: Path, issue: str, anchor: str, tip: str,
                 needs_self_assessment |= not _canonical_self_record(snapshot, issue, block)
         native[revision] = checked[oid]
         if revision != anchor and not native[revision]:
-            parents = _git(root, ["show", "-s", "--format=%P", revision]).stdout.split()
             if any(native.get(parent) for parent in parents):
                 raise PipelineError("AEP-PIPE-SCOPE", issue, "native record disappeared during registered history")
 
