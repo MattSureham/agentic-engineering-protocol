@@ -41,3 +41,17 @@ For resolution, validate the identified procedure and claimed result in operativ
 - **Reproducible results.** Darwin arm64 and Python 3.9.6 with the Command Line Tools first on PATH. In a clean detached checkout, `python3 -B -m unittest discover -s tests -p test_discovery.py -q` ran 106 tests in 0.367s and exited 0. `python3 -B scripts/validate_protocol.py` printed `PASS structural protocol validation (package_files=10 handoffs=2)`. `git diff --check 98a2470 f7494a1` produced no output. The coordinator separately passed the 242-test repository suite on the same SHA in 85.735s.
 - **Offline replay.** `python3 -B EVIDENCE/discovery-attempt-17/verify_controls.py ../controls.json` ran 153 controls with zero mismatches and regenerated the submitted file byte for byte. `python3 -B EVIDENCE/discovery-attempt-17/replay.py ../replay.json --full ../rows.json` reproduced the committed receipt. The v17 results are 24 PASS, 41 FAIL, 79 UNVERIFIED and eight OBSERVE among 152 records. The full rows SHA-256 is `a3b9c3d2b3447e9e152588f384538c4b7abd935537883dd76a85993b790c107a`. The final 50 have 23 PASS, five FAIL, 20 UNVERIFIED and two OBSERVE under the submitted evaluator. The findings above qualify those outputs.
 - **Independent reproduction.** From the clean target run `python3 -B /absolute/path/to/reviewer_cases.py` using the linked driver. It executed seven local cases, read their records back and inspected the unmodified historical traces. Exit 0 means the reproductions completed. Its SHA-256 is `a62f18b90df06d03ee926caac7aacffa72b7fe5b548de232ec7c049393412743`. Only the local event envelopes are synthetic. These controls neither certify another host version nor assess arbitrary Markdown, shell or Python.
+
+## Native return
+
+The issue round and signed evidence were committed in `31ea296809b3b84a6201ba9c380b047937054926`. From the clean branch at that revision, `python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-elm --to CHANGES_REQUIRED` printed `PASS MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 AWAITING_PEER_REVIEW -> CHANGES_REQUIRED` and exited 0. A separate subsequent read using `rg -A9 '"sequence": 55' ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md` showed the following content.
+
+```json
+      "sequence": 55,
+      "utc": "2026-12-03T11:49:14Z",
+      "actor": "agent:Codex-discovery-elm",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "CHANGES_REQUIRED",
+```
+
+The issue metadata was reread as IMPLEMENTING. The dispatcher reported ROLE implementer and STATE CHANGES_REQUIRED for the authorized fix attempt 18. Order 6 remains at attempt 0.
