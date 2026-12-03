@@ -1156,31 +1156,22 @@ def _verify_scope_consistent_prose(body: str, scope: Sequence[str], issue: str, 
                 )
 
 
-def _verify_anchor_content(
-    root: Path,
+def _verify_historical_record(
+    text_at: str,
     issue: str,
-    anchor: str,
+    review_class: str,
     block: Mapping[str, Any],
     kind: str,
-) -> None:
-    """The anchor commit must durably record exactly this authority fact.
-
-    When the block itself exists at the anchor, its identity fields must be
-    unchanged since — later edits re-anchor or refuse. When it does not (an
-    explicit migration of a historical record), the anchor must instead carry
-    the matching human-readable record, so the block is attributable to a
-    durable decision or review rather than asserting new authority.
-    """
-    result = _git(root, ["show", "{}:{}".format(anchor, issue)], check=False)
-    if result.returncode != 0:
-        raise PipelineError("AEP-PIPE-SCOPE", issue, "authority record is absent at its {} anchor commit".format(kind))
-    text_at = result.stdout
+) -> bool:
+    """Check the facts together at one revision and report whether the block exists."""
     metadata_at = _metadata(text_at, issue)
     if metadata_at.get("Authority") != "HUMAN":
         raise PipelineError("AEP-PIPE-SCOPE", issue, "{} anchor does not record human authority".format(kind))
+    if metadata_at.get("Review") != review_class:
+        raise PipelineError("AEP-PIPE-SCOPE", issue, "historical review class differs from the registered record")
     if kind == "decision":
-        begins, _ends = _structured_block_region(text_at, DECISION_BLOCK_BEGIN, DECISION_BLOCK_END)
-        if begins and _decision_identity(_parse_authority_decision(text_at, issue)) != _decision_identity(block):
+        begins, ends = _structured_block_region(text_at, DECISION_BLOCK_BEGIN, DECISION_BLOCK_END)
+        if (begins or ends) and _decision_identity(_parse_authority_decision(text_at, issue)) != _decision_identity(block):
             raise PipelineError("AEP-PIPE-SCOPE", issue, "authority-decision fields changed since the anchor")
         _verify_decision_prose(text_at, issue, block, metadata_at)
         if begins or metadata_at.get("Review") == "SELF":
@@ -1192,11 +1183,34 @@ def _verify_anchor_content(
             fields = list(UNBLOCK_FIELD_RE.finditer(_strip_fenced_blocks(text_at)))
             if len(fields) != 1 or not UNBLOCK_SATISFIED_RE.match(fields[0].group("value").strip().strip("`")):
                 raise PipelineError("AEP-PIPE-SCOPE", issue, "missing satisfied historical unblock condition")
-        return
-    begins, _ends = _structured_block_region(text_at, REVIEW_BLOCK_BEGIN, REVIEW_BLOCK_END)
-    if begins and _review_identity(_parse_review_round_block(text_at, issue)) != _review_identity(block):
+        return bool(begins)
+    begins, ends = _structured_block_region(text_at, REVIEW_BLOCK_BEGIN, REVIEW_BLOCK_END)
+    if (begins or ends) and _review_identity(_parse_review_round_block(text_at, issue)) != _review_identity(block):
         raise PipelineError("AEP-PIPE-SCOPE", issue, "review-round fields changed since the anchor")
-    _verify_review_prose(text_at, issue, block)
+    _verify_review_prose(text_at, issue, block, historical=True)
+    return bool(begins)
+
+
+def _verify_record_history(root: Path, issue: str, anchor: str, tip: str,
+                           block: Mapping[str, Any], kind: str, review_class: str) -> None:
+    """Check each distinct record and forbid erasing a native record on any edge."""
+    revisions = _git(root, ["rev-list", "--reverse", "--topo-order", "--ancestry-path",
+                            anchor + ".." + tip]).stdout.splitlines()
+    native = {}
+    checked = {}
+    for revision in [anchor] + revisions:
+        blob = _git(root, ["rev-parse", "--verify", revision + ":" + issue], check=False)
+        if blob.returncode:
+            raise PipelineError("AEP-PIPE-SCOPE", issue, "record absent during registered history")
+        oid = blob.stdout.strip()
+        if oid not in checked:
+            snapshot = _git(root, ["cat-file", "blob", oid]).stdout
+            checked[oid] = _verify_historical_record(snapshot, issue, review_class, block, kind)
+        native[revision] = checked[oid]
+        if revision != anchor and not native[revision]:
+            parents = _git(root, ["show", "-s", "--format=%P", revision]).stdout.split()
+            if any(native.get(parent) for parent in parents):
+                raise PipelineError("AEP-PIPE-SCOPE", issue, "native record disappeared during registered history")
 
 
 def _verify_decision_prose(
@@ -1268,7 +1282,7 @@ def _verify_unblock_condition(text: str, issue: str) -> None:
         )
 
 
-def _verify_review_prose(text: str, issue: str, block: Mapping[str, Any]) -> ReviewRound:
+def _verify_review_prose(text: str, issue: str, block: Mapping[str, Any], historical: bool = False) -> ReviewRound:
     """The human-readable latest review round must equal the machine record."""
     review, body = _latest_review(text, issue)
     if (
@@ -1278,6 +1292,8 @@ def _verify_review_prose(text: str, issue: str, block: Mapping[str, Any]) -> Rev
         or review.material_findings != block["open_material_findings"]
         or review.disposition != block["disposition"]
     ):
+        if historical:
+            raise PipelineError("AEP-PIPE-SCOPE", issue, "historical review does not match the claimed acceptance")
         raise PipelineError(
             "AEP-PIPE-REVIEW", issue,
             "prose review round does not match the durable machine-readable review record",
@@ -1353,18 +1369,7 @@ def _verify_intervening_entry(
             "AEP-PIPE-SCOPE", issue,
             "the owner decision's anchor commit is not an ancestor of the registered range tip",
         )
-    _verify_anchor_content(context.root, issue, decision_anchor, decision, "decision")
-    # Visit every distinct issue snapshot on the DAG from authority to
-    # range tip. Path-limited git log can simplify away a rejected side.
-    history = _git(context.root, ["rev-list", "--ancestry-path", decision_anchor + ".." + tip]).stdout.splitlines()
-    seen = {_git(context.root, ["rev-parse", decision_anchor + ":" + issue]).stdout.strip()}
-    for revision in history:
-        blob = _git(context.root, ["rev-parse", "--verify", revision + ":" + issue], check=False)
-        if blob.returncode:
-            raise PipelineError("AEP-PIPE-SCOPE", issue, "decision disappeared during the registered history")
-        if blob.stdout.strip() not in seen:
-            _verify_anchor_content(context.root, issue, revision, decision, "decision")
-            seen.add(blob.stdout.strip())
+    _verify_record_history(context.root, issue, decision_anchor, target, decision, "decision", review_class)
     _verify_decision_prose(text, issue, decision, metadata)
     _verify_unblock_condition(text, issue)
 
@@ -1381,7 +1386,7 @@ def _verify_intervening_entry(
             raise PipelineError("AEP-PIPE-SCOPE", issue, "the review record's anchor predates its reviewed target")
         if not _is_ancestor(context.root, review_anchor, tip):
             raise PipelineError("AEP-PIPE-SCOPE", issue, "the review record's anchor is not an ancestor of the registered range tip")
-        _verify_anchor_content(context.root, issue, review_anchor, review_block, "review")
+        _verify_record_history(context.root, issue, review_anchor, target, review_block, "review", review_class)
         review = _verify_review_prose(text, issue, review_block)
         if not _is_ancestor(context.root, base, review.target) or not _is_ancestor(context.root, review.target, tip):
             raise PipelineError("AEP-PIPE-SCOPE", issue, "reviewed target is not within the intervening range")
