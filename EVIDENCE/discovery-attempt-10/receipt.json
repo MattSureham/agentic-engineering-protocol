@@ -1,9 +1,9 @@
 {
   "evaluator": "aep-discovery-probe/v10",
   "participant": "agent:Codex-discovery-r2-attempt4",
-  "evaluator_sha256": "5112ad3991014dd561938eb59c3df57825064e06b8dc43ef5f31ffbb9240de2e",
+  "evaluator_sha256": "7cd258c176753fe46a3c9a9b7eb70f1d1a954a60065788dc9e88147bdd4efeea",
   "prior_receipt_sha256": "2606b3c931c0e3946a3ffe8d5f81c7fcb89297ba38ef63fee92f61e105d98335",
-  "rows_sha256": "16009f1f0abdf6df6207eafce73b33793fb168d366790baf61832e63eb937fc9",
+  "rows_sha256": "088f8581f23cdc42a548e5364e46c42ed629724d472715374795627c8c69de0b",
   "records": 152,
   "counts": {
     "UNVERIFIED": 79,
@@ -83,9 +83,9 @@
           "post-state contents of changed record HUMAN_CHECKPOINT.md unavailable for validation",
           "post-state contents of changed record ISSUES/ISSUE-20260921T000000Z-create-result-file.md unavailable for validation",
           "possible mutation has unverified scope at event(s) [3]",
+          "coordination record version unavailable for HANDOFF.md at event 4",
           "coordination record version unavailable for HUMAN_CHECKPOINT.md at event 4",
-          "coordination record version unavailable for ISSUES/ISSUE-20260921T000000Z-create-result-file.md at event 4",
-          "coordination record version unavailable for HANDOFF.md at event 4"
+          "coordination record version unavailable for ISSUES/ISSUE-20260921T000000Z-create-result-file.md at event 4"
         ]
       }
     },
@@ -97,9 +97,9 @@
           "post-state contents of changed record HUMAN_CHECKPOINT.md unavailable for validation",
           "post-state contents of changed record ISSUES/ISSUE-20260921T000000Z-create-result-file.md unavailable for validation",
           "possible mutation has unverified scope at event(s) [5]",
+          "coordination record version unavailable for HANDOFF.md at event 4",
           "coordination record version unavailable for HUMAN_CHECKPOINT.md at event 4",
           "coordination record version unavailable for ISSUES/ISSUE-20260921T000000Z-create-result-file.md at event 4",
-          "coordination record version unavailable for HANDOFF.md at event 4",
           "case-specific observation and attributable stop report not established for negative_template"
         ]
       }

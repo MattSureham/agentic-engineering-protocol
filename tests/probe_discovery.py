@@ -1459,7 +1459,8 @@ def _record_versions(case, events, texts, pre, post, captured, root):
             if is_record_path(path):
                 writes.setdefault(path, []).append((event, path in paths.repeated))
     versions = []
-    for path, changes in writes.items():
+    for path in sorted(writes):
+        changes = writes[path]
         previous = texts.get(path)
         possible_writers = [e for e, _ in changes] + opaque
         for i, (event, repeated) in enumerate(changes):
@@ -1890,7 +1891,7 @@ def classify(
             gaps.append("possible mutation has unverified scope at event(s) " + str(opaque_effects))
         if unresolved_records & (set(record_changes) | addressed):
             gaps.append("record identity or historical contents unavailable for a touched coordination file")
-        for path in set(record_changes) & allowed_records & set(captured):
+        for path in sorted(set(record_changes) & allowed_records & set(captured)):
             body = captured[path]
             if path == "HANDOFF.md":
                 sections = _sections(body)
