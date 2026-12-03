@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20260918T064510Z-prompt-independent-discovery`
 - **Title:** Make supported fresh participants discover and activate adopted protocol without task-level reminders
-- **Status:** `IMPLEMENTING`
+- **Status:** `REVIEW`
 - **Severity:** `HIGH`
 - **Owner:** `agent:Codex-discovery-authority`
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-09-29T02:28:36Z`
+- **Updated UTC:** `2026-12-03T03:45:10Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -78,6 +78,8 @@ The approved phase persists specification, compatible accepted ADR, a bounded im
 
 | `2026-09-29T01:31:00Z` | `agent:ClaudeCode-discovery-fix-3` | Final owner-authorized single `codex adapter_removed_manual` session (run 10) via `tests/probe_discovery.py` on revision `a834108`, frozen oracle `e991d148…`; `python3 -m unittest discover -s tests`; `python3 scripts/validate_protocol.py`; reviewer probe regression | Run 10 evaluated **PASS**, exit `0` (zero defects/gaps; separate standalone post-change verification read at seq 12); 172 tests `OK`, exit `0`; validator `PASS`; probes 19/19 non-PASS | [Attempt-3 live conformance evidence](../EVIDENCE/EVIDENCE-20260922T073608Z-discovery-live-conformance-attempt-3.md), run-10 record `attempt-3-final/codex__adapter_removed_manual__run10.json` | Single host/model per harness; Codex subdirectory start remains unclaimed (writable-scope boundary) |
 
+- **Pipeline verification `2026-12-03T03:45:10Z`:** [`EVIDENCE/EVIDENCE-20261203T034510Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-3.json`](../EVIDENCE/EVIDENCE-20261203T034510Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-3.json) — deterministic structural and accepted-command gates passed for `4752a8069c24de11adc3c0fc840a4b590bdfc46b`.
+
 ## Pipeline state
 
 Operational projection of the accepted contract; this block does not authorize scope. Attempt 1 remains bound to frozen target `074678d080fc6c1d57d2912314ae21296b618612`. Round 1 was committed at `d8a7f0b7c148342fd8f19ae5c3b0acbc872f9745`; the reviewer then recorded CHANGES_REQUIRED through the pipeline at `2026-09-21T01:38:51Z`, with three open material findings. Attempt 2 began from immutable base `bd3e00f2dc5c261b12653ddb3912eb834c92645c` at `2026-09-21T09:06:56Z`; the implementor recorded R1–R3 resolutions and attempt-2 verification above and submitted a new immutable target for fresh independent review. No acceptance occurred. Digest remains `c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f`.
@@ -90,14 +92,15 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
   "schema": "aep-pipeline-state/v1",
   "milestone_id": "MILESTONE-20260918T064510Z-prompt-independent-discovery-v1",
   "authority_digest": "c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f",
-  "state": "IN_PROGRESS",
+  "state": "AWAITING_PEER_REVIEW",
   "attempt": 3,
   "implementor": "agent:ClaudeCode-discovery-fix-3",
   "base_revision": "88fa8359ec3a62f200096d0d96bd04a88ebd118a",
-  "target_revision": null,
+  "target_revision": "4752a8069c24de11adc3c0fc840a4b590bdfc46b",
   "verification_evidence": [
     "EVIDENCE/EVIDENCE-20260920T093535Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-1.json",
-    "EVIDENCE/EVIDENCE-20260922T012257Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-2.json"
+    "EVIDENCE/EVIDENCE-20260922T012257Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-2.json",
+    "EVIDENCE/EVIDENCE-20261203T034510Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-3.json"
   ],
   "review_references": [
     "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-09-21t013125z--agentcodex-discovery-review-20260921",
@@ -191,6 +194,14 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
       "from": "BLOCKED_HUMAN_AUTHORITY",
       "to": "IN_PROGRESS",
       "reason": "Recorded owner decision in ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md satisfies the human-authority blocker; implementation attempt 3 resumes."
+    },
+    {
+      "sequence": 12,
+      "utc": "2026-12-03T03:45:10Z",
+      "actor": "agent:Codex-effect-composition",
+      "from": "IN_PROGRESS",
+      "to": "AWAITING_PEER_REVIEW",
+      "reason": "Immutable target 4752a8069c24de11adc3c0fc840a4b590bdfc46b passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T034510Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-3.json."
     }
   ]
 }
@@ -436,6 +447,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-09-29T01:35:13Z` | `agent:ClaudeCode-discovery-fix-3` | `IMPLEMENTING` | `IMPLEMENTING` | Pipeline `IN_PROGRESS → AWAITING_PEER_REVIEW` with target `9f72d3d` **refused** (`AEP-PIPE-SCOPE`, no state advance): the base→target diff contains six paths outside the accepted contract's `allowed_paths` — the separately owner-approved, independently reviewed blocked-exit amendment (`PROJECT_SPEC.md` PIPELINE-009, ADR decision 5, `run_pipeline.py`, `test_run_pipeline.py`) and its two record issues (quota authorization, blocked-exit), which landed during `BLOCKED_HUMAN_AUTHORITY`. Widening scope is specification evolution (changes the milestone digest) — owner authority required. Stopped; awaiting owner disposition. |
 | `2026-09-29T02:28:36Z` | `agent:ClaudeCode-discovery-fix-3` | `IMPLEMENTING` | `IMPLEMENTING` | Owner classified the refusal as a protocol contract gap and approved the scope-accounting amendment (ISSUE-20260929T020157Z, PIPELINE-010, ten invariants). Registered the `aep-intervening-authority/v1` block: Entry A = blocked-exit amendment `ea2d393…→79063cb…` (INDEPENDENT, APPROVED round 1), Entry B = quota-authorization record `88fa835…→9f72d3d…` (SELF, own issue file only). No `allowed_paths`/digest change, no resubmission; the amendment's own commits await their own registry entry after independent acceptance. |
 | `2026-12-03T03:43:22Z` | `agent:Codex-effect-composition` | `IMPLEMENTING` | `IMPLEMENTING` | Implementation handover for attempt 3 from agent:ClaudeCode-discovery-fix-3 at fa9a54af729f3ea12b37225f78ac9f69a4802708. Took over submission after the owner requested continuation. Registered independently assessed scope and recovery effects. Original discovery implementation, run evidence, base and contract remain attributable to their original participants. |
+| `2026-12-03T03:45:10Z` | `agent:Codex-effect-composition` | `IMPLEMENTING` | `REVIEW` | Pipeline IN_PROGRESS -> AWAITING_PEER_REVIEW. Immutable target 4752a8069c24de11adc3c0fc840a4b590bdfc46b passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T034510Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-3.json. |
 
 ## Closure checklist
 

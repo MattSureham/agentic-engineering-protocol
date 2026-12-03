@@ -1,0 +1,329 @@
+{
+  "implementation": "9b8587cfb1fb26dfc1bde91413e95ecf12205c5f",
+  "round5": {
+    "summary": {
+      "all_bases_preserved": true,
+      "all_refusals_no_mutation": true,
+      "cases": 16,
+      "mismatches": [
+        "native_positive",
+        "legacy_positive"
+      ]
+    },
+    "cases": [
+      {
+        "case": "native_positive",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "legacy_positive",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "legacy_only_scope_widening",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "legacy_only_review_widening",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "legacy_only_scope_merge",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "native_only_scope_conflict",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "native_anchor_pending_rewritten",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "native_review_anchor_conflict_rewritten",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "self_native_anchor_pending_rewritten",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "self_legacy_unblock_rewritten",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "self_native_unblock_rewritten",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "self_current_not_authorized",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "native_revocation_erased",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "same_path_foreign_effect",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "sibling_authority_control",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      },
+      {
+        "case": "duplicate_structured_control",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true
+      }
+    ]
+  },
+  "round4": {
+    "all_bases_preserved": true,
+    "all_refusals_no_mutation": true,
+    "cases": 50,
+    "mismatches": [
+      "native_positive",
+      "legacy_positive",
+      "native_anchor_outside_range"
+    ]
+  },
+  "calibrated": [
+    {
+      "case": "native_positive",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "state": "AWAITING_PEER_REVIEW",
+      "base_preserved": true,
+      "refusal_no_mutation": null
+    },
+    {
+      "case": "historical_positive",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "state": "AWAITING_PEER_REVIEW",
+      "base_preserved": true,
+      "refusal_no_mutation": null
+    },
+    {
+      "case": "octopus_record_only",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "state": "AWAITING_PEER_REVIEW",
+      "base_preserved": true,
+      "refusal_no_mutation": null
+    },
+    {
+      "case": "complete_two_effects",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "state": "AWAITING_PEER_REVIEW",
+      "base_preserved": true,
+      "refusal_no_mutation": null
+    },
+    {
+      "case": "missing_proof",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    },
+    {
+      "case": "wrong_blob",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    },
+    {
+      "case": "missing_one_of_two",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    },
+    {
+      "case": "foreign_same_file",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    }
+  ],
+  "self": [
+    {
+      "case": "canonical_normal",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "state": "AWAITING_PEER_REVIEW",
+      "no_attribution_proof": true,
+      "side_in_full_history": null,
+      "side_in_ancestry_path": null
+    },
+    {
+      "case": "side_evidence_only",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "state": "AWAITING_PEER_REVIEW",
+      "no_attribution_proof": true,
+      "side_in_full_history": true,
+      "side_in_ancestry_path": false
+    },
+    {
+      "case": "side_structured_rejection",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "no_attribution_proof": true,
+      "side_in_full_history": true,
+      "side_in_ancestry_path": false
+    }
+  ],
+  "ordinary_cases": 12,
+  "split_parent_cases": 3,
+  "round1_migrated": {
+    "cases": 22,
+    "legacy_expectation_mismatches": [
+      "positive_independent",
+      "positive_self"
+    ],
+    "all_refusals_without_mutation": true
+  },
+  "round1_unadapted": {
+    "cases": 22,
+    "legacy_expectation_mismatches": [
+      "positive_independent",
+      "positive_self"
+    ],
+    "all_refusals_without_mutation": true
+  },
+  "round2_replays": {
+    "cases": 20,
+    "legacy_expectation_mismatches": [
+      "octopus_record_only"
+    ],
+    "all_refusals_without_mutation": true
+  },
+  "round3_replays": {
+    "cases": 15,
+    "legacy_expectation_mismatches": [
+      "merge_introduction_positive",
+      "rename_positive"
+    ],
+    "all_refusals_without_mutation": true
+  },
+  "targeted_tests": 59,
+  "complete_suite_tests": 207,
+  "structure": "PASS",
+  "diff_check": "PASS"
+}

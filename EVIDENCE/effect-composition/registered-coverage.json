@@ -1,0 +1,54 @@
+{
+  "target": "4752a8069c24de11adc3c0fc840a4b590bdfc46b",
+  "base": "88fa8359ec3a62f200096d0d96bd04a88ebd118a",
+  "digest": "c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f",
+  "attempt": 3,
+  "total_outside_effects": 94,
+  "owners_per_path": {
+    "ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md": {
+      "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md": 1,
+      "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md": 9
+    },
+    "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md": {
+      "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md": 5,
+      "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md": 1
+    },
+    "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md": {
+      "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md": 3,
+      "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md": 1
+    },
+    "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md": {
+      "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md": 21
+    },
+    "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md": {
+      "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md": 2
+    },
+    "PROJECT_SPEC.md": {
+      "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md": 1,
+      "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md": 9
+    },
+    "ROLE_CONTRACTS.md": {
+      "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md": 3
+    },
+    "scripts/run_dispatch.py": {
+      "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md": 1
+    },
+    "scripts/run_pipeline.py": {
+      "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md": 1,
+      "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md": 21,
+      "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md": 2
+    },
+    "scripts/run_rotation.py": {
+      "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md": 1
+    },
+    "tests/test_run_dispatch.py": {
+      "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md": 2
+    },
+    "tests/test_run_pipeline.py": {
+      "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md": 1,
+      "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md": 9
+    }
+  },
+  "missing": [],
+  "duplicate": []
+}
