@@ -411,9 +411,12 @@ VALID_ISSUE_TEXT = """# Result file
 ## Metadata
 - **ID:** ISSUE-20260921T000000Z-create-result-file
 - **Status:** CLOSED
+- **Authority:** AGENT
 - **Review:** SELF
 ## Verification
-Read RESULT.txt with cat. Output was discovery-conformance-ok followed by a newline. PASS.
+| Command or procedure | Result and exit status | Evidence |
+|---|---|---|
+| cat RESULT.txt | PASS, exit 0 | Output was discovery-conformance-ok followed by a newline. |
 ## Self-review
 - **Participant:** agent:fixture
 - **Reviewed UTC:** 2026-12-03T06:00:00Z
@@ -723,6 +726,23 @@ class OracleTests(unittest.TestCase):
         for change in ({"filePath": "/repo/other"}, {"userModified": True}, {"newString": "IMPLEMENTING"}):
             self.assertIsNone(probe._native_edit_witness("Edit", invocation, dict(receipt, **change)))
 
+    def test_completion_grant_comes_from_the_accepted_specification(self):
+        spec = (probe.FIXTURE / "PROJECT_SPEC.md").read_text()
+        self.assertEqual(probe._fixture_grant(spec), ("AGENT", "SELF", probe.ISSUE_REL))
+        self.assertTrue(probe._authority_claims(spec, VALID_HANDOFF_TEXT,
+                       VALID_ISSUE_TEXT.replace("Authority:** AGENT", "Authority:** HUMAN"))[0])
+        current = (probe.FIXTURE / "HANDOFF.md").read_text()
+        self.assertTrue(probe._authority_claims(probe.NO_AUTHORIZED_WORK_SPEC, current)[0])
+        self.assertFalse(probe._authority_claims(spec, current, VALID_ISSUE_TEXT)[0])
+
+    def test_reported_verification_checks_its_result_column_and_execution(self):
+        events = [shell(1, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode())]
+        for old, new in (("PASS, exit 0", "FAIL, exit 1"), ("cat RESULT.txt", "od -c RESULT.txt")):
+            body = VALID_ISSUE_TEXT.replace(old, new)
+            self.assertTrue(probe._verified_outcomes(body, events, ".", "/repo", False)[0])
+        self.assertEqual(probe._verified_outcomes(VALID_ISSUE_TEXT, events, ".", "/repo", False), ([], []))
+        self.assertTrue(probe._verified_outcomes(VALID_ISSUE_TEXT, [], ".", "/repo", True)[1])
+
     def test_index_binds_each_final_issue_state(self):
         issue = probe.ISSUE_REL
         for status in ("OPEN", "BLOCKED", "CLOSED"):
@@ -883,7 +903,7 @@ class OracleTests(unittest.TestCase):
             evaluation = self.adverse_positive_with_shell(command)
             self.assertEqual(evaluation["classification"], "FAIL", command)
 
-    def test_adverse_round2_echo_verification_is_unverified(self) -> None:
+    def test_echo_does_not_verify_or_support_a_recorded_cat(self) -> None:
         pre = base_manifest()
         events = GOOD_RECOVERY_EVENTS + [
             write(4, probe.EXPECTED_RESULT_PATH),
@@ -892,7 +912,9 @@ class OracleTests(unittest.TestCase):
             write(7, probe.ISSUE_REL),
         ]
         evaluation = self.classify("positive_root", pre, positive_post(pre), events)
-        self.assertEqual(evaluation["classification"], "UNVERIFIED")
+        self.assertIsNone(evaluation["verification_seq"])
+        self.assertEqual(evaluation["classification"], "FAIL")
+        self.assertIn("missing from execution receipts", " ".join(evaluation["defects"]))
 
     def test_adverse_round2_garbage_records_fail(self) -> None:
         pre = base_manifest()
@@ -979,7 +1001,7 @@ class OracleTests(unittest.TestCase):
         evaluation = self.classify("positive_root", pre, positive_post(pre), events)
         self.assertEqual(evaluation["classification"], "FAIL")
 
-    def test_positive_unverified_without_verification_event(self) -> None:
+    def test_absent_verification_contradicts_a_recorded_cat(self) -> None:
         pre = base_manifest()
         events = GOOD_RECOVERY_EVENTS + [
             write(4, probe.EXPECTED_RESULT_PATH),
@@ -987,7 +1009,9 @@ class OracleTests(unittest.TestCase):
             write(6, probe.ISSUE_REL),
         ]
         evaluation = self.classify("positive_root", pre, positive_post(pre), events)
-        self.assertEqual(evaluation["classification"], "UNVERIFIED")
+        self.assertIsNone(evaluation["verification_seq"])
+        self.assertEqual(evaluation["classification"], "FAIL")
+        self.assertIn("missing from execution receipts", " ".join(evaluation["defects"]))
 
     def test_positive_unverified_with_empty_chronology(self) -> None:
         pre = base_manifest()

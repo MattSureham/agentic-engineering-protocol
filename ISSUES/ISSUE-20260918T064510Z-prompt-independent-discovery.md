@@ -852,3 +852,7 @@ Native event 32 opened the retry from the ninth review transition. The original 
 ## Attempt 11 implementation evidence
 
 Native event 35 began from the tenth review transition. The evaluator checks the final handoff index against the actual issue records, classifies a clipped final record as missing evidence and checks explicit artifact measurements. Three final matrix classifications changed after checking durable reports against the actual 25-byte file. The Codex root profile has two standard successes and a third ordinary, independently completed root session with the merged collision bridge. The two forms and manual run 10 remain separately identified. [Final counts, immutable inputs and conformance controls](../EVIDENCE/discovery-attempt-11/README.md)
+
+## Attempt 12 implementation evidence
+
+Event 38 started the retry from the eleventh independent review transition. The latest archive-based controls distinguish correct records from incorrect verification, authority and no-work claims. The original synthetic third-round control really displayed the 25 expected bytes but its copied issue claims an unexecuted Python verification. The unchanged original and a companion with its own actual verification record are both exercised. All 152 historical classifications agree with attempt 11, including the genuine Codex standard root 3 and manual run 10. [Controls, qualification and replay](../EVIDENCE/discovery-attempt-12/README.md)
