@@ -1201,6 +1201,33 @@ def _verify_historical_record(
     return bool(begins)
 
 
+def _canonical_self_record(text: str, issue: str, decision: Mapping[str, Any]) -> bool:
+    """Recognize a closed record-only document; free text needs semantic review."""
+    begins, ends = _structured_block_region(text, DECISION_BLOCK_BEGIN, DECISION_BLOCK_END)
+    if begins:
+        # The caller has already validated this block and its historical identity.
+        text = text[:begins[0]] + text[ends[0] + len(DECISION_BLOCK_END):]
+    owner = decision["decided_by"]
+    condition = _unblock_value(text, issue)
+    if condition not in {"SATISFIED", "SATISFIED - owner decision recorded in this issue"}:
+        return False
+    metadata = _intervening_metadata(text, issue)
+    if metadata.get("Status") not in RESOLVED_ISSUE_STATUSES or metadata.get("ID") != Path(issue).stem:
+        return False
+    declaration = owner + " approved this separate authority record."
+    permitted = {
+        "# Intervening authority record", "# " + Path(issue).stem,
+        "## Metadata", "## Investigation and decision", "## Independent review rounds", "## Blocker",
+        "### Owner decision recorded " + decision["decided_utc"], declaration,
+        "- **ID:** `" + Path(issue).stem + "`", "- **Status:** `" + metadata["Status"] + "`",
+        "- **Authority:** `HUMAN`", "- **Review:** `SELF`", "- **Required:** `YES`", "- **Required:** `NO`",
+        "- **Blocked from:** `NOT BLOCKED`", "- **Blocker:** `NONE`", "- **Unblock owner:** `" + owner + "`",
+        "- **Unblock condition:** `" + condition + "`", "- **Unblock condition:** " + condition,
+    }
+    lines = [line for line in text.splitlines() if line.strip()]
+    return declaration in lines and len(lines) == len(set(lines)) and set(lines) <= permitted
+
+
 def _verify_record_history(root: Path, issue: str, anchor: str, tip: str,
                            block: Mapping[str, Any], kind: str, review_class: str) -> Tuple[Set[str], bool]:
     """Check each distinct record and forbid erasing a native record on any edge."""
@@ -1225,18 +1252,7 @@ def _verify_record_history(root: Path, issue: str, anchor: str, tip: str,
             snapshot = _git(root, ["cat-file", "blob", oid]).stdout
             checked[oid] = _verify_historical_record(snapshot, issue, review_class, block, kind, qualified_conditions)
             if kind == "decision" and review_class == "SELF":
-                # A closed record-only declaration can be checked literally.
-                # Free-form qualifications require assessment of the original
-                # text and changes even if the current text looks canonical.
-                prose = _strip_fenced_blocks(snapshot)
-                heading = DECISION_HEADING_RE.search(prose)
-                body = _decision_prose_body(prose, heading).strip()
-                if checked[oid]:
-                    body = body.replace(DECISION_BLOCK_BEGIN, "").replace(DECISION_BLOCK_END, "").strip()
-                canonical = block["decided_by"] + " approved this separate authority record."
-                condition = _unblock_value(snapshot, issue)
-                if body != canonical or condition not in {"SATISFIED", "SATISFIED - owner decision recorded in this issue"}:
-                    needs_self_assessment = True
+                needs_self_assessment |= not _canonical_self_record(snapshot, issue, block)
         native[revision] = checked[oid]
         if revision != anchor and not native[revision]:
             parents = _git(root, ["show", "-s", "--format=%P", revision]).stdout.split()
