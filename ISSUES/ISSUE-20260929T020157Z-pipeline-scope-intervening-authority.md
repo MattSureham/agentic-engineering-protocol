@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20260929T020157Z-pipeline-scope-intervening-authority`
 - **Title:** Scope validation compares raw attempt-base→target diffs and cannot distinguish durably authorized, independently accepted intervening changes from the current attempt's own changes
-- **Status:** `OPEN`
+- **Status:** `CLOSED`
 - **Severity:** `HIGH`
 - **Owner:** `human:MattSureham`
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-29T02:01:57Z`
-- **Updated UTC:** `2026-12-03T03:03:56Z`
+- **Updated UTC:** `2026-12-03T03:40:16Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md) `PIPELINE-002`, `PIPELINE-005`, `PIPELINE-007`, `PIPELINE-010`
 - **ADRs:** [ADR-20260814T015817Z](../ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md) decision 7
 - **Evidence:** [attempt-3 submission boundary](../EVIDENCE/EVIDENCE-20260922T073608Z-discovery-live-conformance-attempt-3.md); [blocked-exit review round 1](../EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md); [scope-attribution independent review round 1](../EVIDENCE/EVIDENCE-20260930T015159Z-scope-attribution-review-round-1.md); [scope-attribution independent review round 2](../EVIDENCE/EVIDENCE-20261008T020134Z-scope-attribution-review-round-2.md); [scope-attribution independent review round 3](../EVIDENCE/EVIDENCE-20261009T015211Z-scope-attribution-review-round-3.md); [scope-attribution independent review round 4](../EVIDENCE/EVIDENCE-20261012T015542Z-scope-attribution-review-round-4.md); [scope-attribution independent review round 5](../EVIDENCE/EVIDENCE-20261013T012716Z-scope-attribution-review-round-5.md)
@@ -230,6 +230,15 @@ Round-5 reconciliation (`2026-10-13T01:28:02Z`, `agent:Codex-scope-review-202610
 - **Evidence:** [Independent F1 review](../EVIDENCE/effect-composition/independent-review-final.md).
 - **Disposition:** `APPROVED`
 
+### 2026-12-03T03:40:16Z — agent:Codex-composition-peer
+
+- **Reviewed target:** `9b8587cfb1fb26dfc1bde91413e95ecf12205c5f`
+- **Scope:** Cumulative PIPELINE-010 amendment, original scope work and cross-issue migrations, canonical SELF correction, and composition of exact parent-relative effects. Recovery has its own separately accepted review at fa9a54a.
+- **Open material findings:** `0`
+- **Findings:** Review of f585eb2 found ambiguous peer identity/date and retrospective anchor selection. Final verification covers original grant and decision anchors, effective conditions, genuine independent acceptance, both parents of a shared merge and removal/duplication of one edge. Fifteen new cases conformed. All eleven round-5 material cases refused with preserved base and state. The exact implementation passed 207 offline tests, structural validation, and the baseline diff check.
+- **Evidence:** [Independent cumulative review](../EVIDENCE/effect-composition/composition-review.md). Participant agent:Codex-composition-peer did not implement any of the changes.
+- **Disposition:** `APPROVED`
+
 ## Blocker
 
 - **Blocked from:** `NOT BLOCKED`
@@ -266,6 +275,7 @@ Round-5 reconciliation (`2026-10-13T01:28:02Z`, `agent:Codex-scope-review-202610
 | `2026-12-03T02:30:31Z` | `agent:Codex-scope-repair` | `REVIEW` | `CLOSED` | Accepted ordinary issue resolution after independent APPROVED/0 and exact-target offline verification. Discovery remains IN_PROGRESS. |
 
 | `2026-12-03T03:03:56Z` | `agent:Codex-effect-composition` | `CLOSED` | `OPEN` | Owner relayed independent follow-up finding R5 on fa9a54a. Reopened pending original reproduction and re-review. |
+| `2026-12-03T03:40:16Z` | `agent:Codex-effect-composition` | `OPEN` | `CLOSED` | Recorded the original archive reproduction, independent SELF and cumulative scope approvals, and closed the ordinary amendment. Discovery submission and its independent review use separate records. |
 
 ## Closure checklist
 
