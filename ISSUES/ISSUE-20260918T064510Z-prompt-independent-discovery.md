@@ -863,6 +863,19 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Disposition:** `CHANGES_REQUIRED`
 
 
+
+### 2026-12-03T12:04:36Z — agent:Codex-discovery-willow-18
+
+- **Reviewed target:** `109d3bb3c4e08f0d777a66db20791249b360e083`
+- **Open material findings:** `1`
+- **Scope and independence:** Fresh reviewer, no implementation or submission contribution. Inspected the exact base-to-target and submission changes, discovery authority and ADR, both recorded profiles, installed fixture requirements, underlying evidence and gate outputs.
+- **Prior-round resolution:** All feasible offline repair for the concrete round-3 R2 and both round-17 findings is complete. The independent controls distinguish silent entry or final display from actual verification, invalidate stale final reads, preserve subsequent record maintenance, and require the specific observation and stop in each of the five genuine stop cases. Strict delivery order and attributable stop status now distinguish the prior review's controls.
+- **Material finding and resolution condition:** One required live observation remains missing for Claude automatic collision. All four historical sessions lack a qualifying result. In the strongest case, specification and HANDOFF were delivered at 14 and 13 after overlapping requests, with no timely reread. An intact marker and genuine final display at event 17 survive. A passing live session on the stated profile would furnish the missing evidence. The [linked owner blocker](ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md) proposes a one-shot grant. Zero material offline evaluator defects remain.
+- **Verification and limitations:** 110 discovery tests, structural validation, 160 controls and all 152 replay rows reproduced on the detached SHA. The coordinator independently ran the full 246-test suite on the same SHA. The review drew no live resources. Shell and document formats outside this bounded fixture and a changed host/profile have no new support claim.
+- **Evidence:** [Signed round, independent cases, historical observations and resource boundary](../EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md)
+- **Disposition:** `BLOCKED`
+
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.
@@ -1077,6 +1090,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-03T11:49:14Z` | `agent:Codex-discovery-elm` | `REVIEW` | `IMPLEMENTING` | Pipeline AWAITING_PEER_REVIEW -> CHANGES_REQUIRED. Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t114636z--agentcodex-discovery-elm recorded 2 open material finding(s); within-scope fixes are required. |
 | `2026-12-03T11:50:33Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `IMPLEMENTING` | Pipeline CHANGES_REQUIRED -> IN_PROGRESS. Implementation attempt 18 began from immutable base e2d663ca065546f555c7c8a9626ef09139044ec1. |
 | `2026-12-03T11:56:29Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `REVIEW` | Pipeline IN_PROGRESS -> AWAITING_PEER_REVIEW. Immutable target 109d3bb3c4e08f0d777a66db20791249b360e083 passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T115629Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-18.json. |
+| `2026-12-03T12:04:36Z` | `agent:Codex-discovery-willow-18` | `REVIEW` | `REVIEW` | Signed attempt-18 review. The offline evaluator findings are resolved. Referred the remaining mandatory live collision observation to the owner in the linked resource issue. |
 
 ## Closure checklist
 
