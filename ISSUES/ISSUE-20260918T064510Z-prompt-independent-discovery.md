@@ -669,3 +669,7 @@ The native retry from 25b68a5 addresses the fifth independent review's working-s
 ## Attempt 7 implementation evidence
 
 The retry from native event 22 uses one trace-scope check for positive and stop cases. Uncertain exits preserve possible writes, independently displayed changes are attributed, and coordination records require an observed write. The sixth-round genuine stop passes while both witnessed unauthorized changes fail. All original raw records remain intact. [Implementation evidence and complete replay procedure](../EVIDENCE/discovery-attempt-7/README.md)
+
+## Attempt 8 implementation evidence
+
+The native retry from bf578ee binds stop-case record maintenance to verified fixture records and individual new incident reports. The template, restored template, source-with-metadata and wrong-identity controls are refused; the genuine historical issue additions remain attributable. All 152 replay classifications agree with v7. [Current implementation evidence](../EVIDENCE/discovery-attempt-8/README.md)
