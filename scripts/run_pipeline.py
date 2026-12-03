@@ -1237,8 +1237,12 @@ def _verify_record_history(root: Path, issue: str, anchor: str, tip: str,
     if parents and _git(root, ["log", "--full-history", "-m", "-1", "--format=%H",
                                "-S" + heading, *parents, "--", issue]).stdout.strip():
         raise PipelineError("AEP-PIPE-SCOPE", issue, "anchor skips an earlier version of this dated record")
+    # A canonical SELF can advance without an independent history assessment.
+    # For an accepted round, earlier forks may still carry an unrelated prior
+    # round. The independent assessor binds those versions at its source.
+    options = [] if review_class == "SELF" else ["--ancestry-path"]
     revisions = _git(root, ["rev-list", "--reverse", "--topo-order", "--parents",
-                            anchor + ".." + tip]).stdout.splitlines()
+                            *options, anchor + ".." + tip]).stdout.splitlines()
     qualified_conditions: Set[str] = set()
     needs_self_assessment = False
     native = {}
@@ -1265,13 +1269,6 @@ def _verify_record_history(root: Path, issue: str, anchor: str, tip: str,
             raise PipelineError("AEP-PIPE-SCOPE", issue, "record absent during registered history")
         if oid not in checked:
             snapshot = _git(root, ["cat-file", "blob", oid]).stdout
-            if incoming and kind == "review":
-                # A fork may document the work before a peer has reviewed it.
-                # Validate any round on that fork that purports to represent
-                # this acceptance, including a contradictory structured block.
-                markers = _structured_block_region(snapshot, REVIEW_BLOCK_BEGIN, REVIEW_BLOCK_END)
-                if not any(markers) and heading not in _strip_fenced_blocks(snapshot):
-                    continue
             checked[oid] = _verify_historical_record(snapshot, issue, review_class, block, kind, qualified_conditions)
             if kind == "decision" and review_class == "SELF":
                 needs_self_assessment |= not _canonical_self_record(snapshot, issue, block)
