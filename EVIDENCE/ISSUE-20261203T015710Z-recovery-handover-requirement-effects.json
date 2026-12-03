@@ -1,0 +1,172 @@
+{
+  "schema": "aep-requirement-effects/v1",
+  "issue": "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md",
+  "authority": "AGENT",
+  "source": "10f9dccd63bd99712d19a47774b451af910fcd73",
+  "review_target": "2dbeb8ad739997a6750e447c0a2405a3293c8e70",
+  "reviewer": "agent:Codex-history-peer-20261203",
+  "contributors": [
+    "agent:Codex-scope-repair"
+  ],
+  "recorded_utc": "2026-12-03T03:42:04Z",
+  "basis": "The original accepted DISPATCH-002/003, PIPELINE-005 and PIPELINE-010 plus root BOOTSTRAP authorize a contract-preserving recovery defect fix. The ordinary issue at a7e7c5c identifies AGENT adoption, explicit owner request, independent review and its scope. The original historical acceptance now retained at fa9a54a independently addresses this work including an intervening CHANGES_REQUIRED round at 841745a; the subsequent 2dbeb8a corrects that finding. Git file authors use a shared local account. Participation rests on attributable issue/evidence records and independent judgment, not authentication.",
+  "grants": {
+    "independence": {
+      "anchor": "9621715346077d3651230dc4ad73262d4f74996f",
+      "requirement": "DISPATCH-002",
+      "quote": "No participant may review or accept its own implementation."
+    },
+    "dispatch": {
+      "anchor": "9621715346077d3651230dc4ad73262d4f74996f",
+      "requirement": "DISPATCH-003",
+      "quote": "the eligibility constraints that bind the next participant, and the concrete records or commands that participant is expected to produce"
+    },
+    "scope": {
+      "anchor": "6e39cea8ac46d909709ddaeeda1aa8d2df59ce08",
+      "requirement": "PIPELINE-010",
+      "quote": "Submission scope validation MUST distinguish changes attributable to the current attempt from unrelated intervening changes"
+    },
+    "peer": {
+      "anchor": "a6f2699a4bed2e1a08c9a506bad62204bd2d0086",
+      "requirement": "PIPELINE-005",
+      "quote": "`APPROVED` requires zero open material findings."
+    }
+  },
+  "effects": [
+    {
+      "parent": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
+      "commit": "a7e7c5c5f90d9235d5644773a87bb70d550c070d",
+      "path": "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "4d4ca21f9b010137e3f811c930fab91027089da1",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "change": "A",
+      "grant": "independence",
+      "basis": "Original accepted spec and BOOTSTRAP\u2019s start/resume and independent review rules are explicitly invoked by the a7e7c5c issue. Creates an ordinary AGENT issue documenting previously authorized manual resumption, accountable contributions and independent eligibility. It cites the accepted pipeline/dispatch requirements and preserves the existing contract and lifecycle."
+    },
+    {
+      "parent": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
+      "commit": "a7e7c5c5f90d9235d5644773a87bb70d550c070d",
+      "path": "ROLE_CONTRACTS.md",
+      "old_blob": "ab49b5d22665ebd15a86906cd479100eea9c57ff",
+      "new_blob": "33c1de888fd4f1b6cc76561e79836b78a90a778f",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "grant": "independence",
+      "basis": "Original accepted spec and BOOTSTRAP\u2019s start/resume and independent review rules are explicitly invoked by the a7e7c5c issue. Specifies the durable participant row for a manual successor, retained attempt base and exclusion of every actual implementation contributor from review and acceptance."
+    },
+    {
+      "parent": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
+      "commit": "a7e7c5c5f90d9235d5644773a87bb70d550c070d",
+      "path": "scripts/run_dispatch.py",
+      "old_blob": "ac538466acbf9aefff9e98bce0714a1371c255a4",
+      "new_blob": "8e4c390f112f3734b5a676869ca12ff98218a620",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "grant": "dispatch",
+      "basis": "Original accepted spec and BOOTSTRAP\u2019s start/resume and independent review rules are explicitly invoked by the a7e7c5c issue. Uses the actual committed scope preflight to suppress an impossible submission and applies the durable contributor set to reviewer/recorder eligibility. Both are within DISPATCH-003 plus DISPATCH-002."
+    },
+    {
+      "parent": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
+      "commit": "a7e7c5c5f90d9235d5644773a87bb70d550c070d",
+      "path": "scripts/run_pipeline.py",
+      "old_blob": "bbde5b04b0c2b6c76f39a73fee2e29cd4b6aee14",
+      "new_blob": "221f0ac8b25090e9ea5ea445892f5aea1e2b215b",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "grant": "independence",
+      "basis": "Original accepted spec and BOOTSTRAP\u2019s start/resume and independent review rules are explicitly invoked by the a7e7c5c issue. Reads handover rows at the immutable target and excludes their authors during review/acceptance, implementing the no-own-implementation rule."
+    },
+    {
+      "parent": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
+      "commit": "a7e7c5c5f90d9235d5644773a87bb70d550c070d",
+      "path": "scripts/run_rotation.py",
+      "old_blob": "2aa88eff1a105ccdeb1eb3aa2a9288bcdc015970",
+      "new_blob": "61986da2eb197cec780261d5b1e402485c510525",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "grant": "independence",
+      "basis": "Original accepted spec and BOOTSTRAP\u2019s start/resume and independent review rules are explicitly invoked by the a7e7c5c issue. Continues bound implementer selection and parses additional excluded-contributor eligibility constraints for reviewer and recorder selection."
+    },
+    {
+      "parent": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
+      "commit": "a7e7c5c5f90d9235d5644773a87bb70d550c070d",
+      "path": "tests/test_run_dispatch.py",
+      "old_blob": "0adbf6703b8d3c3942e2cc7ff211b321a5a48fd5",
+      "new_blob": "d97e2c79482b6d6182aaa88c8d5e540bbf08b271",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "grant": "dispatch",
+      "basis": "Original accepted spec and BOOTSTRAP\u2019s start/resume and independent review rules are explicitly invoked by the a7e7c5c issue. Fresh checkout and committed outside-scope fixtures verify the emitted actions, preserved approvals and attempt ancestry, including exclusion of the successor who implemented the target."
+    },
+    {
+      "parent": "a7e7c5c5f90d9235d5644773a87bb70d550c070d",
+      "commit": "841745a40f2cc7386bac483227b80d729ef3b16c",
+      "path": "ROLE_CONTRACTS.md",
+      "old_blob": "33c1de888fd4f1b6cc76561e79836b78a90a778f",
+      "new_blob": "cb1f6f469ce1e1327e6e4684ff76ce1fb79a981f",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "grant": "scope",
+      "basis": "The recovery issue at a7e7c5c requires retaining the original attempt base and accepted scope through handover. The role guide now describes descendants of the original base and the ordinary PIPELINE-010 range check instead of requiring a direct-parent target."
+    },
+    {
+      "parent": "841745a40f2cc7386bac483227b80d729ef3b16c",
+      "commit": "2dbeb8ad739997a6750e447c0a2405a3293c8e70",
+      "path": "ROLE_CONTRACTS.md",
+      "old_blob": "cb1f6f469ce1e1327e6e4684ff76ce1fb79a981f",
+      "new_blob": "fe70c873459da1e36870e0ea7630d6d46d378f38",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "grant": "independence",
+      "basis": "The recovery issue\u2019s declared continuity constraints at a7e7c5c and DISPATCH-002 apply. The independent review on 841745a found that missing handover attribution lost a known contributor. Role guide documents default submitter exclusion, the explicit submission-only declaration and precedence of actual handover contribution."
+    },
+    {
+      "parent": "841745a40f2cc7386bac483227b80d729ef3b16c",
+      "commit": "2dbeb8ad739997a6750e447c0a2405a3293c8e70",
+      "path": "scripts/run_pipeline.py",
+      "old_blob": "221f0ac8b25090e9ea5ea445892f5aea1e2b215b",
+      "new_blob": "248597a748edf8144ffa57e4c0965572c0ff9f59",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "grant": "independence",
+      "basis": "The recovery issue\u2019s declared continuity constraints at a7e7c5c and DISPATCH-002 apply. The independent review on 841745a found that missing handover attribution lost a known contributor. _handover_contributors combines the durable submission actor with recorded contributions; an explicit submission-only declaration has no effect on a handover contributor."
+    },
+    {
+      "parent": "841745a40f2cc7386bac483227b80d729ef3b16c",
+      "commit": "2dbeb8ad739997a6750e447c0a2405a3293c8e70",
+      "path": "tests/test_run_dispatch.py",
+      "old_blob": "d97e2c79482b6d6182aaa88c8d5e540bbf08b271",
+      "new_blob": "580eb87431b4d93a83ceffedf6fbac97585538ed",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "grant": "independence",
+      "basis": "The recovery issue\u2019s declared continuity constraints at a7e7c5c and DISPATCH-002 apply. The independent review on 841745a found that missing handover attribution lost a known contributor. Two actual submissions distinguish an omitted contribution row from the explicitly declared submission-only participant."
+    },
+    {
+      "parent": "2dbeb8ad739997a6750e447c0a2405a3293c8e70",
+      "commit": "fa9a54af729f3ea12b37225f78ac9f69a4802708",
+      "path": "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md",
+      "old_blob": "4d4ca21f9b010137e3f811c930fab91027089da1",
+      "new_blob": "f2dddcfe0b64d3740eeaddd3b0ff72217dcefa11",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "grant": "peer",
+      "basis": "Ordinary recovery review and closure record. Prior failed 841745a round is retained; a fresh reviewer accepted 2dbeb8a with zero findings and bounded the review to recovery and eligibility. The only recovery effect after the reviewed implementation is this review/closure edit."
+    }
+  ],
+  "owner_decision": null,
+  "from": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
+  "to": "fa9a54af729f3ea12b37225f78ac9f69a4802708"
+}

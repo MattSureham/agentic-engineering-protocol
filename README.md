@@ -34,7 +34,7 @@ The bounded participant-rotation runner is invoked with `python3 scripts/run_rot
 
 ## Running the authorized autonomy demonstration (live)
 
-The demonstration is order 6. Discovery is order 5, in progress on attempt 3. Its run-10 evidence is recorded. Submission awaits independent acceptance of the [scope-attribution amendment](ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md). For current work, read the amendment and [HANDOFF](HANDOFF.md), then inspect `python3 scripts/run_dispatch.py --json`. The live runner follows the selected milestone and consumes execution budget.
+Discovery is order 5. The original attempt 3 owns the run-10 evidence and its subsequent review. For its current state, verified target and eligible next participant, consult the [handoff](HANDOFF.md) and run `python3 scripts/run_dispatch.py --json`. The order-6 demonstration uses live sessions and consumes execution budget.
 
 When the dispatcher selects the demonstration, its canonical operator command remains:
 

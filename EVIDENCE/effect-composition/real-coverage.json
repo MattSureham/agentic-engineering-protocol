@@ -1,0 +1,87 @@
+{
+  "target": "10f9dccd63bd99712d19a47774b451af910fcd73",
+  "base": "88fa8359ec3a62f200096d0d96bd04a88ebd118a",
+  "contract_sha256": "c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f",
+  "all_parent_effects": 94,
+  "per_owner": {
+    "scope": 71,
+    "recovery": 11,
+    "A": 7,
+    "B": 5
+  },
+  "missing": [],
+  "path_effect_ownership": {
+    "ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md": {
+      "scope": 9,
+      "A": 1
+    },
+    "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md": {
+      "scope": 1,
+      "B": 5
+    },
+    "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md": {
+      "scope": 1,
+      "A": 3
+    },
+    "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md": {
+      "scope": 21
+    },
+    "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md": {
+      "recovery": 2
+    },
+    "PROJECT_SPEC.md": {
+      "scope": 9,
+      "A": 1
+    },
+    "ROLE_CONTRACTS.md": {
+      "recovery": 3
+    },
+    "scripts/run_dispatch.py": {
+      "recovery": 1
+    },
+    "scripts/run_pipeline.py": {
+      "scope": 21,
+      "recovery": 2,
+      "A": 1
+    },
+    "scripts/run_rotation.py": {
+      "recovery": 1
+    },
+    "tests/test_run_dispatch.py": {
+      "recovery": 2
+    },
+    "tests/test_run_pipeline.py": {
+      "scope": 9,
+      "A": 1
+    }
+  },
+  "lost_on_removal": {
+    "A": [
+      "ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md",
+      "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+      "PROJECT_SPEC.md",
+      "scripts/run_pipeline.py",
+      "tests/test_run_pipeline.py"
+    ],
+    "B": [
+      "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md"
+    ],
+    "scope": [
+      "ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md",
+      "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+      "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+      "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md",
+      "PROJECT_SPEC.md",
+      "scripts/run_pipeline.py",
+      "tests/test_run_pipeline.py"
+    ],
+    "recovery": [
+      "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md",
+      "ROLE_CONTRACTS.md",
+      "scripts/run_dispatch.py",
+      "scripts/run_pipeline.py",
+      "scripts/run_rotation.py",
+      "tests/test_run_dispatch.py"
+    ]
+  }
+}

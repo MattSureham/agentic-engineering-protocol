@@ -351,6 +351,39 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
       "paths": [],
       "recorded_utc": "2026-09-30T03:07:32Z",
       "recorded_by": "agent:ClaudeCode-discovery-fix-3"
+    },
+    {
+      "assessment": "accepted-requirement/v1",
+      "issue": "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md",
+      "paths": [
+        "ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md",
+        "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+        "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+        "ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md",
+        "PROJECT_SPEC.md",
+        "scripts/run_pipeline.py",
+        "tests/test_run_pipeline.py"
+      ],
+      "recorded_utc": "2026-12-03T03:42:04Z",
+      "recorded_by": "agent:Codex-history-peer-20261203",
+      "from": "ebfab74c40f0fa858f4297ff7d10db74f7de8bd8",
+      "to": "10f9dccd63bd99712d19a47774b451af910fcd73"
+    },
+    {
+      "assessment": "accepted-requirement/v1",
+      "issue": "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md",
+      "paths": [
+        "ISSUES/ISSUE-20261203T015710Z-recovery-handover.md",
+        "ROLE_CONTRACTS.md",
+        "scripts/run_dispatch.py",
+        "scripts/run_pipeline.py",
+        "scripts/run_rotation.py",
+        "tests/test_run_dispatch.py"
+      ],
+      "recorded_utc": "2026-12-03T03:42:04Z",
+      "recorded_by": "agent:Codex-history-peer-20261203",
+      "from": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
+      "to": "fa9a54af729f3ea12b37225f78ac9f69a4802708"
     }
   ]
 }
@@ -402,6 +435,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-09-29T01:31:00Z` | `agent:ClaudeCode-discovery-fix-3` | `IMPLEMENTING` | `IMPLEMENTING` | Owner-authorized final single session executed (1/1, no retry): `codex adapter_removed_manual` run 10 on revision `a834108` evaluated **PASS** (zero defects/gaps; verification read as separate standalone `cat` at seq 12 after mutation seq 8). Uniform frozen-oracle re-evaluation of all 50 records clean bar the disclosed historical refinement; 172 tests OK, validator PASS, probes 19/19 non-PASS. Acceptance criteria 1–5 established; no record reclassified. Review submission attempted next (refused by the scope gate — see following row). |
 | `2026-09-29T01:35:13Z` | `agent:ClaudeCode-discovery-fix-3` | `IMPLEMENTING` | `IMPLEMENTING` | Pipeline `IN_PROGRESS → AWAITING_PEER_REVIEW` with target `9f72d3d` **refused** (`AEP-PIPE-SCOPE`, no state advance): the base→target diff contains six paths outside the accepted contract's `allowed_paths` — the separately owner-approved, independently reviewed blocked-exit amendment (`PROJECT_SPEC.md` PIPELINE-009, ADR decision 5, `run_pipeline.py`, `test_run_pipeline.py`) and its two record issues (quota authorization, blocked-exit), which landed during `BLOCKED_HUMAN_AUTHORITY`. Widening scope is specification evolution (changes the milestone digest) — owner authority required. Stopped; awaiting owner disposition. |
 | `2026-09-29T02:28:36Z` | `agent:ClaudeCode-discovery-fix-3` | `IMPLEMENTING` | `IMPLEMENTING` | Owner classified the refusal as a protocol contract gap and approved the scope-accounting amendment (ISSUE-20260929T020157Z, PIPELINE-010, ten invariants). Registered the `aep-intervening-authority/v1` block: Entry A = blocked-exit amendment `ea2d393…→79063cb…` (INDEPENDENT, APPROVED round 1), Entry B = quota-authorization record `88fa835…→9f72d3d…` (SELF, own issue file only). No `allowed_paths`/digest change, no resubmission; the amendment's own commits await their own registry entry after independent acceptance. |
+| `2026-12-03T03:43:22Z` | `agent:Codex-effect-composition` | `IMPLEMENTING` | `IMPLEMENTING` | Implementation handover for attempt 3 from agent:ClaudeCode-discovery-fix-3 at fa9a54af729f3ea12b37225f78ac9f69a4802708. Took over submission after the owner requested continuation. Registered independently assessed scope and recovery effects. Original discovery implementation, run evidence, base and contract remain attributable to their original participants. |
 
 ## Closure checklist
 
