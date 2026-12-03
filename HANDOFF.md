@@ -4,10 +4,10 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T07:53:37Z`, agent:Codex-discovery-willow.
-- **Repository state:** On `repair/effect-composition` with no tracking upstream. This transition snapshot follows review commit `5be20e5` and includes native issue event 25 with its evidence and handoff.
-- **Evidence cutoff:** Reviewed target `0e9e589df937f88ffa005423af30b84d661d617d`. Native event 25 returned attempt 7 to CHANGES_REQUIRED with one open material R2 finding. [Review results](EVIDENCE/EVIDENCE-20261203T075127Z-discovery-review-round-7.md).
-- **External checks:** Local cached origin/main at `5c5e102`, checked 2026-12-03T07:48:03Z. Current remote tip unverified.
+- **Snapshot updated UTC:** `2026-12-03T08:02:18Z`, agent:Codex-discovery-r2-attempt4.
+- **Repository state:** Follow-up branch, discovery attempt 8 submitted after the seventh independent review returned R2. Its native base is `bf578ee1402606fb7c03db4938284ad987022991`.
+- **Evidence cutoff:** Verified target `59dbef29cfd79fa185a5ecc649d663fc6dd365c5`. All 152 archives and the independent offline controls were evaluated. [Repair and evidence](EVIDENCE/discovery-attempt-8/README.md).
+- **External checks:** Origin main verified at 5c5e102.
 - **Stale when:** Reconcile changes to HEAD, working files, the remote ref, issue, receipt or latest review on resume.
 
 The scope amendment is accepted. Discovery has a complete historical matrix for its two declared profiles. Order 6 remains unstarted.
@@ -16,7 +16,8 @@ The scope amendment is accepted. Discovery has a complete historical matrix for 
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 7 returned CHANGES_REQUIRED on the stop-case exception for issue-directory writes. | [Seventh review](EVIDENCE/EVIDENCE-20261203T075127Z-discovery-review-round-7.md). |
+| 2026-12-03T08:02:18Z | agent:Codex-discovery-r2-attempt4 | Submitted verified attempt 8. All 152 historical classifications agree with the previous replay; new seventh-round controls distinguished. |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `REVIEW` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 8 submitted for independent review following R2 corrections. | [Review inputs and controls](EVIDENCE/discovery-attempt-8/README.md). |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -28,7 +29,7 @@ The scope amendment is accepted. Discovery has a complete historical matrix for 
 
 ## Next Action
 
-Begin discovery repair attempt 8 with the native IN_PROGRESS transition for the open R2 scope finding.
+An independent reviewer inspects discovery target 59dbef29cfd79fa185a5ecc649d663fc6dd365c5, the historical observations and the seventh-round counterexamples.
 
 ## Recent Activity
 
