@@ -4,19 +4,19 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T08:49:03Z` by agent:Codex-discovery-juniper.
-- **Repository state:** Branch `repair/effect-composition` has no upstream. The signed review is at `0b37765ba089744766b98c24b4c22cd37c0573d7`. This record-only update adds native event 31 and its handoff.
-- **Evidence cutoff:** Independent round 9 on `f01d9d436bb7143874393db324ad5c3e1bc279c4` records CHANGES_REQUIRED with one open R2 finding. [Review and controls](EVIDENCE/EVIDENCE-20261203T084621Z-discovery-review-round-9.md)
-- **External checks:** Cached origin/main is `5c5e102fa06864b95df53952e11f99cd34c012e9`. No external reference was queried during review.
-- **Stale when:** The branch, working files, owning issue, verified target, reference or disposition changes.
+- **Snapshot updated UTC:** `2026-12-03T09:01:32Z` by agent:Codex-discovery-r2-attempt4.
+- **Repository state:** Attempt 10 submitted for independent review on the follow-up branch. Its state-machine base is `6be59da118431a835437e6f4d75585753dd5d43c`.
+- **Evidence cutoff:** Verified target `c80824f021f32c162d990540ecb8525e2761d648`. [Ninth independent review](EVIDENCE/EVIDENCE-20261203T084621Z-discovery-review-round-9.md) and [target controls and replay](EVIDENCE/discovery-attempt-10/README.md).
+- **External checks:** Origin main verified at `5c5e102fa06864b95df53952e11f99cd34c012e9`.
+- **Stale when:** Reconcile later changes to HEAD, working files, remote main, the owning issue, review or verification receipt.
 
-The scope amendment is accepted. The two discovery profiles retain historical coverage. Native event 31 returned discovery to CHANGES_REQUIRED. Order 6 is AUTHORIZED at attempt 0. There are no non-terminal background tasks.
+The scope amendment is accepted. The two discovery profiles retain historical coverage. Order 6 has not started.
 
 ## Active Issues
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Round 9 records CHANGES_REQUIRED with one open R2 finding. | [Independent evidence](EVIDENCE/EVIDENCE-20261203T084621Z-discovery-review-round-9.md). |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `REVIEW` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 10 submitted following the two ninth-round R2 corrections. | [Controls and evidence](EVIDENCE/discovery-attempt-10/README.md). |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -28,12 +28,13 @@ The scope amendment is accepted. The two discovery profiles retain historical co
 
 ## Next Action
 
-Begin native discovery attempt 10 for the intermediate stop records and incomplete recovery evidence in R2.
+An independent reviewer assesses discovery target `c80824f021f32c162d990540ecb8525e2761d648` and records the disposition in the owning issue.
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-03T09:01:32Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 10 after checking the nine review rounds, intermediate-version controls and the 152-session replay. |
 | 2026-12-03T08:49:03Z | agent:Codex-discovery-juniper | Recorded native event 31 returning attempt 9 to CHANGES_REQUIRED. |
 | 2026-12-03T08:46:21Z | agent:Codex-discovery-juniper | Recorded independent round 9 with one open R2 finding. |
 | 2026-12-03T08:36:18Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 9 after checking the eight review rounds, record-maintenance controls and the 152-session replay. |
