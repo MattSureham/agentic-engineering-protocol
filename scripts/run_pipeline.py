@@ -1158,6 +1158,14 @@ def _verify_scope_consistent_prose(body: str, scope: Sequence[str], issue: str, 
                 )
 
 
+def _intervening_metadata(text: str, issue: str) -> Mapping[str, str]:
+    stripped = _strip_fenced_blocks(text)
+    headings = list(re.finditer(r"^## Metadata[ \t]*$", stripped, re.MULTILINE))
+    if len(headings) != 1:
+        raise PipelineError("AEP-PIPE-SCOPE", issue, "expected exactly one unfenced owning-issue Metadata section")
+    return _metadata(stripped[headings[0].start():], issue)
+
+
 def _verify_historical_record(
     text_at: str,
     issue: str,
@@ -1167,7 +1175,7 @@ def _verify_historical_record(
     qualified_conditions: Set[str],
 ) -> bool:
     """Check the facts together at one revision and report whether the block exists."""
-    metadata_at = _metadata(text_at, issue)
+    metadata_at = _intervening_metadata(text_at, issue)
     if metadata_at.get("Authority") != "HUMAN":
         raise PipelineError("AEP-PIPE-SCOPE", issue, "{} anchor does not record human authority".format(kind))
     if metadata_at.get("Review") != review_class:
@@ -1365,10 +1373,22 @@ def _verify_change_attribution(root: Path, issue: str, implementor: Optional[str
     original = _git(root, ["rev-parse", "--verify", source + ":" + issue]).stdout.strip()
     if _git(root, ["cat-file", "blob", original]).stdout != _read_text(_resolve_owned_path(root, issue), issue):
         raise PipelineError("AEP-PIPE-SCOPE", path, "current authority record differs from the inspected source")
-    for revision in _git(root, ["rev-list", "--ancestry-path", source + ".." + head]).stdout.splitlines():
-        current = _git(root, ["rev-parse", "--verify", revision + ":" + issue], check=False)
-        if current.returncode or current.stdout.strip() != original:
-            raise PipelineError("AEP-PIPE-SCOPE", path, "issue changed since independent attribution")
+    # Include merged side branches that forked before the inspected source.
+    # An unchanged, older issue on an unrelated branch is harmless. A new
+    # version introduced on that branch must itself receive assessment.
+    versions = {}
+    def version(revision: str) -> str:
+        if revision not in versions:
+            query = _git(root, ["rev-parse", "--verify", revision + ":" + issue], check=False)
+            versions[revision] = query.stdout.strip() if query.returncode == 0 else ""
+        return versions[revision]
+
+    for line in _git(root, ["rev-list", "--parents", source + ".." + head]).stdout.splitlines():
+        revision, *parents = line.split()
+        oid = version(revision)
+        if oid != original and (_is_ancestor(root, source, revision)
+                                or any(version(parent) != oid for parent in parents) or not parents):
+            raise PipelineError("AEP-PIPE-SCOPE", path, "unexamined authority record since independent attribution")
     reviewer = _require_string(proof["reviewer"], path, "reviewer")
     contributors = _require_string_list(proof["contributors"], path, "contributors", allow_empty=False)
     if (not all(ACTOR_RE.fullmatch(label) for label in contributors + [reviewer])
@@ -1442,7 +1462,7 @@ def _verify_intervening_entry(
     if issue == registry_path:
         raise PipelineError("AEP-PIPE-SCOPE", registry_path, "a milestone cannot register itself as intervening authority")
     text = _read_text(_resolve_owned_path(context.root, issue), issue)
-    metadata = _metadata(text, issue)
+    metadata = _intervening_metadata(text, issue)
     if metadata.get("Authority") != "HUMAN":
         raise PipelineError("AEP-PIPE-SCOPE", issue, "intervening work lacks durably recorded human authority")
     review_class = metadata.get("Review")
