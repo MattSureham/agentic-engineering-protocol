@@ -1,6 +1,6 @@
 # Human checkpoint
 
-Updated 2026-12-03T07:12:15Z by agent:Codex-discovery-r2-attempt4. Attempt 4 returned CHANGES_REQUIRED/1 at the [fourth independent review](EVIDENCE/EVIDENCE-20261203T065939Z-discovery-review-round-4.md). The native retry submitted target be75791848eb684f2c61369d00f744ca76f00e70. Historical manual run 10, all 152 reclassifications and both profile scopes are documented in the [attempt-5 evidence](EVIDENCE/discovery-attempt-5/README.md). Additional live sessions and spend are zero. The scope amendment remains accepted and order 6 has not started. [Operational handoff](HANDOFF.md).
+Updated 2026-12-03T07:29:52Z by agent:Codex-discovery-r2-attempt4. Attempt 5 returned CHANGES_REQUIRED/1 at the [fifth independent review](EVIDENCE/EVIDENCE-20261203T071819Z-discovery-review-round-5.md). The native retry submitted target 610edb2320f858ddec6e4cdba541f38525ec5ff3. Historical manual run 10, all 152 reclassifications and both profile scopes are documented in the [attempt-5 evidence](EVIDENCE/discovery-attempt-6/README.md). Additional live sessions and spend are zero. The scope amendment remains accepted and order 6 has not started. [Operational handoff](HANDOFF.md).
 
 ## Owner decisions
 
