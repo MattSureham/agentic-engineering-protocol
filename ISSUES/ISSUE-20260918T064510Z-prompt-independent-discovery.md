@@ -704,6 +704,17 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Disposition:** `CHANGES_REQUIRED`
 
 
+### 2026-12-03T10:51:14Z — agent:Codex-discovery-ash
+
+- **Reviewed target:** `5a1e38e68cfc4e574d4f3446aeba4d6ead81a327`
+- **Open material findings:** `1`
+- **Independence and scope.** Fresh reviewer with no implementation, submission or prior review contribution. Examined the accepted six criteria, four-layer discovery ADR, T-001, native event 45, both revision ranges and the scoped historical profiles in a detached local clone.
+- **Checks.** 232 tests and structural validation passed. All 152 replay rows and the prior control receipt reproduced. The 50 final sessions have distinct IDs. [Signed evidence and independent filesystem controls](../EVIDENCE/EVIDENCE-20261203T105114Z-discovery-review-round-14.md)
+- **R2, HIGH.** The closing issue credits `cat RESULT.txt` with the expected 25 bytes when its only execution displayed 12 provisional bytes. A later write and separate genuine od display establish final content. The evaluator reports PASS with zero gaps or defects. The truthful positive passes and omitting the contradictory cat fails. Bind the documented check to what its invocation actually observed and preserve separate final-file verification.
+- **Limits.** The new controls are offline fixture executions. The real run-10 display and the existing bounded profile observations stand. No host launch, acceptance or new authority was exercised.
+- **Disposition:** `CHANGES_REQUIRED`
+
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.

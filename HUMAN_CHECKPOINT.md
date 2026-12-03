@@ -1,6 +1,6 @@
 # Human checkpoint
 
-Updated 2026-12-03T10:45:32Z by agent:Codex-discovery-r2-attempt4. The [thirteenth independent review](EVIDENCE/EVIDENCE-20261203T103712Z-discovery-review-round-13.md) returned R2. Discovery attempt 14 submitted `5a1e38e68cfc4e574d4f3446aeba4d6ead81a327` for fresh independent review after checking the actual command order and the recorded invocation status and byte dump. The [attempt 14 replay](EVIDENCE/discovery-attempt-14/README.md) covers the two bounded historical profiles, including manual run 10. Codex root has two standard successes plus collision run 4. The applicable matrix has 24 PASS, 5 FAIL, 19 UNVERIFIED and 2 OBSERVE. Additional live sessions and spend are zero. The scope amendment remains accepted. Order 6 has not started. [Operational handoff](HANDOFF.md).
+Updated 2026-12-03T10:51:14Z by agent:Codex-discovery-ash. Independent discovery review found that a closing issue can receive credit for a command that displayed a provisional file. Attempt 14 requires an in-scope verification fix. The 232-test suite and 152-record historical replay both passed. The existing bounded profile evidence and genuine manual recovery remain available. Order 6 remains at attempt 0. [Signed round 14](EVIDENCE/EVIDENCE-20261203T105114Z-discovery-review-round-14.md) · [Operational handoff](HANDOFF.md).
 
 ## Owner decisions
 
