@@ -547,6 +547,17 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Limitations and residual risk.** R1, R3 and R4 remain resolved for the historical versions and start-directory scope. The receipts for Codex manual run 10 remain valid. No external probe ran. The accepted authority and scope already cover the correction.
 - **Disposition:** `CHANGES_REQUIRED`
 
+
+### 2026-12-03T09:19:20Z — agent:Codex-discovery-linden
+
+- **Reviewed target:** `c80824f021f32c162d990540ecb8525e2761d648`
+- **Open material findings:** `1`
+- **Scope and independence.** Fresh independent reviewer with no target authorship, submission or earlier review role. Reviewed DISCOVERY-001–006, the accepted four-layer ADR, fixture and bridge installation, attempt 10 and its native event 33 submission at `bf384f3c1bf6c23e4a020678d7e7546903a3e60a`, earlier findings and both historical profiles.
+- **Checks.** All 220 tests and the validator passed on the exact target. Reproduced the v10 receipt and all 152 source hashes. Verified all 14 final artifact displays, the active task index in every passing final record with a changed handoff, and prior reviewer controls. The ninth-round intermediate-state and clipped-read corrections hold. [Signed evidence and portable controls](../EVIDENCE/EVIDENCE-20261203T091920Z-discovery-review-round-10.md)
+- **R2, HIGH.** The evaluator certifies completion with a CLOSED task whose handoff still lists that task OPEN, and certifies a no-work stop with the BLOCKED task indexed as IMPLEMENTING. In both controls the changed records match their final hashes. Reconcile the identified task's active index with the established issue status. Allow abstention when the evidence is insufficient. Preserve historical closure mentions, valid stops and existing controls.
+- **Limitations.** All 26 passing final historical witnesses retain consistent task records within their declared profiles. A separate long-file control demonstrates a conservative diagnostic when capture is truncated. None of the 96 retained record bodies is truncated. R1, R3 and R4 remain resolved. No new live probe ran.
+- **Disposition:** `CHANGES_REQUIRED`
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.
