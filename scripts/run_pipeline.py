@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
@@ -939,6 +940,7 @@ def _tolerant_latest_review(text: str, path: str) -> ReviewRound:
     return _latest_review(text, path)[0]
 
 
+@lru_cache(maxsize=512)
 def _commit_paths(root: Path, commit: str) -> List[str]:
     """Paths touched by a commit against every parent (merge-aware).
 
@@ -1374,21 +1376,25 @@ def _verify_review_prose(text: str, issue: str, block: Mapping[str, Any], histor
     return review
 
 
+@lru_cache(maxsize=512)
+def _parent_effects(root: Path, commit: str) -> Tuple[Tuple[str, ...], ...]:
+    """Read immutable edges once for grant, inventory and submission checks."""
+    parents = _git(root, ["show", "-s", "--format=%P", commit]).stdout.split()
+    if not parents:
+        raise PipelineError("AEP-PIPE-SCOPE", commit, "substantive change lacks an attributable parent")
+    rows = []
+    for parent in parents:
+        raw = _git(root, ["diff-tree", "--raw", "--no-abbrev", "--no-renames", "-r", "-z",
+                          parent, commit]).stdout.split("\0")[:-1]
+        for metadata, name in zip(raw[::2], raw[1::2]):
+            old_mode, new_mode, old_blob, new_blob, change = metadata[1:].split()
+            rows.append((parent, commit, name, old_blob, new_blob, old_mode, new_mode, change))
+    return tuple(rows)
+
+
 def _git_effects(root: Path, substantive: Mapping[str, Sequence[str]]) -> Set[Tuple[str, ...]]:
-    """Derive each changed file on each parent edge, including mode-only changes."""
-    effects = set()
-    for commit in sorted({c for touches in substantive.values() for c in touches}):
-        parents = _git(root, ["show", "-s", "--format=%P", commit]).stdout.split()
-        if not parents:
-            raise PipelineError("AEP-PIPE-SCOPE", commit, "substantive change lacks an attributable parent")
-        for parent in parents:
-            raw = _git(root, ["diff-tree", "--raw", "--no-abbrev", "--no-renames", "-r", "-z",
-                              parent, commit]).stdout.split("\0")[:-1]
-            for metadata, name in zip(raw[::2], raw[1::2]):
-                if commit in substantive.get(name, ()):
-                    old_mode, new_mode, old_blob, new_blob, change = metadata[1:].split()
-                    effects.add((parent, commit, name, old_blob, new_blob, old_mode, new_mode, change))
-    return effects
+    return {row for c in {c for touches in substantive.values() for c in touches}
+            for row in _parent_effects(root, c) if c in substantive.get(row[2], ())}
 
 
 def _committed_assessment(root: Path, issue: str, path: str) -> Mapping[str, Any]:
