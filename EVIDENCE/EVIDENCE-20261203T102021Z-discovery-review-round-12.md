@@ -32,3 +32,17 @@ Darwin 25.3.0 arm64, Python 3.9.6. No live, external or paid probe ran.
 - `python3 -B EVIDENCE/discovery-attempt-12/verify_controls.py ../controls.json` printed `6d0c80c8886375d75ad35c24519c14d0626b2520 mismatches []` and returned exit 0. The output matched the submitted control receipt byte for byte (SHA-256 `3983947b63baaf10b1732bb1abbc36e75f7a06ac358e46e11829014ac47f037e`). Round 2 has 12 FAIL and seven UNVERIFIED as expected.
 
 The bounded implementation and fresh re-review fit the accepted milestone. The 12th-round finding concerns the integrity of verification reporting. The order-6 autonomy milestone is still AUTHORIZED at attempt 0.
+
+## Native return
+
+Commit `33951e99f5e3c22073363ae96091c5dfaaada193` persisted the signed review. I then ran `python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-alder --to CHANGES_REQUIRED`. Exit 0. A separate read of the owning issue with `rg -A9 -B1 '"sequence": 40' ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md` showed the actual transition fields.
+
+```json
+      "sequence": 40,
+      "utc": "2026-12-03T10:21:21Z",
+      "actor": "agent:Codex-discovery-alder",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "CHANGES_REQUIRED",
+```
+
+The owning issue reports `Status: IMPLEMENTING`. Read-only native dispatch returned exit 0 and displayed `ROLE implementer`, `STATE CHANGES_REQUIRED` and fix attempt 13.
