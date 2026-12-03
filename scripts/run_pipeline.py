@@ -1257,13 +1257,21 @@ def _verify_record_history(root: Path, issue: str, anchor: str, tip: str,
         # Follow the approved lineage, plus every incoming edge that changes
         # the issue on a branch forked before approval. Unrelated commits on
         # that branch can inherit an older (or absent) record.
-        if revision != anchor and not any(parent in native for parent in parents):
+        incoming = revision != anchor and not any(parent in native for parent in parents)
+        if incoming:
             if all(version(parent) == oid for parent in parents) and (parents or not oid):
                 continue
         if not oid:
             raise PipelineError("AEP-PIPE-SCOPE", issue, "record absent during registered history")
         if oid not in checked:
             snapshot = _git(root, ["cat-file", "blob", oid]).stdout
+            if incoming and kind == "review":
+                # A fork may document the work before a peer has reviewed it.
+                # Validate any round on that fork that purports to represent
+                # this acceptance, including a contradictory structured block.
+                markers = _structured_block_region(snapshot, REVIEW_BLOCK_BEGIN, REVIEW_BLOCK_END)
+                if not any(markers) and heading not in _strip_fenced_blocks(snapshot):
+                    continue
             checked[oid] = _verify_historical_record(snapshot, issue, review_class, block, kind, qualified_conditions)
             if kind == "decision" and review_class == "SELF":
                 needs_self_assessment |= not _canonical_self_record(snapshot, issue, block)
