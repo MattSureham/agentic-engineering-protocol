@@ -255,3 +255,7 @@ Round-5 reconciliation (`2026-10-13T01:28:02Z`, `agent:Codex-scope-review-202610
 - [ ] New complexity is covered, removed, or linked to an explicitly accepted open debt issue — round-5 R2/R3/R5 remain material and are not accepted debt; R1/R4 regression evidence and honest A/B migration do not approve the target.
 - [ ] Residual uncertainty is absent or explicitly owned.
 - [ ] HANDOFF reflects the resulting current state and exactly one next action.
+
+### Implementation resumption 2026-12-03 — agent:Codex-scope-repair
+
+Resumed ordinary amendment on the clean 7a894a1 baseline. Authority AGENT for local contract-preserving fixes, INDEPENDENT review required. Historical round-5 replay reproduced eleven false advances. Verify the historical decision and round in context and check continuity before attributing work. Preserve separate owner decisions for any new migration or trust model.

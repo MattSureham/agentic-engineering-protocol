@@ -1178,75 +1178,25 @@ def _verify_anchor_content(
     metadata_at = _metadata(text_at, issue)
     if metadata_at.get("Authority") != "HUMAN":
         raise PipelineError("AEP-PIPE-SCOPE", issue, "{} anchor does not record human authority".format(kind))
-    stripped = _strip_fenced_blocks(text_at)
     if kind == "decision":
         begins, _ends = _structured_block_region(text_at, DECISION_BLOCK_BEGIN, DECISION_BLOCK_END)
-        if begins:
-            other = _parse_authority_decision(text_at, issue)
-            if _decision_identity(other) != _decision_identity(block):
-                raise PipelineError(
-                    "AEP-PIPE-SCOPE", issue,
-                    "authority-decision block fields changed after its anchor commit; re-anchor the changed record",
-                )
-            return
-        headings = [
-            match for match in DECISION_HEADING_RE.finditer(stripped)
-            if match.group("utc") == block["decided_utc"]
-        ]
-        if len(headings) != 1:
-            raise PipelineError(
-                "AEP-PIPE-SCOPE", issue,
-                "anchor commit records no matching owner decision for the claimed decided_utc",
-            )
-        body = _decision_prose_body(stripped, headings[0])
-        if not _decision_attributed(body, block["decided_by"], metadata_at):
-            raise PipelineError(
-                "AEP-PIPE-SCOPE", issue,
-                "anchor commit's owner decision is not attributed to the claimed decider",
-            )
-        # A migration cites a historical decision; it cannot manufacture one.
-        # The anchor's own narrative must record the effective positive
-        # decision and must not expressly exclude the claimed authorized scope.
-        _verify_decision_effect(body, issue, "anchor commit's owner decision")
-        _verify_scope_consistent_prose(body, block["scope"], issue, "anchor commit's owner decision")
+        if begins and _decision_identity(_parse_authority_decision(text_at, issue)) != _decision_identity(block):
+            raise PipelineError("AEP-PIPE-SCOPE", issue, "authority-decision fields changed since the anchor")
+        _verify_decision_prose(text_at, issue, block, metadata_at)
+        if begins or metadata_at.get("Review") == "SELF":
+            _verify_unblock_condition(text_at, issue)
+        else:
+            # Legacy independent records can also describe a separately gated
+            # review in the remainder. Require a unique historical satisfied
+            # field before considering the independent round.
+            fields = list(UNBLOCK_FIELD_RE.finditer(_strip_fenced_blocks(text_at)))
+            if len(fields) != 1 or not UNBLOCK_SATISFIED_RE.match(fields[0].group("value").strip().strip("`")):
+                raise PipelineError("AEP-PIPE-SCOPE", issue, "missing satisfied historical unblock condition")
         return
     begins, _ends = _structured_block_region(text_at, REVIEW_BLOCK_BEGIN, REVIEW_BLOCK_END)
-    if begins:
-        other = _parse_review_round_block(text_at, issue)
-        if _review_identity(other) != _review_identity(block):
-            raise PipelineError(
-                "AEP-PIPE-SCOPE", issue,
-                "review-round block fields changed after its anchor commit; re-anchor the changed record",
-            )
-        return
-    heading_re = re.compile(
-        r"^### {} — {}".format(re.escape(block["round_utc"]), re.escape(block["reviewer"])) + r"[ \t]*$",
-        re.MULTILINE,
-    )
-    headings = list(heading_re.finditer(stripped))
-    if len(headings) != 1:
-        raise PipelineError(
-            "AEP-PIPE-SCOPE", issue,
-            "anchor commit records no matching independent review round",
-        )
-    rest = stripped[headings[0].end():]
-    following = ANY_HEADING_RE.search(rest)
-    body = rest[: following.start()] if following is not None else rest
-    # A migration cites a historical round; it cannot manufacture acceptance.
-    # The anchor's round must itself record the claimed target, disposition,
-    # and finding count, and must not expressly exclude the claimed reviewed
-    # scope — substring presence of APPROVED is never credited.
-    target, material, disposition = _parse_review_fields(body, issue)
-    if (
-        target != block["target"]
-        or material != block["open_material_findings"]
-        or disposition != block["disposition"]
-    ):
-        raise PipelineError(
-            "AEP-PIPE-SCOPE", issue,
-            "anchor commit's review round does not record the claimed target, disposition, and finding count",
-        )
-    _verify_scope_consistent_prose(body, block["scope"], issue, "anchor commit's review round")
+    if begins and _review_identity(_parse_review_round_block(text_at, issue)) != _review_identity(block):
+        raise PipelineError("AEP-PIPE-SCOPE", issue, "review-round fields changed since the anchor")
+    _verify_review_prose(text_at, issue, block)
 
 
 def _verify_decision_prose(
@@ -1404,6 +1354,17 @@ def _verify_intervening_entry(
             "the owner decision's anchor commit is not an ancestor of the registered range tip",
         )
     _verify_anchor_content(context.root, issue, decision_anchor, decision, "decision")
+    # Visit every distinct issue snapshot on the DAG from authority to
+    # range tip. Path-limited git log can simplify away a rejected side.
+    history = _git(context.root, ["rev-list", "--ancestry-path", decision_anchor + ".." + tip]).stdout.splitlines()
+    seen = {_git(context.root, ["rev-parse", decision_anchor + ":" + issue]).stdout.strip()}
+    for revision in history:
+        blob = _git(context.root, ["rev-parse", "--verify", revision + ":" + issue], check=False)
+        if blob.returncode:
+            raise PipelineError("AEP-PIPE-SCOPE", issue, "decision disappeared during the registered history")
+        if blob.stdout.strip() not in seen:
+            _verify_anchor_content(context.root, issue, revision, decision, "decision")
+            seen.add(blob.stdout.strip())
     _verify_decision_prose(text, issue, decision, metadata)
     _verify_unblock_condition(text, issue)
 
