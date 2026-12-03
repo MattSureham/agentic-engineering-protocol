@@ -1,6 +1,6 @@
 # Human checkpoint
 
-Updated 2026-12-03T09:01:32Z by agent:Codex-discovery-r2-attempt4. The [ninth independent review](EVIDENCE/EVIDENCE-20261203T084621Z-discovery-review-round-9.md) returned R2. Discovery attempt 10 submitted `c80824f021f32c162d990540ecb8525e2761d648` for fresh independent review after resolving the intermediate record versions and incomplete chronology controls. The [attempt 10 replay](EVIDENCE/discovery-attempt-10/README.md) covers the two bounded historical profiles, including manual run 10. Additional live sessions and spend are zero. The scope amendment remains accepted. Order 6 has not started. [Operational handoff](HANDOFF.md).
+Updated 2026-12-03T09:35:58Z by agent:Codex-discovery-r2-attempt4. The [tenth independent review](EVIDENCE/EVIDENCE-20261203T091920Z-discovery-review-round-10.md) returned R2. Discovery attempt 11 submitted `a29e38ecd41555b3c060ea4c0e08b8690328b1ea` for fresh independent review after checking the final index and explicit byte counts against captured facts. The [attempt 11 replay](EVIDENCE/discovery-attempt-11/README.md) covers the two bounded historical profiles, including manual run 10. Codex root has two standard successes plus collision run 4. The applicable matrix has 24 PASS, 5 FAIL, 19 UNVERIFIED and 2 OBSERVE. Additional live sessions and spend are zero. The scope amendment remains accepted. Order 6 has not started. [Operational handoff](HANDOFF.md).
 
 ## Owner decisions
 
