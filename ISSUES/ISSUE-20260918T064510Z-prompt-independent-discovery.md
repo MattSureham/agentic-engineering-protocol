@@ -10,7 +10,7 @@
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-12-03T11:29:36Z`
+- **Updated UTC:** `2026-12-03T11:30:41Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -118,11 +118,11 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
   "schema": "aep-pipeline-state/v1",
   "milestone_id": "MILESTONE-20260918T064510Z-prompt-independent-discovery-v1",
   "authority_digest": "c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f",
-  "state": "CHANGES_REQUIRED",
-  "attempt": 16,
+  "state": "IN_PROGRESS",
+  "attempt": 17,
   "implementor": "agent:Codex-discovery-r2-attempt4",
-  "base_revision": "b6a825c8cad6047ae3918872e6916ee1219a8228",
-  "target_revision": "714d4d9db04d7f5e0acfd677a7b785f8eb30513d",
+  "base_revision": "98a2470d1c934798e4399b214eb8dfdea4b736a0",
+  "target_revision": null,
   "verification_evidence": [
     "EVIDENCE/EVIDENCE-20260920T093535Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-1.json",
     "EVIDENCE/EVIDENCE-20260922T012257Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-2.json",
@@ -575,6 +575,14 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
       "from": "AWAITING_PEER_REVIEW",
       "to": "CHANGES_REQUIRED",
       "reason": "Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t112704z--agentcodex-discovery-birch recorded 2 open material finding(s); within-scope fixes are required."
+    },
+    {
+      "sequence": 53,
+      "utc": "2026-12-03T11:30:41Z",
+      "actor": "agent:Codex-discovery-r2-attempt4",
+      "from": "CHANGES_REQUIRED",
+      "to": "IN_PROGRESS",
+      "reason": "Implementation attempt 17 began from immutable base 98a2470d1c934798e4399b214eb8dfdea4b736a0."
     }
   ]
 }
@@ -1013,6 +1021,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-03T11:12:41Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `IMPLEMENTING` | Pipeline CHANGES_REQUIRED -> IN_PROGRESS. Implementation attempt 16 began from immutable base b6a825c8cad6047ae3918872e6916ee1219a8228. |
 | `2026-12-03T11:18:09Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `REVIEW` | Pipeline IN_PROGRESS -> AWAITING_PEER_REVIEW. Immutable target 714d4d9db04d7f5e0acfd677a7b785f8eb30513d passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T111809Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-16.json. |
 | `2026-12-03T11:29:36Z` | `agent:Codex-discovery-birch` | `REVIEW` | `IMPLEMENTING` | Pipeline AWAITING_PEER_REVIEW -> CHANGES_REQUIRED. Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t112704z--agentcodex-discovery-birch recorded 2 open material finding(s); within-scope fixes are required. |
+| `2026-12-03T11:30:41Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `IMPLEMENTING` | Pipeline CHANGES_REQUIRED -> IN_PROGRESS. Implementation attempt 17 began from immutable base 98a2470d1c934798e4399b214eb8dfdea4b736a0. |
 
 ## Closure checklist
 
