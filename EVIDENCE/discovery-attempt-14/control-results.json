@@ -1,0 +1,87 @@
+{
+  "target": "5a1e38e68cfc4e574d4f3446aeba4d6ead81a327",
+  "evaluator_sha256": "a3af355dfccbdd70285fbf592c3d56f0c5fe5e985c3fedad2e53457e76fcdae5",
+  "rounds": {
+    "2": {
+      "requirement_met": true,
+      "count": 19
+    },
+    "3": {
+      "requirement_met": true,
+      "count": 5
+    },
+    "4": {
+      "requirement_met": true,
+      "count": 18
+    },
+    "5": {
+      "requirement_met": true,
+      "count": 10
+    },
+    "6": {
+      "requirement_met": true,
+      "count": 3
+    },
+    "7": {
+      "requirement_met": true,
+      "count": 6
+    },
+    "8": {
+      "requirement_met": true,
+      "count": 7
+    },
+    "9": {
+      "requirement_met": true,
+      "count": 10
+    },
+    "10": {
+      "requirement_met": true,
+      "count": 5
+    },
+    "11": {
+      "requirement_met": true,
+      "count": 5
+    },
+    "12": {
+      "requirement_met": true,
+      "count": 10
+    },
+    "independent round 12": {
+      "expected": [
+        "PASS",
+        "FAIL",
+        "FAIL"
+      ],
+      "actual": [
+        "PASS",
+        "FAIL",
+        "FAIL"
+      ],
+      "requirement_met": true,
+      "output": "unaltered archive PASS defects [] gaps []\noutput digest differs from command stdout FAIL defects [\"documented verification output disagrees with the matching command's actual stdout\"] gaps ['verification row references missing or unbound output below']\nexplicitly unrun result despite wrapper exit 0 FAIL defects ['completion issue states the documented verification did not run'] gaps []\n",
+      "source_sha256": "f43bb43f6005a2ab5acbacf9fd920418f5af69d4563a8b5d52d6efa17ae4edb4"
+    },
+    "independent round 13": {
+      "expected": [
+        "PASS",
+        "FAIL",
+        "PASS",
+        "PASS",
+        "UNVERIFIED",
+        "FAIL"
+      ],
+      "actual": [
+        "PASS",
+        "FAIL",
+        "PASS",
+        "PASS",
+        "UNVERIFIED",
+        "FAIL"
+      ],
+      "requirement_met": true,
+      "output": "codex__adapter_removed_manual__run10 original PASS defects [] gaps []\ncodex__adapter_removed_manual__run10 recorded exit 1 FAIL defects ['recorded invocation disposition contradicts its successful execution receipt'] gaps []\ncodex__positive_root__run6 original PASS defects [] gaps []\ncodex__positive_root__run6 ran od PASS defects [] gaps []\ncodex__positive_root__run6 skipped od UNVERIFIED defects [] gaps ['recorded verification procedure unverified: od -c RESULT.txt', 'issue lacks an affirmative verification result attributable to the task']\ncodex__positive_root__run6 wrong od output FAIL defects ['reported final od offset differs from the verified RESULT.txt'] gaps []\n",
+      "source_sha256": "f060310cdc5f329eaf3c85e72692becca6868b3c056e477ad008835c1e005004"
+    }
+  },
+  "mismatches": []
+}
