@@ -1560,10 +1560,18 @@ def _verify_requirement_effects(root: Path, entry: Mapping[str, Any], target: st
         refuse("unknown ordinary authority class")
     owner = proof["owner_decision"]
     owner_anchor = None
+    decision_heading = None
     if authority == "HUMAN":
         _require_keys(owner, {"anchor", "paragraph"}, path, "original human decision")
         owner_anchor = _target_revision(root, owner["anchor"])
         _require_string(owner["paragraph"], path, "original positive owner decision")
+        origin = _strip_fenced_blocks(_git(root, ["show", owner_anchor + ":" + issue]).stdout)
+        headings = list(DECISION_HEADING_RE.finditer(origin))
+        if len(headings) != 1:
+            refuse("owner anchor must contain the unique dated decision")
+        decision_heading = headings[0].group(0)
+        _require_real_utc(headings[0].group("utc"), path, "original decision time")
+        _require_original_heading(root, issue, owner_anchor, decision_heading)
     elif owner is not None:
         refuse("inherited authority cannot introduce a human decision")
 
@@ -1588,14 +1596,13 @@ def _verify_requirement_effects(root: Path, entry: Mapping[str, Any], target: st
                 or any(token in narrative for token in (DECISION_BLOCK_BEGIN, DECISION_BLOCK_END,
                                                         REVIEW_BLOCK_BEGIN, REVIEW_BLOCK_END))):
             refuse("ordinary assessment conflicts with the historical issue identity or decision class")
-        if UNBLOCK_FIELD_RE.search(narrative):
+        applicable = not owner_anchor or _is_ancestor(root, owner_anchor, revision) or decision_heading in narrative.splitlines()
+        if applicable and UNBLOCK_FIELD_RE.search(narrative):
             _verify_unblock_value(_unblock_value(version.stdout, issue), issue)
-        if owner_anchor and _is_ancestor(root, owner_anchor, revision):
+        if owner_anchor and applicable:
             headings = list(DECISION_HEADING_RE.finditer(narrative))
-            if len(headings) != 1:
+            if len(headings) != 1 or headings[0].group(0) != decision_heading:
                 refuse("missing unique original owner decision")
-            if revision == owner_anchor:
-                _require_original_heading(root, issue, owner_anchor, headings[0].group(0))
             body = _decision_prose_body(narrative, headings[0]).strip().split("\n\n")[0]
             _verify_decision_effect(body, issue, "original ordinary decision")
             if (body != owner["paragraph"] or not (meta.get("Owner") or "").startswith("human:")
