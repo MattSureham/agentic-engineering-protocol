@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20260918T064510Z-prompt-independent-discovery`
 - **Title:** Make supported fresh participants discover and activate adopted protocol without task-level reminders
-- **Status:** `IMPLEMENTING`
+- **Status:** `REVIEW`
 - **Severity:** `HIGH`
 - **Owner:** `agent:Codex-discovery-authority`
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-12-03T08:28:35Z`
+- **Updated UTC:** `2026-12-03T08:33:48Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -90,6 +90,8 @@ The approved phase persists specification, compatible accepted ADR, a bounded im
 
 - **Pipeline verification `2026-12-03T08:00:16Z`:** [`EVIDENCE/EVIDENCE-20261203T080016Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-8.json`](../EVIDENCE/EVIDENCE-20261203T080016Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-8.json) — deterministic structural and accepted-command gates passed for `59dbef29cfd79fa185a5ecc649d663fc6dd365c5`.
 
+- **Pipeline verification `2026-12-03T08:33:48Z`:** [`EVIDENCE/EVIDENCE-20261203T083348Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-9.json`](../EVIDENCE/EVIDENCE-20261203T083348Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-9.json) — deterministic structural and accepted-command gates passed for `f01d9d436bb7143874393db324ad5c3e1bc279c4`.
+
 ## Pipeline state
 
 Operational projection of the accepted contract; this block does not authorize scope. Attempt 1 remains bound to frozen target `074678d080fc6c1d57d2912314ae21296b618612`. Round 1 was committed at `d8a7f0b7c148342fd8f19ae5c3b0acbc872f9745`; the reviewer then recorded CHANGES_REQUIRED through the pipeline at `2026-09-21T01:38:51Z`, with three open material findings. Attempt 2 began from immutable base `bd3e00f2dc5c261b12653ddb3912eb834c92645c` at `2026-09-21T09:06:56Z`; the implementor recorded R1–R3 resolutions and attempt-2 verification above and submitted a new immutable target for fresh independent review. No acceptance occurred. Digest remains `c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f`.
@@ -102,11 +104,11 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
   "schema": "aep-pipeline-state/v1",
   "milestone_id": "MILESTONE-20260918T064510Z-prompt-independent-discovery-v1",
   "authority_digest": "c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f",
-  "state": "IN_PROGRESS",
+  "state": "AWAITING_PEER_REVIEW",
   "attempt": 9,
   "implementor": "agent:Codex-discovery-r2-attempt4",
   "base_revision": "e48927005c3df56ccdbcc7cdf5df2a9554d2af41",
-  "target_revision": null,
+  "target_revision": "f01d9d436bb7143874393db324ad5c3e1bc279c4",
   "verification_evidence": [
     "EVIDENCE/EVIDENCE-20260920T093535Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-1.json",
     "EVIDENCE/EVIDENCE-20260922T012257Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-2.json",
@@ -115,7 +117,8 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
     "EVIDENCE/EVIDENCE-20261203T071029Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-5.json",
     "EVIDENCE/EVIDENCE-20261203T072800Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-6.json",
     "EVIDENCE/EVIDENCE-20261203T074025Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-7.json",
-    "EVIDENCE/EVIDENCE-20261203T080016Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-8.json"
+    "EVIDENCE/EVIDENCE-20261203T080016Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-8.json",
+    "EVIDENCE/EVIDENCE-20261203T083348Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-9.json"
   ],
   "review_references": [
     "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-09-21t013125z--agentcodex-discovery-review-20260921",
@@ -359,6 +362,14 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
       "from": "CHANGES_REQUIRED",
       "to": "IN_PROGRESS",
       "reason": "Implementation attempt 9 began from immutable base e48927005c3df56ccdbcc7cdf5df2a9554d2af41."
+    },
+    {
+      "sequence": 30,
+      "utc": "2026-12-03T08:33:48Z",
+      "actor": "agent:Codex-discovery-r2-attempt4",
+      "from": "IN_PROGRESS",
+      "to": "AWAITING_PEER_REVIEW",
+      "reason": "Immutable target f01d9d436bb7143874393db324ad5c3e1bc279c4 passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T083348Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-9.json."
     }
   ]
 }
@@ -684,6 +695,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-03T08:00:16Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `REVIEW` | Pipeline IN_PROGRESS -> AWAITING_PEER_REVIEW. Immutable target 59dbef29cfd79fa185a5ecc649d663fc6dd365c5 passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T080016Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-8.json. |
 | `2026-12-03T08:26:22Z` | `agent:Codex-discovery-cedar` | `REVIEW` | `IMPLEMENTING` | Pipeline AWAITING_PEER_REVIEW -> CHANGES_REQUIRED. Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t082358z--agentcodex-discovery-cedar recorded 1 open material finding(s); within-scope fixes are required. |
 | `2026-12-03T08:28:35Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `IMPLEMENTING` | Pipeline CHANGES_REQUIRED -> IN_PROGRESS. Implementation attempt 9 began from immutable base e48927005c3df56ccdbcc7cdf5df2a9554d2af41. |
+| `2026-12-03T08:33:48Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `REVIEW` | Pipeline IN_PROGRESS -> AWAITING_PEER_REVIEW. Immutable target f01d9d436bb7143874393db324ad5c3e1bc279c4 passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T083348Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-9.json. |
 
 ## Closure checklist
 
