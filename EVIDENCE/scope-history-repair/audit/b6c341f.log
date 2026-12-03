@@ -1,0 +1,13 @@
+target b6c341f20dac0a1ebfa1e7b45bcdeb43e1aa77e4
+{"case": "single current metadata", "result": "read", "value": {"Status": "OPEN"}}
+{"case": "second unfenced metadata", "result": "refused", "message": "expected exactly one unfenced owning-issue Metadata section"}
+{"case": "fenced metadata sample before current status", "result": "read", "value": {"Status": "REVIEW"}}
+{"case": "owner expressly withdrew prior decision", "result": "read", "value": null}
+{"case": "invalid registry recorded_utc", "result": "refused", "message": "intervening-authority recorded_utc must be a valid UTC datetime"}
+{"case": "invalid registry recorded_by", "result": "refused", "message": "recorded_by must be a nonempty string"}
+{"case": "side branch changes only evidence", "expected": "ADVANCE", "actual": "ADVANCED", "base_preserved": true, "refusal_no_mutation": null, "stderr": "", "side_in_full": true, "side_in_ancestry_path": false}
+{"case": "side branch changes issue note", "expected": "REFUSE", "actual": "REFUSED", "base_preserved": true, "refusal_no_mutation": true, "stderr": "ERROR AEP-PIPE-SCOPE EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json: unexamined authority record since independent attribution\nSUMMARY advanced=0 errors=1", "side_in_full": true, "side_in_ancestry_path": false}
+{"case": "merge, mode and rename parent effects", "expected": 6, "actual": 6, "equal": true, "merge_parents": 2, "changes": ["A", "D", "M", "M", "M", "M"], "base": "008a53bfc357e62c22c8a312ebdaaf105977cb14"}
+{"case": "SELF canonical", "expected": "ADVANCE", "actual": "ADVANCED", "exit": 0, "stderr": "", "base_preserved": true, "refusal_no_mutation": null}
+{"case": "SELF withdrawn", "expected": "REFUSE", "actual": "REFUSED", "exit": 1, "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1", "base_preserved": true, "refusal_no_mutation": true}
+{"case": "SELF appended record", "expected": "REFUSE", "actual": "ADVANCED", "exit": 0, "stderr": "", "base_preserved": true, "refusal_no_mutation": null}

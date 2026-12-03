@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20260929T020157Z-pipeline-scope-intervening-authority`
 - **Title:** Scope validation compares raw attempt-base→target diffs and cannot distinguish durably authorized, independently accepted intervening changes from the current attempt's own changes
-- **Status:** `IMPLEMENTING`
+- **Status:** `CLOSED`
 - **Severity:** `HIGH`
 - **Owner:** `human:MattSureham`
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-29T02:01:57Z`
-- **Updated UTC:** `2026-10-13T01:28:02Z`
+- **Updated UTC:** `2026-12-03T02:30:31Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md) `PIPELINE-002`, `PIPELINE-005`, `PIPELINE-007`, `PIPELINE-010`
 - **ADRs:** [ADR-20260814T015817Z](../ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md) decision 7
 - **Evidence:** [attempt-3 submission boundary](../EVIDENCE/EVIDENCE-20260922T073608Z-discovery-live-conformance-attempt-3.md); [blocked-exit review round 1](../EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md); [scope-attribution independent review round 1](../EVIDENCE/EVIDENCE-20260930T015159Z-scope-attribution-review-round-1.md); [scope-attribution independent review round 2](../EVIDENCE/EVIDENCE-20261008T020134Z-scope-attribution-review-round-2.md); [scope-attribution independent review round 3](../EVIDENCE/EVIDENCE-20261009T015211Z-scope-attribution-review-round-3.md); [scope-attribution independent review round 4](../EVIDENCE/EVIDENCE-20261012T015542Z-scope-attribution-review-round-4.md); [scope-attribution independent review round 5](../EVIDENCE/EVIDENCE-20261013T012716Z-scope-attribution-review-round-5.md)
@@ -211,6 +211,17 @@ Round-5 reconciliation (`2026-10-13T01:28:02Z`, `agent:Codex-scope-review-202610
 - **Evidence:** [EVIDENCE-20261013T012716Z-scope-attribution-review-round-5](../EVIDENCE/EVIDENCE-20261013T012716Z-scope-attribution-review-round-5.md).
 - **Disposition:** `CHANGES_REQUIRED`
 
+### 2026-12-03T02:17:00Z — agent:Codex-attribution-audit
+
+- **Reviewed target:** `f1dfe216104744afcb0ddf51aa3b299602a3fd24`
+- **Scope:** PIPELINE-010 exact-effect attribution under the owner-approved semantic trust model, decision and review histories, real A/B and SELF.
+- **Open material findings:** `0`
+- **Commands or procedures:** Actual CLI historical, mutation and calibrated controls; independent parent-tree oracle; structural validation and diff checks. Historical review rounds remain intact.
+- **Findings:** R2 and R3 are resolved by binding a positive independent assessment to immutable authority, acceptance and exact Git effects. R5 is resolved by checking effective historical decisions, satisfied conditions and unexamined issue versions. The whole-document SELF fast path refuses additional qualifications without independent interpretation.
+- **Limitations:** Cooperative participant attribution; an intentionally false semantic assessment cannot be detected in general by Git.
+- **Evidence:** [Independent review history](../EVIDENCE/scope-history-repair/audit/review.md) and [frozen verification](../EVIDENCE/EVIDENCE-20261203T022300Z-scope-and-recovery.md). Intermediate dispositions were CHANGES_REQUIRED on be05638, 79d00b7, 90c9380, f15c487 and b6c341f.
+- **Disposition:** `APPROVED`
+
 ## Blocker
 
 - **Blocked from:** `NOT BLOCKED`
@@ -244,17 +255,19 @@ Round-5 reconciliation (`2026-10-13T01:28:02Z`, `agent:Codex-scope-review-202610
 | `2026-10-12T04:03:20Z` | `agent:ClaudeCode-discovery-fix-3` | `IMPLEMENTING` | `IMPLEMENTING` | Owner-directed round-4 rework binding the structured machine records to authority scope, decision effect, review approval, finding count, and historical anchors, on preserved history (no amend/rewrite of prior targets or review records): migration anchors must themselves record an effective positive decision with no express exclusion of the claimed authorized scope, and the exact claimed review target/disposition/finding count with no express exclusion of the claimed reviewed scope (substring approval never credited); decision-effect, scope-consistency, and unblock-satisfaction gates now bind both review classes; per-line marker-occurrence and real-UTC schema strictness; unblock-field reader tolerant of inline code spans (real durable records read as written; no historical prose rewritten). All 13 round-4 material variants, both parser-strictness gaps, and four positive controls codified as deterministic regressions; PIPELINE-010 and ADR decision 7 strengthened to v5 with change-record rows. 202 tests OK, validator PASS, probes 19/19 non-PASS; read-only v5 re-evaluation verifies both real entries unchanged with identical coverage. Stopped at the fresh independent-review boundary: no self-review, no discovery resubmission, no third registry entry, no live sessions. |
 | `2026-10-13T01:28:02Z` | `agent:Codex-scope-review-20261013` | `IMPLEMENTING` (review-ready rework) | `IMPLEMENTING` | Independent Round 5 on `5bf73a0`: CHANGES_REQUIRED, R2 HIGH/R3 HIGH/R5 MEDIUM open. 57/202 tests and validator pass; 50 Round-4 and 15 Round-3 scenarios conform; new 16 cases expose 11 unsafe advances. Native/historical scope, authority continuity, anchor conflicts and post-facto unblock projection fail. Real A/B verified; R1/R4 no observed regression. Reviewer records only; no fix/live/discovery/registry/next-role/publication work. |
 
+| `2026-12-03T02:30:31Z` | `agent:Codex-scope-repair` | `REVIEW` | `CLOSED` | Accepted ordinary issue resolution after independent APPROVED/0 and exact-target offline verification. Discovery remains IN_PROGRESS. |
+
 ## Closure checklist
 
-- [ ] Expected behavior is tied to a higher-authority source.
-- [ ] The change or resolution is recorded.
-- [ ] Required verification ran and evidence is linked; unavailable checks remain explicit.
-- [ ] If `Review: SELF`, the Self-review outcome is recorded (`NOT_APPLICABLE`) and no independent-review risk category applies to this record-keeping issue.
-- [ ] If `Review: INDEPENDENT`, the latest review round is `APPROVED` and shows that prior material findings are resolved.
-- [ ] Required human authority is recorded in the owning artifact: the owner decision is recorded in "Investigation and decision" (2026-09-29T02:01:57Z).
-- [ ] New complexity is covered, removed, or linked to an explicitly accepted open debt issue — round-5 R2/R3/R5 remain material and are not accepted debt; R1/R4 regression evidence and honest A/B migration do not approve the target.
-- [ ] Residual uncertainty is absent or explicitly owned.
-- [ ] HANDOFF reflects the resulting current state and exactly one next action.
+- [x] Expected behavior is tied to a higher-authority source.
+- [x] The change or resolution is recorded.
+- [x] Required verification ran and evidence is linked; unavailable checks remain explicit.
+- [x] If `Review: SELF`, the Self-review outcome is recorded (`NOT_APPLICABLE`) and no independent-review risk category applies to this record-keeping issue.
+- [x] If `Review: INDEPENDENT`, the latest review round is `APPROVED` and shows that prior material findings are resolved.
+- [x] Required human authority is recorded in the owning artifact: the owner decision is recorded in "Investigation and decision" (2026-09-29T02:01:57Z).
+- [x] New complexity is covered, removed, or linked to an explicitly accepted open debt issue — the accepted trust premise and its limits are documented; final review resolved R2/R3/R5 and preserved R1/R4 regression boundaries.
+- [x] Residual uncertainty is absent or explicitly owned.
+- [x] HANDOFF reflects the resulting current state and exactly one next action.
 
 ### Implementation resumption 2026-12-03 — agent:Codex-scope-repair
 

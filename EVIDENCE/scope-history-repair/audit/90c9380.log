@@ -1,0 +1,10 @@
+target 90c9380b4800b4ee3b59c03fd496a4e2d396d88c
+{"case": "single current metadata", "result": "read", "value": {"Status": "OPEN"}}
+{"case": "second unfenced metadata", "result": "read", "value": {"Status": "OPEN"}}
+{"case": "fenced metadata sample before current status", "result": "read", "value": {"Status": "OPEN"}}
+{"case": "owner expressly withdrew prior decision", "result": "read", "value": null}
+{"case": "invalid registry recorded_utc", "result": "read", "value": [{"issue": "ISSUES/ISSUE-20260814T030050Z-intervening-authority.md", "from": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "to": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "paths": ["OTHER/amendment.md"], "recorded_utc": "2026-02-30T09:00:00Z", "recorded_by": "agent:coordinator"}]}
+{"case": "invalid registry recorded_by", "result": "unexpected exception", "message": "expected string or bytes-like object"}
+{"case": "side branch changes only evidence", "expected": "ADVANCE", "actual": "ADVANCED", "base_preserved": true, "refusal_no_mutation": null, "stderr": "", "side_in_full": true, "side_in_ancestry_path": false}
+{"case": "side branch changes issue note", "expected": "REFUSE", "actual": "ADVANCED", "base_preserved": true, "refusal_no_mutation": null, "stderr": "", "side_in_full": true, "side_in_ancestry_path": false}
+{"case": "merge, mode and rename parent effects", "expected": 6, "actual": 6, "equal": true, "merge_parents": 2, "changes": ["A", "D", "M", "M", "M", "M"], "base": "b56e1b27d3e1d0d9e7e16d996b1e97fe44d52f74"}

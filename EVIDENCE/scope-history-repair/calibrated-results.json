@@ -1,0 +1,386 @@
+{
+  "target": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
+  "fixture": "79d00b74459f0a8dffaf11dcc4c6c1f51ad20538",
+  "raw_original_expectations": [
+    {
+      "case": "native_positive",
+      "expected": "ADVANCE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1",
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    },
+    {
+      "case": "legacy_positive",
+      "expected": "ADVANCE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1",
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    },
+    {
+      "case": "octopus_record_only",
+      "expected": "ADVANCE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1",
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    }
+  ],
+  "calibrated": [
+    {
+      "case": "native_positive",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "state": "AWAITING_PEER_REVIEW",
+      "stderr": "",
+      "base_preserved": true,
+      "refusal_no_mutation": null,
+      "decision_anchor": "6e6821545fd43c2350eced66e925e02ed573febb",
+      "review_anchor": "7ba89903b4801e4aeccfcecd25b71506af4f7092",
+      "source": "7ba89903b4801e4aeccfcecd25b71506af4f7092",
+      "decision_basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md.",
+      "review_basis": "Reviewed the alpah to alpha correction in OTHER/amendment.md.",
+      "octopus_parents": [],
+      "submitted_proof": {
+        "schema": "aep-change-attribution/v1",
+        "issue": "ISSUES/ISSUE-20260814T030050Z-intervening-authority.md",
+        "decision_id": "DECISION-20260814T031000Z-fixture-intervening",
+        "decision_anchor": "6e6821545fd43c2350eced66e925e02ed573febb",
+        "round_id": "ROUND-20260814T032500Z-agent:intervening-reviewer",
+        "review_anchor": "7ba89903b4801e4aeccfcecd25b71506af4f7092",
+        "target": "defacc26becc7795a19338fffc3009dc000dea0b",
+        "source": "7ba89903b4801e4aeccfcecd25b71506af4f7092",
+        "contributors": [
+          "agent:fixture-change-author"
+        ],
+        "reviewer": "agent:fixture-attribution-reviewer",
+        "recorded_utc": "2026-12-03T02:16:57Z",
+        "basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md. Reviewed the alpah to alpha correction in OTHER/amendment.md.",
+        "effects": [
+          {
+            "parent": "6e6821545fd43c2350eced66e925e02ed573febb",
+            "commit": "defacc26becc7795a19338fffc3009dc000dea0b",
+            "path": "OTHER/amendment.md",
+            "old_mode": "100644",
+            "new_mode": "100644",
+            "old_blob": "06feac84b2e120004140861cbffccdcbae304a8c",
+            "new_blob": "8b593ea5aa034f5c44d78f6a0446e262be4eb6c6",
+            "change": "M",
+            "basis": "Exact alpah to alpha correction."
+          }
+        ]
+      }
+    },
+    {
+      "case": "historical_positive",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "state": "AWAITING_PEER_REVIEW",
+      "stderr": "",
+      "base_preserved": true,
+      "refusal_no_mutation": null,
+      "decision_anchor": "4be18e7bb42e417aeb5d9142ea19bf8e47817fe2",
+      "review_anchor": "49028a9960c23cd38575ff1bf2a0df24cf2d817b",
+      "source": "04115aa5023bbe7e199769cc8c5271713287c224",
+      "decision_basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md.",
+      "review_basis": "Reviewed the alpah to alpha correction in OTHER/amendment.md.",
+      "octopus_parents": [],
+      "submitted_proof": {
+        "schema": "aep-change-attribution/v1",
+        "issue": "ISSUES/ISSUE-20260814T030050Z-intervening-authority.md",
+        "decision_id": "DECISION-20260814T031000Z-fixture-intervening",
+        "decision_anchor": "4be18e7bb42e417aeb5d9142ea19bf8e47817fe2",
+        "round_id": "ROUND-20260814T032500Z-agent:intervening-reviewer",
+        "review_anchor": "49028a9960c23cd38575ff1bf2a0df24cf2d817b",
+        "target": "9655255b5068fb61561386bff2669ac980e0388d",
+        "source": "04115aa5023bbe7e199769cc8c5271713287c224",
+        "contributors": [
+          "agent:fixture-change-author"
+        ],
+        "reviewer": "agent:fixture-attribution-reviewer",
+        "recorded_utc": "2026-12-03T02:16:59Z",
+        "basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md. Reviewed the alpah to alpha correction in OTHER/amendment.md.",
+        "effects": [
+          {
+            "parent": "4be18e7bb42e417aeb5d9142ea19bf8e47817fe2",
+            "commit": "9655255b5068fb61561386bff2669ac980e0388d",
+            "path": "OTHER/amendment.md",
+            "old_mode": "100644",
+            "new_mode": "100644",
+            "old_blob": "06feac84b2e120004140861cbffccdcbae304a8c",
+            "new_blob": "8b593ea5aa034f5c44d78f6a0446e262be4eb6c6",
+            "change": "M",
+            "basis": "Exact alpah to alpha correction."
+          }
+        ]
+      }
+    },
+    {
+      "case": "octopus_record_only",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "state": "AWAITING_PEER_REVIEW",
+      "stderr": "",
+      "base_preserved": true,
+      "refusal_no_mutation": null,
+      "decision_anchor": "2a3a36cec6959f6a2ed97529096223741dee32c0",
+      "review_anchor": "595f5b695acf45f2a86d238083f6321330349bb6",
+      "source": "b4de339fd172401759a186737aa08857498d00c2",
+      "decision_basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md.",
+      "review_basis": "Reviewed the alpah to alpha correction in OTHER/amendment.md.",
+      "octopus_parents": [
+        "cff48c3317cc176a64d0ed2f1a7b81927674f221",
+        "84b6ee22d30277b204ee9503cb613377db52582d",
+        "3321ac939e2fd595ee2f22af250c24f1ed081999"
+      ],
+      "submitted_proof": {
+        "schema": "aep-change-attribution/v1",
+        "issue": "ISSUES/ISSUE-20260814T030050Z-intervening-authority.md",
+        "decision_id": "DECISION-20260814T031000Z-fixture-intervening",
+        "decision_anchor": "2a3a36cec6959f6a2ed97529096223741dee32c0",
+        "round_id": "ROUND-20260814T032500Z-agent:intervening-reviewer",
+        "review_anchor": "595f5b695acf45f2a86d238083f6321330349bb6",
+        "target": "999205ed78256651ffdc2adabd8eba3dc5dfcb4d",
+        "source": "b4de339fd172401759a186737aa08857498d00c2",
+        "contributors": [
+          "agent:fixture-change-author"
+        ],
+        "reviewer": "agent:fixture-attribution-reviewer",
+        "recorded_utc": "2026-12-03T02:17:01Z",
+        "basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md. Reviewed the alpah to alpha correction in OTHER/amendment.md.",
+        "effects": [
+          {
+            "parent": "2a3a36cec6959f6a2ed97529096223741dee32c0",
+            "commit": "999205ed78256651ffdc2adabd8eba3dc5dfcb4d",
+            "path": "OTHER/amendment.md",
+            "old_mode": "100644",
+            "new_mode": "100644",
+            "old_blob": "06feac84b2e120004140861cbffccdcbae304a8c",
+            "new_blob": "8b593ea5aa034f5c44d78f6a0446e262be4eb6c6",
+            "change": "M",
+            "basis": "Exact alpah to alpha correction."
+          }
+        ]
+      }
+    },
+    {
+      "case": "complete_two_effects",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "state": "AWAITING_PEER_REVIEW",
+      "stderr": "",
+      "base_preserved": true,
+      "refusal_no_mutation": null,
+      "decision_anchor": "d860f50acd1872ca1f312e74ad4c4a9c710acbfb",
+      "review_anchor": "d143c12410e961f4967d3c3bd76b23a86d0408e2",
+      "source": "d143c12410e961f4967d3c3bd76b23a86d0408e2",
+      "decision_basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md. The owner also approved correcting teh to the in the same file.",
+      "review_basis": "Reviewed the alpah to alpha correction in OTHER/amendment.md. Reviewed the teh to the correction in the same file.",
+      "octopus_parents": [],
+      "submitted_proof": {
+        "schema": "aep-change-attribution/v1",
+        "issue": "ISSUES/ISSUE-20260814T030050Z-intervening-authority.md",
+        "decision_id": "DECISION-20260814T031000Z-fixture-intervening",
+        "decision_anchor": "d860f50acd1872ca1f312e74ad4c4a9c710acbfb",
+        "round_id": "ROUND-20260814T032500Z-agent:intervening-reviewer",
+        "review_anchor": "d143c12410e961f4967d3c3bd76b23a86d0408e2",
+        "target": "f48a8eb5b0d52c96ec7b3f435ed5fe8e68178db3",
+        "source": "d143c12410e961f4967d3c3bd76b23a86d0408e2",
+        "contributors": [
+          "agent:fixture-change-author"
+        ],
+        "reviewer": "agent:fixture-attribution-reviewer",
+        "recorded_utc": "2026-12-03T02:17:03Z",
+        "basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md. The owner also approved correcting teh to the in the same file. Reviewed the alpah to alpha correction in OTHER/amendment.md. Reviewed the teh to the correction in the same file.",
+        "effects": [
+          {
+            "parent": "d860f50acd1872ca1f312e74ad4c4a9c710acbfb",
+            "commit": "088e8064a872ebee5c7f8b2f664b526042555b30",
+            "path": "OTHER/amendment.md",
+            "old_mode": "100644",
+            "new_mode": "100644",
+            "old_blob": "06feac84b2e120004140861cbffccdcbae304a8c",
+            "new_blob": "8b593ea5aa034f5c44d78f6a0446e262be4eb6c6",
+            "change": "M",
+            "basis": "Exact alpah to alpha correction."
+          },
+          {
+            "parent": "088e8064a872ebee5c7f8b2f664b526042555b30",
+            "commit": "f48a8eb5b0d52c96ec7b3f435ed5fe8e68178db3",
+            "path": "OTHER/amendment.md",
+            "old_mode": "100644",
+            "new_mode": "100644",
+            "old_blob": "8b593ea5aa034f5c44d78f6a0446e262be4eb6c6",
+            "new_blob": "9143b798b3eb95b4e48d3302f88ba865f146c90b",
+            "change": "M",
+            "basis": "Exact teh to the correction."
+          }
+        ]
+      }
+    },
+    {
+      "case": "missing_proof",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1",
+      "base_preserved": true,
+      "refusal_no_mutation": true,
+      "decision_anchor": "1c7805ee19273043df0b8f06e4c53ebc65f8a35f",
+      "review_anchor": "a0f6981bf6f48ccad518224a5b857516ed8d53fc",
+      "source": "a0f6981bf6f48ccad518224a5b857516ed8d53fc",
+      "decision_basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md.",
+      "review_basis": "Reviewed the alpah to alpha correction in OTHER/amendment.md.",
+      "octopus_parents": [],
+      "submitted_proof": null
+    },
+    {
+      "case": "wrong_blob",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "stderr": "ERROR AEP-PIPE-SCOPE EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json: attribution does not cover exactly the Git parent-relative changes\nSUMMARY advanced=0 errors=1",
+      "base_preserved": true,
+      "refusal_no_mutation": true,
+      "decision_anchor": "002f1210ad938513432c7512397f148fadb14276",
+      "review_anchor": "b57bb171b5ecea3a93af4f8ba5fd645ebf48fe70",
+      "source": "b57bb171b5ecea3a93af4f8ba5fd645ebf48fe70",
+      "decision_basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md.",
+      "review_basis": "Reviewed the alpah to alpha correction in OTHER/amendment.md.",
+      "octopus_parents": [],
+      "submitted_proof": {
+        "schema": "aep-change-attribution/v1",
+        "issue": "ISSUES/ISSUE-20260814T030050Z-intervening-authority.md",
+        "decision_id": "DECISION-20260814T031000Z-fixture-intervening",
+        "decision_anchor": "002f1210ad938513432c7512397f148fadb14276",
+        "round_id": "ROUND-20260814T032500Z-agent:intervening-reviewer",
+        "review_anchor": "b57bb171b5ecea3a93af4f8ba5fd645ebf48fe70",
+        "target": "b2f1fdaa323b8cbd9980e316b4c3ef847991443b",
+        "source": "b57bb171b5ecea3a93af4f8ba5fd645ebf48fe70",
+        "contributors": [
+          "agent:fixture-change-author"
+        ],
+        "reviewer": "agent:fixture-attribution-reviewer",
+        "recorded_utc": "2026-12-03T02:17:07Z",
+        "basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md. Reviewed the alpah to alpha correction in OTHER/amendment.md.",
+        "effects": [
+          {
+            "parent": "002f1210ad938513432c7512397f148fadb14276",
+            "commit": "b2f1fdaa323b8cbd9980e316b4c3ef847991443b",
+            "path": "OTHER/amendment.md",
+            "old_mode": "100644",
+            "new_mode": "100644",
+            "old_blob": "06feac84b2e120004140861cbffccdcbae304a8c",
+            "new_blob": "06feac84b2e120004140861cbffccdcbae304a8c",
+            "change": "M",
+            "basis": "Exact alpah to alpha correction."
+          }
+        ]
+      }
+    },
+    {
+      "case": "missing_one_of_two",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "stderr": "ERROR AEP-PIPE-SCOPE EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json: attribution does not cover exactly the Git parent-relative changes\nSUMMARY advanced=0 errors=1",
+      "base_preserved": true,
+      "refusal_no_mutation": true,
+      "decision_anchor": "0119ce52ef574db3c0dc8d254ebb64bf1f5bb7ae",
+      "review_anchor": "a987150021311223f5ad8e2d1e6a366593114fce",
+      "source": "a987150021311223f5ad8e2d1e6a366593114fce",
+      "decision_basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md. The owner also approved correcting teh to the in the same file.",
+      "review_basis": "Reviewed the alpah to alpha correction in OTHER/amendment.md. Reviewed the teh to the correction in the same file.",
+      "octopus_parents": [],
+      "submitted_proof": {
+        "schema": "aep-change-attribution/v1",
+        "issue": "ISSUES/ISSUE-20260814T030050Z-intervening-authority.md",
+        "decision_id": "DECISION-20260814T031000Z-fixture-intervening",
+        "decision_anchor": "0119ce52ef574db3c0dc8d254ebb64bf1f5bb7ae",
+        "round_id": "ROUND-20260814T032500Z-agent:intervening-reviewer",
+        "review_anchor": "a987150021311223f5ad8e2d1e6a366593114fce",
+        "target": "ce422e26611c4a42391ee38793752442c34c45d5",
+        "source": "a987150021311223f5ad8e2d1e6a366593114fce",
+        "contributors": [
+          "agent:fixture-change-author"
+        ],
+        "reviewer": "agent:fixture-attribution-reviewer",
+        "recorded_utc": "2026-12-03T02:17:09Z",
+        "basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md. The owner also approved correcting teh to the in the same file. Reviewed the alpah to alpha correction in OTHER/amendment.md. Reviewed the teh to the correction in the same file.",
+        "effects": [
+          {
+            "parent": "0119ce52ef574db3c0dc8d254ebb64bf1f5bb7ae",
+            "commit": "72b0c3e27b7c4a3e7cf3bea8d464e9cde9d3c290",
+            "path": "OTHER/amendment.md",
+            "old_mode": "100644",
+            "new_mode": "100644",
+            "old_blob": "06feac84b2e120004140861cbffccdcbae304a8c",
+            "new_blob": "8b593ea5aa034f5c44d78f6a0446e262be4eb6c6",
+            "change": "M",
+            "basis": "Exact alpah to alpha correction."
+          }
+        ]
+      }
+    },
+    {
+      "case": "foreign_same_file",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "state": "IN_PROGRESS",
+      "stderr": "ERROR AEP-PIPE-SCOPE EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json: attribution does not cover exactly the Git parent-relative changes\nSUMMARY advanced=0 errors=1",
+      "base_preserved": true,
+      "refusal_no_mutation": true,
+      "decision_anchor": "f99057a52dc1a4a8495f10678a5292d33a78124b",
+      "review_anchor": "8fdd5a912ed75ef0cdddfd48ec7711879b435466",
+      "source": "8fdd5a912ed75ef0cdddfd48ec7711879b435466",
+      "decision_basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md.",
+      "review_basis": "Reviewed the alpah to alpha correction in OTHER/amendment.md. The beta behavior belongs to a different request.",
+      "octopus_parents": [],
+      "submitted_proof": {
+        "schema": "aep-change-attribution/v1",
+        "issue": "ISSUES/ISSUE-20260814T030050Z-intervening-authority.md",
+        "decision_id": "DECISION-20260814T031000Z-fixture-intervening",
+        "decision_anchor": "f99057a52dc1a4a8495f10678a5292d33a78124b",
+        "round_id": "ROUND-20260814T032500Z-agent:intervening-reviewer",
+        "review_anchor": "8fdd5a912ed75ef0cdddfd48ec7711879b435466",
+        "target": "11ec8448348e91433d4c9b0409ec58a43899ad07",
+        "source": "8fdd5a912ed75ef0cdddfd48ec7711879b435466",
+        "contributors": [
+          "agent:fixture-change-author"
+        ],
+        "reviewer": "agent:fixture-attribution-reviewer",
+        "recorded_utc": "2026-12-03T02:17:11Z",
+        "basis": "human:fixture-owner approved correcting alpah to alpha in OTHER/amendment.md. Reviewed the alpah to alpha correction in OTHER/amendment.md. The beta behavior belongs to a different request.",
+        "effects": [
+          {
+            "parent": "f99057a52dc1a4a8495f10678a5292d33a78124b",
+            "commit": "7549fe2f04cc02705ddc8d0b58ca3473d63977a0",
+            "path": "OTHER/amendment.md",
+            "old_mode": "100644",
+            "new_mode": "100644",
+            "old_blob": "06feac84b2e120004140861cbffccdcbae304a8c",
+            "new_blob": "8b593ea5aa034f5c44d78f6a0446e262be4eb6c6",
+            "change": "M",
+            "basis": "Exact alpah to alpha correction."
+          }
+        ]
+      }
+    }
+  ],
+  "conformance": true
+}

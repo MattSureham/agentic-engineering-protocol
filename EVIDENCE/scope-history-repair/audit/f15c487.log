@@ -1,0 +1,10 @@
+target f15c48755131dde9e28f177a7ac84c0be18910fc
+{"case": "single current metadata", "result": "read", "value": {"Status": "OPEN"}}
+{"case": "second unfenced metadata", "result": "refused", "message": "expected exactly one unfenced owning-issue Metadata section"}
+{"case": "fenced metadata sample before current status", "result": "read", "value": {"Status": "REVIEW"}}
+{"case": "owner expressly withdrew prior decision", "result": "read", "value": null}
+{"case": "invalid registry recorded_utc", "result": "read", "value": [{"issue": "ISSUES/ISSUE-20260814T030050Z-intervening-authority.md", "from": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "to": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "paths": ["OTHER/amendment.md"], "recorded_utc": "2026-02-30T09:00:00Z", "recorded_by": "agent:coordinator"}]}
+{"case": "invalid registry recorded_by", "result": "unexpected exception", "message": "expected string or bytes-like object"}
+{"case": "side branch changes only evidence", "expected": "ADVANCE", "actual": "ADVANCED", "base_preserved": true, "refusal_no_mutation": null, "stderr": "", "side_in_full": true, "side_in_ancestry_path": false}
+{"case": "side branch changes issue note", "expected": "REFUSE", "actual": "REFUSED", "base_preserved": true, "refusal_no_mutation": true, "stderr": "ERROR AEP-PIPE-SCOPE EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json: unexamined authority record since independent attribution\nSUMMARY advanced=0 errors=1", "side_in_full": true, "side_in_ancestry_path": false}
+{"case": "merge, mode and rename parent effects", "expected": 6, "actual": 6, "equal": true, "merge_parents": 2, "changes": ["A", "D", "M", "M", "M", "M"], "base": "8274a3f7541743d28f60ae318a04c7905a3a1983"}

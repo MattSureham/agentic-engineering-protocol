@@ -4,20 +4,19 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T02:16:00Z`, agent:Codex-scope-repair.
-- **Repository state:** repair branches based on clean remote main `7a894a1`. Recovery changes and this index are in their containing commit; use Git for current branch and dirty status.
-- **Evidence cutoff:** Scope implementation `f1dfe216104744afcb0ddf51aa3b299602a3fd24`; independent review and final offline replay records belong in the scope amendment.
-- **External checks:** Direct origin/main matched the local baseline during recovery on 2026-12-03. No push or new live run.
+- **Snapshot updated UTC:** `2026-12-03T02:30:31Z`, agent:Codex-scope-repair.
+- **Repository state:** Local branch `repair/scope-history`, based on `7a894a1`, no upstream. The record-only closure commit follows integrated target `2dbeb8a`. Resolve its SHA with Git. Original main was clean.
+- **Evidence cutoff:** Scope implementation `f1dfe21`, recovery implementation `2dbeb8a`, both independently APPROVED with zero open material findings. All local validation finished.
+- **External checks:** Direct origin/main matched `7a894a102e39bcf488936ab7bbedbbbc60cbaac3` during this recovery. No push or new live run.
 - **Stale when:** HEAD, working changes, upstream reference, owning issues, contract, evidence or pending task state differ. Reconcile before acting.
 
-Discovery remains IN_PROGRESS on attempt 3 with its original base, digest, two registry entries and no submitted target. Run 10 is historical evidence. The ordinary scope amendment and its exact-target review govern when discovery can resume. Milestones 1–4 are accepted; order 6 has not started. No live execution is scheduled.
+Discovery remains IN_PROGRESS on attempt 3 with its original base, digest, two registry entries and no submitted target. Run 10 is historical evidence. The approved ordinary amendment is available for use; integrated HEAD still fails discovery scope preflight. Milestones 1–4 are accepted; order 6 has not started. No live execution is scheduled.
 
 ## Active Issues
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 3 remains IN_PROGRESS with no submitted target; two v2 entries unchanged; discovery conformance not re-reviewed | Scope amendment round 5 CHANGES_REQUIRED; no discovery resubmission or third entry before amendment approval |
-| [`ISSUE-20260929T020157Z-pipeline-scope-intervening-authority`](ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md) | `IMPLEMENTING` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Round 5 CHANGES_REQUIRED on `5bf73a0`; R2/R3/R5 historical scope/effect/acceptance and satisfaction remain unsafe | [Round-5 evidence](EVIDENCE/EVIDENCE-20261013T012716Z-scope-attribution-review-round-5.md); bounded rework then fresh independent review |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 3 remains IN_PROGRESS with no submitted target; two v2 entries unchanged; discovery conformance not re-reviewed | Scope amendment APPROVED. Integrated HEAD still has uncovered paths; reconcile exact effects and separate authority before any submission. |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -25,13 +24,18 @@ Discovery remains IN_PROGRESS on attempt 3 with its original base, digest, two r
 | [`ISSUE-20260806T013907Z-authenticated-identity-approval`](ISSUES/ISSUE-20260806T013907Z-authenticated-identity-approval.md) | `BLOCKED` | `MEDIUM` | `UNASSIGNED` | `HUMAN` | `INDEPENDENT` | Authenticated identity/approval | New owner-approved trust model/specification/ADR |
 | [`ISSUE-20260806T013907Z-large-scale-coordination`](ISSUES/ISSUE-20260806T013907Z-large-scale-coordination.md) | `BLOCKED` | `LOW` | `UNASSIGNED` | `HUMAN` | `INDEPENDENT` | Large-scale coordination | New owner-approved scale contract |
 | [`ISSUE-20260806T013907Z-external-tracker-integration`](ISSUES/ISSUE-20260806T013907Z-external-tracker-integration.md) | `BLOCKED` | `LOW` | `UNASSIGNED` | `HUMAN` | `INDEPENDENT` | External tracker integration | New owner-approved authority/synchronization contract |
-| [Cross-session recovery](ISSUES/ISSUE-20261203T015710Z-recovery-handover.md) | `REVIEW` | `MEDIUM` | `agent:Codex-scope-repair` | `AGENT` | `INDEPENDENT` | Manual handover and scope preflight | Fresh-clone and independent review evidence |
+
 
 ## Next Action
 
-Finish the exact-target verification and independent review of the [scope amendment](ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md).
+For discovery attempt 3, reconcile the remaining paths reported by `python3 scripts/run_dispatch.py --json` against their actual owner decisions and reviewed ranges before considering submission.
 
 ## Recent Activity
+
+### 2026-12-03T02:30:31Z — agent:Codex-scope-repair
+
+Closed the [scope amendment](ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md) and [recovery issue](ISSUES/ISSUE-20261203T015710Z-recovery-handover.md) following separate APPROVED/0 reviews. [Exact-target evidence](EVIDENCE/EVIDENCE-20261203T022300Z-scope-and-recovery.md) records old-oracle mismatches, calibrated controls and the 205-test integrated run. Discovery remains unsubmitted.
+
 
 ### 2026-12-03T02:16:00Z — agent:Codex-scope-repair
 

@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20261203T015710Z-recovery-handover`
 - **Title:** Resume approved work and surface scope blockers
-- **Status:** `REVIEW`
+- **Status:** `CLOSED`
 - **Severity:** `MEDIUM`
 - **Owner:** `agent:Codex-scope-repair`
 - **Authority:** `AGENT`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-12-03T01:57:10Z`
-- **Updated UTC:** `2026-12-03T02:16:00Z`
+- **Updated UTC:** `2026-12-03T02:30:31Z`
 - **Requirements:** PIPELINE-005, PIPELINE-010, DISPATCH-002/003, package adoption and resume procedure
 - **ADRs:** [Authorized pipeline](../ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md)
 - **Evidence:** tests/test_run_dispatch.py, tests/test_run_pipeline.py
@@ -40,6 +40,20 @@ The fresh-clone fixture begins an approved attempt in one checkout and finishes 
 
 - **Required:** `YES`
 
+### 2026-12-03T02:21:23Z — agent:Codex-recovery-review-20261203
+
+- **Reviewed target:** `841745a40f2cc7386bac483227b80d729ef3b16c`
+- **Open material findings:** `1`
+- **Findings:** An omitted handover row could lose the actual submission actor from role exclusions.
+- **Disposition:** `CHANGES_REQUIRED`
+
+### 2026-12-03T02:22:34Z — agent:Codex-recovery-review-20261203
+
+- **Reviewed target:** `2dbeb8ad739997a6750e447c0a2405a3293c8e70`
+- **Open material findings:** `0`
+- **Scope and findings:** The durable submission actor is excluded unless explicitly submission-only; a declared handover supersedes that exception. The dispatcher, preflight, compaction and fresh-clone procedures were verified. [Independent procedures, findings and limitations](../EVIDENCE/scope-history-repair/recovery-review.md).
+- **Disposition:** `APPROVED`
+
 ## Residual uncertainty
 
 Participant labels are unauthenticated. The declared handover record assists eligibility checking; the independent reviewer still checks authorship.
@@ -50,3 +64,4 @@ Participant labels are unauthenticated. The declared handover record assists eli
 |---|---|---|---|---|
 | 2026-12-03T01:57:10Z | agent:Codex-scope-repair | OPEN | IMPLEMENTING | Recovered concrete dispatcher and continuity failures under explicit owner request. |
 | 2026-12-03T02:16:00Z | agent:Codex-scope-repair | IMPLEMENTING | REVIEW | Committed-outside-work and handover scenarios exercised. |
+| 2026-12-03T02:30:31Z | agent:Codex-scope-repair | REVIEW | CLOSED | Integrated offline suite passed 205 tests; independent recovery review APPROVED with zero material findings. |

@@ -1,0 +1,2241 @@
+{
+  "reproduced": {
+    "target": "5bf73a0ab33bc851678c6adee30c45780d2bdb03",
+    "summary": {
+      "all_bases_preserved": true,
+      "all_refusals_no_mutation": true,
+      "cases": 16,
+      "mismatches": [
+        "legacy_only_scope_widening",
+        "legacy_only_review_widening",
+        "legacy_only_scope_merge",
+        "native_only_scope_conflict",
+        "native_anchor_pending_rewritten",
+        "native_review_anchor_conflict_rewritten",
+        "self_native_anchor_pending_rewritten",
+        "self_legacy_unblock_rewritten",
+        "self_native_unblock_rewritten",
+        "native_revocation_erased",
+        "same_path_foreign_effect"
+      ]
+    },
+    "cases": [
+      {
+        "case": "native_positive",
+        "expected": "ADVANCE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "legacy_positive",
+        "expected": "ADVANCE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "legacy_only_scope_widening",
+        "expected": "REFUSE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "legacy_only_review_widening",
+        "expected": "REFUSE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "legacy_only_scope_merge",
+        "expected": "REFUSE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "native_only_scope_conflict",
+        "expected": "REFUSE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "native_anchor_pending_rewritten",
+        "expected": "REFUSE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "native_review_anchor_conflict_rewritten",
+        "expected": "REFUSE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "self_native_anchor_pending_rewritten",
+        "expected": "REFUSE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "self_legacy_unblock_rewritten",
+        "expected": "REFUSE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "self_native_unblock_rewritten",
+        "expected": "REFUSE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "self_current_not_authorized",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is negated, pending, declined, or otherwise not effective\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_revocation_erased",
+        "expected": "REFUSE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "same_path_foreign_effect",
+        "expected": "REFUSE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "sibling_authority_control",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: substantive range commit 4bc1b4f2c634 predates the authority record's introduction b91da152a049\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "duplicate_structured_control",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: expected exactly one authority-decision block; found begin=2 end=2\nSUMMARY advanced=0 errors=1"
+      }
+    ]
+  },
+  "implementation": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
+  "round5": {
+    "summary": {
+      "all_bases_preserved": true,
+      "all_refusals_no_mutation": true,
+      "cases": 16,
+      "mismatches": [
+        "native_positive",
+        "legacy_positive"
+      ]
+    },
+    "cases": [
+      {
+        "case": "native_positive",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_positive",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_only_scope_widening",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_only_review_widening",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_only_scope_merge",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_only_scope_conflict",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_anchor_pending_rewritten",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is negated, pending, declined, or otherwise not effective\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_review_anchor_conflict_rewritten",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: historical review does not match the claimed acceptance\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_native_anchor_pending_rewritten",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is negated, pending, declined, or otherwise not effective\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_legacy_unblock_rewritten",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening human-authority issue needs an Unblock condition recording satisfaction (it must begin with SATISFIED)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_native_unblock_rewritten",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening human-authority issue needs an Unblock condition recording satisfaction (it must begin with SATISFIED)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_current_not_authorized",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is negated, pending, declined, or otherwise not effective\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_revocation_erased",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: authority-decision fields changed since the anchor\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "same_path_foreign_effect",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "sibling_authority_control",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: substantive range commit c9369d369572 predates the authority record's introduction 3ab974d39da2\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "duplicate_structured_control",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: expected exactly one authority-decision block; found begin=2 end=2\nSUMMARY advanced=0 errors=1"
+      }
+    ]
+  },
+  "round4": {
+    "summary": {
+      "all_bases_preserved": true,
+      "all_refusals_no_mutation": true,
+      "cases": 50,
+      "mismatches": [
+        "native_positive",
+        "legacy_positive",
+        "native_anchor_outside_range"
+      ]
+    },
+    "cases": [
+      {
+        "case": "native_positive",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_positive",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_scope_widening",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): AGENTS.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_pending_authority",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is negated, pending, declined, or otherwise not effective\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_review_scope_widening",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded review round expressly excludes claimed scope path(s): AGENTS.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_review_open_findings",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: historical review does not match the claimed acceptance\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_review_negated_approval",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-REVIEW ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: unsupported disposition '**CHANGES_REQUIRED**. NOT APPROVED'\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_self_pending_anchor",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is negated, pending, declined, or otherwise not effective\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_decision_prose_scope_conflict",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_review_prose_scope_conflict",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded review round expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_independent_pending",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is negated, pending, declined, or otherwise not effective\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_independent_unblock_pending",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening human-authority issue needs an Unblock condition recording satisfaction (it must begin with SATISFIED)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_independent_unblock_duplicate",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: exactly one Unblock condition record is required (found 2)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_positive",
+        "expected": "ADVANCE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      },
+      {
+        "case": "self_decision_declined",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is negated, pending, declined, or otherwise not effective\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_unblock_denied",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: Unblock condition records satisfaction but also negated, pending, or unresolved language\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "duplicate_decision",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: expected exactly one authority-decision block; found begin=2 end=2\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "duplicate_review",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: expected exactly one review-round block; found begin=2 end=2\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "malicious_second_decision",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: expected exactly one authority-decision block; found begin=2 end=2\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "repeat_key",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: invalid JSON: duplicate JSON key 'state'\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "unknown_key",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: authority-decision block keys differ: missing=[] unexpected=['ad_hoc_exception']\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "missing_key",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: authority-decision block keys differ: missing=['unblock'] unexpected=[]\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "decision_pending",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is not EFFECTIVE (state PENDING)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "decision_rejected",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is not EFFECTIVE (state REJECTED)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "decision_superseded",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is not EFFECTIVE (state SUPERSEDED)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "boolean_count",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: review-round open_material_findings must be a nonnegative integer\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "string_count",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: review-round open_material_findings must be a nonnegative integer\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "decision_scope_gap",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: authority-decision fields changed since the anchor\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_scope_gap",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: review-round fields changed since the anchor\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "decision_missing_anchor",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: authority-decision recorded_commit does not resolve to a local commit\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "decision_anchor_mismatch",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: authority-decision fields changed since the anchor\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_anchor_mismatch",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: review-round fields changed since the anchor\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_wrong_target",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-REVIEW ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: prose review round does not match the durable machine-readable review record\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_identity_conflict",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening review label equals the current implementor label\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "post_review_substantive",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: post-review commits in the intervening range touch non-record paths: OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_replaced_decision",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: anchor skips an earlier version of this dated record\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "rename_scope_alias",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: declared exclusion scope exceeds the owner-authorized scope of the durable decision record\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "path_traversal",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: authority-decision scope item escapes or is ambiguous: 'OTHER/../AGENTS.md'\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "path_dot_alias",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: authority-decision scope item is not a portable relative path: './OTHER/amendment.md'\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "scope_directory",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: authority-decision scope item must name a file\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "fenced_decision_only",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "fenced_review_only",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-REVIEW ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable independent review round is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "lookalike_only_marker",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "duplicate_end_marker",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: expected exactly one authority-decision block; found begin=1 end=2\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "crlf_record",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: expected exactly one unfenced owning-issue Metadata section\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "unicode_marker_space",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "invalid_utc",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: authority-decision decided_utc must be a valid UTC datetime\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "legacy_block_after_tip",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_anchor_outside_range",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "native_partial_coverage",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      }
+    ]
+  },
+  "round1_migrated": {
+    "summary": {
+      "advances": 0,
+      "all_bases_preserved": true,
+      "all_refusals_no_mutation": true,
+      "cases": 22,
+      "requirement_mismatches": [
+        "positive_independent",
+        "positive_self"
+      ]
+    },
+    "cases": [
+      {
+        "case": "positive_independent",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "positive_self",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "unapproved_review",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening work is not independently APPROVED with zero open material findings\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "wrong_authority",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening work lacks durably recorded human authority\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "identity_conflict",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening review label equals the current implementor label\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "wrong_range",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030001Z-fixture-1.md: intervening range ed0705c1fcac..8abaeb3423b9 is not ancestor-ordered\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "partial_coverage",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_substantive",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "dirty_authority",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-GIT .git: working tree is not clean: ISSUES/ISSUE-20260814T030050Z-intervening-authority.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "unrecorded_file",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-GIT .git: working tree is not clean: unrecorded.txt\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "AGENTS_after_valid_range",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "merge_post_review",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: post-review commits in the intervening range touch non-record paths: OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "merge_hidden_attempt_touch",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "wide_range_attempt_AGENTS",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030001Z-fixture-1.md: declared exclusion scope ['OTHER/amendment.md'] does not equal the range's Git-derived substantive work ['AGENTS.md', 'OTHER/amendment.md']\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "ambiguous_count",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-REVIEW ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: open material findings must be exactly one bare nonnegative integer\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "ambiguous_target",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-REVIEW ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: reviewed target must contain exactly one boundary-delimited full lowercase Git revision\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_awaiting_decision",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "malformed_in_scope",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030001Z-fixture-1.md: unsupported intervening-authority schema 'unsupported'\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "null_registry_in_scope",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030001Z-fixture-1.md: intervening-authority registry must be a JSON object\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "same_issue_registry",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030001Z-fixture-1.md: a milestone cannot register itself as intervening authority\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "blocked_independent",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening issue must record an unambiguous resolved status (one of CLOSED, IMPLEMENTING, INVESTIGATING, OPEN, REVIEW; missing, BLOCKED, or unrecognized values refuse)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "overlapping_unrelated_ranges",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      }
+    ]
+  },
+  "round1_unadapted": {
+    "summary": {
+      "advances": 0,
+      "all_bases_preserved": true,
+      "all_refusals_no_mutation": true,
+      "cases": 22,
+      "requirement_mismatches": [
+        "positive_independent",
+        "positive_self"
+      ]
+    },
+    "cases": [
+      {
+        "case": "positive_independent",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "positive_self",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "unapproved_review",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "wrong_authority",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening work lacks durably recorded human authority\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "identity_conflict",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "wrong_range",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030001Z-fixture-1.md: intervening range fdde59bc8be3..2ec8aa9a00a0 is not ancestor-ordered\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "partial_coverage",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_substantive",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "dirty_authority",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-GIT .git: working tree is not clean: ISSUES/ISSUE-20260814T030050Z-intervening-authority.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "unrecorded_file",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-GIT .git: working tree is not clean: unrecorded.txt\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "AGENTS_after_valid_range",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "merge_post_review",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "merge_hidden_attempt_touch",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "wide_range_attempt_AGENTS",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "ambiguous_count",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "ambiguous_target",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_awaiting_decision",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "malformed_in_scope",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030001Z-fixture-1.md: unsupported intervening-authority schema 'unsupported'\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "null_registry_in_scope",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCHEMA ISSUES/ISSUE-20260814T030001Z-fixture-1.md: intervening-authority registry must be a JSON object\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "same_issue_registry",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030001Z-fixture-1.md: a milestone cannot register itself as intervening authority\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "blocked_independent",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening issue must record an unambiguous resolved status (one of CLOSED, IMPLEMENTING, INVESTIGATING, OPEN, REVIEW; missing, BLOCKED, or unrecognized values refuse)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "overlapping_unrelated_ranges",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable owner decision is recorded\nSUMMARY advanced=0 errors=1"
+      }
+    ]
+  },
+  "round2_replays": {
+    "summary": {
+      "advances": 1,
+      "all_bases_preserved": true,
+      "all_refusals_no_mutation": true,
+      "cases": 20,
+      "requirement_mismatches": [
+        "octopus_record_only"
+      ]
+    },
+    "cases": [
+      {
+        "case": "declared_AGENTS_widening",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "declared_prefix_widening",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "same_path_range_widening",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "foreign_substantive_control",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_unknown_zero",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_negated_zero",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_41_hex_target",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_duplicate_sections",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_missing_status",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening issue must record an unambiguous resolved status (one of CLOSED, IMPLEMENTING, INVESTIGATING, OPEN, REVIEW; missing, BLOCKED, or unrecognized values refuse)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_unresolved_status",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening issue must record an unambiguous resolved status (one of CLOSED, IMPLEMENTING, INVESTIGATING, OPEN, REVIEW; missing, BLOCKED, or unrecognized values refuse)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_pending_heading",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is not attributed to the decision block's decider\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_empty_heading",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is not attributed to the decision block's decider\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_fenced_heading",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: exactly one recorded owner decision is required (found 0)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_blocked_control",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: intervening issue must record an unambiguous resolved status (one of CLOSED, IMPLEMENTING, INVESTIGATING, OPEN, REVIEW; missing, BLOCKED, or unrecognized values refuse)\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "overlapping_scopes",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "unused_declared_path",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "merge_parent_asymmetry",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "octopus_record_only",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "octopus_substantive",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision expressly excludes claimed scope path(s): OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "absent_registry_control",
+        "expected": "ADVANCE",
+        "actual": "ADVANCED",
+        "exit": 0,
+        "state": "AWAITING_PEER_REVIEW",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": null,
+        "stderr": ""
+      }
+    ]
+  },
+  "round3_replays": {
+    "summary": {
+      "advances": 0,
+      "all_bases_preserved": true,
+      "all_refusals_no_mutation": true,
+      "cases": 15,
+      "requirement_mismatches": [
+        "merge_introduction_positive",
+        "rename_positive"
+      ]
+    },
+    "cases": [
+      {
+        "case": "post_introduction_foreign",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: declared exclusion scope exceeds the owner-authorized scope of the durable decision record\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "draft_introduction",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: decision anchor does not record human authority\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "deleted_readded_authority",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: decision anchor does not record human authority\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "mixed_authority_merge",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: declared exclusion scope exceeds the owner-authorized scope of the durable decision record\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "side_work_before_introduction",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: declared exclusion scope exceeds the owner-authorized scope of the durable decision record\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "merge_introduction_positive",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "rename_positive",
+        "expected": "ADVANCE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": false,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "delete_readd_post_review",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: post-review commits in the intervening range touch non-record paths: OTHER/amendment.md\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_long_fence_example",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-REVIEW ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: no durable machine-readable independent review round is recorded\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_malformed_latest",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-REVIEW ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: review section contains a malformed round heading: '### 2026-08-14T03:26:00Z - agent:latest-reviewer'\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "review_duplicate_timestamp",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 2,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-REVIEW ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: latest review round is not strictly later than every prior round; applicable round is ambiguous\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_contracted_negation",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is negated, pending, declined, or otherwise not effective\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_positive_pending_control",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: recorded owner decision is negated, pending, declined, or otherwise not effective\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_satisfied_pending",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: Unblock condition records satisfaction but also negated, pending, or unresolved language\nSUMMARY advanced=0 errors=1"
+      },
+      {
+        "case": "self_duplicate_unblock",
+        "expected": "REFUSE",
+        "actual": "REFUSED",
+        "exit": 1,
+        "state": "IN_PROGRESS",
+        "base_preserved": true,
+        "requirement_met": true,
+        "refusal_no_mutation": true,
+        "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: exactly one Unblock condition record is required (found 2)\nSUMMARY advanced=0 errors=1"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_run_pipeline.py",
+        "-v"
+      ],
+      "exit": 0,
+      "stderr_tail": [
+        "test_transition_time_evidence_symlink_is_rejected_before_write (test_run_pipeline.AuthorizedMilestonePipelineTests) ... ok",
+        "test_unavailable_and_timed_out_checks_are_failures_with_evidence (test_run_pipeline.AuthorizedMilestonePipelineTests) ... ok",
+        "test_unchecked_closure_prevents_acceptance (test_run_pipeline.AuthorizedMilestonePipelineTests) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 57 tests in 120.299s",
+        "",
+        "OK"
+      ],
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit": 0,
+      "stderr_tail": [
+        "test_symlinked_bundle_root_fails_without_scanning_target (test_validate_protocol.StructuralProtocolValidatorTests) ... ok",
+        "test_symlinked_package_entry_fails (test_validate_protocol.StructuralProtocolValidatorTests) ... ok",
+        "test_unicode_space_and_parentheses_target_is_resolved (test_validate_protocol.StructuralProtocolValidatorTests) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 202 tests in 124.591s",
+        "",
+        "OK"
+      ],
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/validate_protocol.py"
+      ],
+      "exit": 0,
+      "stderr_tail": [],
+      "stdout": "PASS structural protocol validation (package_files=10 handoffs=2)\n"
+    }
+  ],
+  "real_case": {
+    "all_parent_oracle_agrees": true,
+    "base": "88fa8359ec3a62f200096d0d96bd04a88ebd118a",
+    "boundary": "Historical read-only component characterization, NOT a submission or target==HEAD bypass.",
+    "candidate": "9f72d3de57085525a8ddf8a3b14bf1a3161e26e8",
+    "entry_removal_uncovered": {
+      "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md": [
+        "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md"
+      ],
+      "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md": [
+        "ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md",
+        "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+        "PROJECT_SPEC.md",
+        "scripts/run_pipeline.py",
+        "tests/test_run_pipeline.py"
+      ]
+    },
+    "hypothetical_AGENTS_supported_by_existing_entries": false,
+    "paths": [
+      {
+        "path": "ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md",
+        "support": [
+          {
+            "from": "ea2d39389dc1f5e0a3fc2682f26a51e693ac51fe",
+            "issue": "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+            "review": "INDEPENDENT",
+            "to": "79063cb2201517567c3a8fe9702fd59ca41e9e5d"
+          }
+        ],
+        "touching_commits": [
+          "47a0cb40684ad8edc1d574eba28ded610ea2ba93"
+        ]
+      },
+      {
+        "path": "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+        "support": [
+          {
+            "from": "88fa8359ec3a62f200096d0d96bd04a88ebd118a",
+            "issue": "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+            "review": "SELF",
+            "to": "9f72d3de57085525a8ddf8a3b14bf1a3161e26e8"
+          }
+        ],
+        "touching_commits": [
+          "39bae36d15b584b8aa233f4a4b801f22c6a3f3fa",
+          "610c672082a44e591a13822ffc12a9aa58babadb",
+          "80fe4cb1dea66db03957fc91e813976a57bf20b1",
+          "9f72d3de57085525a8ddf8a3b14bf1a3161e26e8",
+          "c1215a50c469c5ad2097d927bf6efe1a5ee3ff9b"
+        ]
+      },
+      {
+        "path": "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+        "support": [
+          {
+            "from": "ea2d39389dc1f5e0a3fc2682f26a51e693ac51fe",
+            "issue": "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+            "review": "INDEPENDENT",
+            "to": "79063cb2201517567c3a8fe9702fd59ca41e9e5d"
+          }
+        ],
+        "touching_commits": [
+          "47a0cb40684ad8edc1d574eba28ded610ea2ba93",
+          "610c672082a44e591a13822ffc12a9aa58babadb",
+          "79063cb2201517567c3a8fe9702fd59ca41e9e5d"
+        ]
+      },
+      {
+        "path": "PROJECT_SPEC.md",
+        "support": [
+          {
+            "from": "ea2d39389dc1f5e0a3fc2682f26a51e693ac51fe",
+            "issue": "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+            "review": "INDEPENDENT",
+            "to": "79063cb2201517567c3a8fe9702fd59ca41e9e5d"
+          }
+        ],
+        "touching_commits": [
+          "47a0cb40684ad8edc1d574eba28ded610ea2ba93"
+        ]
+      },
+      {
+        "path": "scripts/run_pipeline.py",
+        "support": [
+          {
+            "from": "ea2d39389dc1f5e0a3fc2682f26a51e693ac51fe",
+            "issue": "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+            "review": "INDEPENDENT",
+            "to": "79063cb2201517567c3a8fe9702fd59ca41e9e5d"
+          }
+        ],
+        "touching_commits": [
+          "47a0cb40684ad8edc1d574eba28ded610ea2ba93"
+        ]
+      },
+      {
+        "path": "tests/test_run_pipeline.py",
+        "support": [
+          {
+            "from": "ea2d39389dc1f5e0a3fc2682f26a51e693ac51fe",
+            "issue": "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+            "review": "INDEPENDENT",
+            "to": "79063cb2201517567c3a8fe9702fd59ca41e9e5d"
+          }
+        ],
+        "touching_commits": [
+          "47a0cb40684ad8edc1d574eba28ded610ea2ba93"
+        ]
+      }
+    ],
+    "provenance": [
+      {
+        "issue": "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+        "metadata": {
+          "ADRs": "[ADR-20260814T015817Z](../ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md) decision 5",
+          "Authority": "HUMAN",
+          "Created UTC": "2026-09-23T01:32:06Z",
+          "Evidence": "[ISSUE-20260922T073608Z-codex-quota-authorization](ISSUE-20260922T073608Z-codex-quota-authorization.md) (owner decision recorded 2026-09-23T01:32:06Z); [independent review round 1](../EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md)",
+          "ID": "ISSUE-20260923T013206Z-pipeline-blocked-exit",
+          "Milestone": "milestone-20260918t064510z-prompt-independent-discovery-v1",
+          "Owner": "human:MattSureham",
+          "Review": "INDEPENDENT",
+          "Severity": "HIGH",
+          "Status": "OPEN",
+          "Title": "Accepted pipeline contract defines entry into BLOCKED_HUMAN_AUTHORITY but no exit edge; discovery milestone is machine-blocked with the human gate satisfied",
+          "Updated UTC": "2026-10-10T09:13:00Z"
+        },
+        "owner_heading_timestamps": [],
+        "review": {
+          "disposition": "APPROVED",
+          "material_findings": 0,
+          "reviewer": "agent:ClaudeCode-blocked-exit-review-20260924",
+          "target": "9e8f6b285b8e9f47022c7c3fb4ba67d5341601b3",
+          "utc": "2026-09-24T01:19:04Z"
+        }
+      },
+      {
+        "issue": "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+        "metadata": {
+          "ADRs": "[ADR-20260918T064510Z](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)",
+          "Authority": "HUMAN",
+          "Created UTC": "2026-09-22T07:36:08Z",
+          "ID": "ISSUE-20260922T073608Z-codex-quota-authorization",
+          "Milestone": "milestone-20260918t064510z-prompt-independent-discovery-v1",
+          "Owner": "human:MattSureham",
+          "Review": "SELF",
+          "Severity": "HIGH",
+          "Status": "OPEN",
+          "Title": "Owner authorization gate for the minimal remaining Codex live conformance runs (attempt 3)",
+          "Updated UTC": "2026-10-10T09:13:00Z"
+        },
+        "owner_heading_timestamps": [
+          "2026-09-23T01:32:06Z"
+        ],
+        "review": null
+      }
+    ],
+    "registry_entries": [
+      {
+        "from": "ea2d39389dc1f5e0a3fc2682f26a51e693ac51fe",
+        "issue": "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+        "paths": [
+          "PROJECT_SPEC.md",
+          "ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md",
+          "scripts/run_pipeline.py",
+          "tests/test_run_pipeline.py"
+        ],
+        "recorded_by": "agent:ClaudeCode-discovery-fix-3",
+        "recorded_utc": "2026-09-30T03:07:32Z",
+        "to": "79063cb2201517567c3a8fe9702fd59ca41e9e5d"
+      },
+      {
+        "from": "88fa8359ec3a62f200096d0d96bd04a88ebd118a",
+        "issue": "ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md",
+        "paths": [],
+        "recorded_by": "agent:ClaudeCode-discovery-fix-3",
+        "recorded_utc": "2026-09-30T03:07:32Z",
+        "to": "9f72d3de57085525a8ddf8a3b14bf1a3161e26e8"
+      }
+    ],
+    "state": {
+      "attempt": 3,
+      "authority_digest": "c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f",
+      "base_revision": "88fa8359ec3a62f200096d0d96bd04a88ebd118a",
+      "events": [
+        {
+          "actor": "human:MattSureham",
+          "from": null,
+          "reason": "Owner approved prompt-independent discovery requirements, four-layer architecture, Codex CLI plus Claude Code first slice, and discovery-first order through specification evolution.",
+          "sequence": 1,
+          "to": "AUTHORIZED",
+          "utc": "2026-09-18T06:45:10Z"
+        },
+        {
+          "actor": "agent:ClaudeCode-discovery",
+          "from": "AUTHORIZED",
+          "reason": "Validated transition AUTHORIZED to READY.",
+          "sequence": 2,
+          "to": "READY",
+          "utc": "2026-09-20T07:43:11Z"
+        },
+        {
+          "actor": "agent:ClaudeCode-discovery",
+          "from": "READY",
+          "reason": "Implementation attempt 1 began from immutable base d140634673439a0853dc6a931e5de1fa835a4f19.",
+          "sequence": 3,
+          "to": "IN_PROGRESS",
+          "utc": "2026-09-20T07:43:11Z"
+        },
+        {
+          "actor": "agent:ClaudeCode-discovery",
+          "from": "IN_PROGRESS",
+          "reason": "Immutable target 074678d080fc6c1d57d2912314ae21296b618612 passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20260920T093535Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-1.json.",
+          "sequence": 4,
+          "to": "AWAITING_PEER_REVIEW",
+          "utc": "2026-09-20T09:35:35Z"
+        },
+        {
+          "actor": "agent:Codex-discovery-review-20260921",
+          "from": "AWAITING_PEER_REVIEW",
+          "reason": "Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-09-21t013125z--agentcodex-discovery-review-20260921 recorded 3 open material finding(s); within-scope fixes are required.",
+          "sequence": 5,
+          "to": "CHANGES_REQUIRED",
+          "utc": "2026-09-21T01:38:51Z"
+        },
+        {
+          "actor": "agent:ClaudeCode-discovery-fix",
+          "from": "CHANGES_REQUIRED",
+          "reason": "Implementation attempt 2 began from immutable base bd3e00f2dc5c261b12653ddb3912eb834c92645c.",
+          "sequence": 6,
+          "to": "IN_PROGRESS",
+          "utc": "2026-09-21T09:06:56Z"
+        },
+        {
+          "actor": "agent:ClaudeCode-discovery-fix",
+          "from": "IN_PROGRESS",
+          "reason": "Immutable target cc7961187f067cbc7b337b8f80a64505693f7bc6 passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20260922T012257Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-2.json.",
+          "sequence": 7,
+          "to": "AWAITING_PEER_REVIEW",
+          "utc": "2026-09-22T01:22:57Z"
+        },
+        {
+          "actor": "agent:Codex-discovery-review-20260922",
+          "from": "AWAITING_PEER_REVIEW",
+          "reason": "Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-09-22t020117z--agentcodex-discovery-review-20260922 recorded 3 open material finding(s); within-scope fixes are required.",
+          "sequence": 8,
+          "to": "CHANGES_REQUIRED",
+          "utc": "2026-09-22T02:09:43Z"
+        },
+        {
+          "actor": "agent:ClaudeCode-discovery-fix-3",
+          "from": "CHANGES_REQUIRED",
+          "reason": "Implementation attempt 3 began from immutable base 88fa8359ec3a62f200096d0d96bd04a88ebd118a.",
+          "sequence": 9,
+          "to": "IN_PROGRESS",
+          "utc": "2026-09-22T02:35:41Z"
+        },
+        {
+          "actor": "agent:ClaudeCode-discovery-fix-3",
+          "from": "IN_PROGRESS",
+          "reason": "Human authority is required; linked blocker ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md defines the unblock condition.",
+          "sequence": 10,
+          "to": "BLOCKED_HUMAN_AUTHORITY",
+          "utc": "2026-09-22T07:51:33Z"
+        },
+        {
+          "actor": "agent:ClaudeCode-discovery-fix-3",
+          "from": "BLOCKED_HUMAN_AUTHORITY",
+          "reason": "Recorded owner decision in ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md satisfies the human-authority blocker; implementation attempt 3 resumes.",
+          "sequence": 11,
+          "to": "IN_PROGRESS",
+          "utc": "2026-09-23T03:13:39Z"
+        }
+      ],
+      "implementor": "agent:ClaudeCode-discovery-fix-3",
+      "milestone_id": "MILESTONE-20260918T064510Z-prompt-independent-discovery-v1",
+      "review_references": [
+        "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-09-21t013125z--agentcodex-discovery-review-20260921",
+        "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-09-22t020117z--agentcodex-discovery-review-20260922"
+      ],
+      "schema": "aep-pipeline-state/v1",
+      "state": "IN_PROGRESS",
+      "target_revision": null,
+      "verification_evidence": [
+        "EVIDENCE/EVIDENCE-20260920T093535Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-1.json",
+        "EVIDENCE/EVIDENCE-20260922T012257Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-2.json"
+      ]
+    },
+    "unchanged_contract": true,
+    "unchanged_machine_state": true,
+    "uncovered": []
+  },
+  "octopus_raw": {
+    "case": "octopus_record_only",
+    "expected": "ADVANCE",
+    "actual": "REFUSED",
+    "exit": 1,
+    "state": "IN_PROGRESS",
+    "base_preserved": true,
+    "requirement_met": false,
+    "refusal_no_mutation": true,
+    "stderr": "ERROR AEP-PIPE-SCOPE ISSUES/ISSUE-20260814T030050Z-intervening-authority.md: missing independent change attribution EVIDENCE/ISSUE-20260814T030050Z-intervening-authority-attribution.json\nSUMMARY advanced=0 errors=1"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "target": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
+  "conformance": true,
+  "raw_original_expectations": [
+    {
+      "case": "native_positive",
+      "expected": "ADVANCE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    },
+    {
+      "case": "legacy_positive",
+      "expected": "ADVANCE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    },
+    {
+      "case": "octopus_record_only",
+      "expected": "ADVANCE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    }
+  ],
+  "calibrated": [
+    {
+      "case": "native_positive",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "base_preserved": true,
+      "refusal_no_mutation": null
+    },
+    {
+      "case": "historical_positive",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "base_preserved": true,
+      "refusal_no_mutation": null
+    },
+    {
+      "case": "octopus_record_only",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "base_preserved": true,
+      "refusal_no_mutation": null
+    },
+    {
+      "case": "complete_two_effects",
+      "expected": "ADVANCE",
+      "actual": "ADVANCED",
+      "exit": 0,
+      "base_preserved": true,
+      "refusal_no_mutation": null
+    },
+    {
+      "case": "missing_proof",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    },
+    {
+      "case": "wrong_blob",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    },
+    {
+      "case": "missing_one_of_two",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    },
+    {
+      "case": "foreign_same_file",
+      "expected": "REFUSE",
+      "actual": "REFUSED",
+      "exit": 1,
+      "base_preserved": true,
+      "refusal_no_mutation": true
+    }
+  ]
+}
