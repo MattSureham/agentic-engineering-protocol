@@ -956,6 +956,7 @@ class AuthorizedMilestonePipelineTests(unittest.TestCase):
 
     def test_intervening_entries_with_overlapping_declared_scope_are_refused(self) -> None:
         def identical_entries(fixture: PipelineRepository, base: str, tip: str) -> None:
+            fixture.record_fixture_attribution(base, tip, ["OTHER/amendment.md"])
             entry = self.registry_entry(base, tip)
             fixture.add_registry([entry, dict(entry)])
 
@@ -1700,6 +1701,8 @@ class AuthorizedMilestonePipelineTests(unittest.TestCase):
             with self.subTest(case=name):
                 fixture, base, _reviewed, tip = self.intervening_fixture()
                 new_tip, code, token = mutate(fixture, base, tip)
+                if token == "ADVANCE":
+                    fixture.record_fixture_attribution(base, new_tip, ["OTHER/amendment.md"])
                 fixture.add_registry([self.registry_entry(base, new_tip)])
                 target = fixture.make_target()
                 before = fixture.issue_path().read_bytes()
