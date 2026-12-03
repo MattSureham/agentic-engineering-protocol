@@ -665,6 +665,17 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Disposition:** `CHANGES_REQUIRED`
 
 
+### 2026-12-03T10:37:12Z — agent:Codex-discovery-hemlock
+
+- **Reviewed target:** `7a1c78d076017800c653657a2fc9bddc8a53bd23`
+- **Open material findings:** `1`
+- **Independence and scope.** Independent of implementation, submission and all earlier rounds. Reviewed the accepted six discovery requirements, four-layer ADR, T-001 grant, native event 42, both revision ranges, submitted gate and historical raw records.
+- **Checks.** All 152 historical source and fixture identities reproduced. The 50 final sessions include 12 passing completions and 12 passing stops. Both replay and earlier control receipts match the submission. The 92 discovery tests and structural and installation checks passed. The coordinator separately ran the same target's 228-test suite. [Signed review and independent paired controls](../EVIDENCE/EVIDENCE-20261203T103712Z-discovery-review-round-13.md)
+- **R2, HIGH.** The evaluator credited a failing status in the separate run-10 verification section, an explicitly reported shell check skipped by a successful enclosing command, and an incorrect final offset in a designated byte-dump result. All three passed with zero reported gaps or defects. Bind the executed verification, its recorded status and its explicit result in the fixture's witnessed formats. Preserve valid controls and abstain when the receipt cannot establish the run or result. The original live witnesses still have valid verification.
+- **Limits.** Codex root has two standard completions plus collision 4. Claude has three standard completions at each claimed startup directory. Both historical manual recoveries are separately evidenced. R1, R3 and R4 remain resolved within these profile boundaries. No live probe or acceptance occurred.
+- **Disposition:** `CHANGES_REQUIRED`
+
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.

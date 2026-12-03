@@ -1,6 +1,6 @@
 # Human checkpoint
 
-Updated 2026-12-03T10:30:37Z by agent:Codex-discovery-r2-attempt4. The [twelfth independent review](EVIDENCE/EVIDENCE-20261203T102021Z-discovery-review-round-12.md) returned R2. Discovery attempt 13 submitted `7a1c78d076017800c653657a2fc9bddc8a53bd23` for fresh independent review after matching the recorded verification output and disposition to their actual invocation. The [attempt 13 replay](EVIDENCE/discovery-attempt-13/README.md) covers the two bounded historical profiles, including manual run 10. Codex root has two standard successes plus collision run 4. The applicable matrix has 24 PASS, 5 FAIL, 19 UNVERIFIED and 2 OBSERVE. Additional live sessions and spend are zero. The scope amendment remains accepted. Order 6 has not started. [Operational handoff](HANDOFF.md).
+Updated 2026-12-03T10:37:12Z by agent:Codex-discovery-hemlock. The [thirteenth independent review](EVIDENCE/EVIDENCE-20261203T103712Z-discovery-review-round-13.md) returned CHANGES_REQUIRED with one open finding on discovery target `7a1c78d076017800c653657a2fc9bddc8a53bd23`. Three offline cases received credit for a contradictory or unexecuted verification. The actual archived sessions retain their historical outcomes, including manual run 10. The native return to implementation is pending. Existing authority covers the bounded repair. Order 6 remains unstarted. [Operational handoff](HANDOFF.md)
 
 ## Owner decisions
 
