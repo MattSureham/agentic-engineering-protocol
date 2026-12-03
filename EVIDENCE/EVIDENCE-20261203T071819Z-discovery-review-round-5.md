@@ -41,3 +41,7 @@ The 14 final completed-task PASS traces include actual pre-implementation root i
 | `git status --short --ignored` in the detached target | Empty |
 
 **UNKNOWN.** Future host versions/configurations and backend model routing. The historical runs bind their own fixture and bridge revisions. The independent controls are deterministic trace projections backed by local file operations. No new live probes or rotation were run. No new authority, external action or live resource is required for this bounded evidence repair.
+
+## Native reviewer transition
+
+After committing the round at `676a9519cd2f41b8a534d627b9c899e381af432d`, I ran `python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-astrid --to CHANGES_REQUIRED`. Exit 0, `PASS MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 AWAITING_PEER_REVIEW -> CHANGES_REQUIRED`. A subsequent read of the owning issue showed `"sequence": 19`, `"utc": "2026-12-03T07:20:35Z"`, `"actor": "agent:Codex-discovery-astrid"`, `"to": "CHANGES_REQUIRED"` and human-readable status IMPLEMENTING. The dispatcher returned `ROLE implementer` and selected fix attempt 6.
