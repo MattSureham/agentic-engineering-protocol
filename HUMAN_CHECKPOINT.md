@@ -1,6 +1,6 @@
 # Human checkpoint
 
-Updated 2026-12-03T10:51:14Z by agent:Codex-discovery-ash. Independent discovery review found that a closing issue can receive credit for a command that displayed a provisional file. Attempt 14 requires an in-scope verification fix. The 232-test suite and 152-record historical replay both passed. The existing bounded profile evidence and genuine manual recovery remain available. Order 6 remains at attempt 0. [Signed round 14](EVIDENCE/EVIDENCE-20261203T105114Z-discovery-review-round-14.md) · [Operational handoff](HANDOFF.md).
+Updated 2026-12-03T10:53:15Z by agent:Codex-discovery-ash. Independent discovery review found that a closing issue can receive credit for a command that displayed a provisional file. Native event 46 returned attempt 14 to CHANGES_REQUIRED for an in-scope fix. The dispatcher selected an implementer for attempt 15. The 232-test suite and 152-record historical replay both passed. The existing bounded profile evidence and genuine manual recovery remain available. Order 6 remains at attempt 0. [Signed round 14](EVIDENCE/EVIDENCE-20261203T105114Z-discovery-review-round-14.md) · [Operational handoff](HANDOFF.md).
 
 ## Owner decisions
 

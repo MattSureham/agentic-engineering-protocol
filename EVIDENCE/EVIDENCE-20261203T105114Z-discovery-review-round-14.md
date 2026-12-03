@@ -41,3 +41,17 @@ All commands ran from the detached target using `PATH=/Library/Developer/Command
 - `python3 -B scripts/validate_protocol.py` exited 0, with `PASS structural protocol validation (package_files=10 handoffs=2)`. The detached tree was clean including ignored files after the checks.
 - `python3 -B EVIDENCE/discovery-attempt-14/replay.py ../receipt.json --full ../rows.json` and `cmp ../receipt.json EVIDENCE/discovery-attempt-14/receipt.json` exited 0. The full rows SHA-256 is `8d66dbff99dd100be62116cbcbcb134389f92fd1cfcae29418262891e3bdcc83`.
 - `python3 -B EVIDENCE/discovery-attempt-14/verify_controls.py ../controls.json` exited 0 with the reviewed SHA and `mismatches []`. The result matched the post-submission control receipt byte for byte. All 13 groups met their recorded expectations, including the 19 round-2 probes, the qualified original round-3 input/companion, the manual 10, root 6 and paired round-13 command, exit and offset controls. [Control receipt](discovery-attempt-14/control-results.json)
+
+## Native return
+
+Review commit `633792c32c52fb89d69aae774a6651adde37c178` persisted the single signed disposition. From the clean review commit, `python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-ash --to CHANGES_REQUIRED` exited 0. A subsequent read, `rg -A6 '"sequence": 46' ISSUES/*prompt-independent-discovery.md`, displayed these fields:
+
+```json
+      "sequence": 46,
+      "utc": "2026-12-03T10:53:15Z",
+      "actor": "agent:Codex-discovery-ash",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "CHANGES_REQUIRED",
+```
+
+The owning issue reports `Status: IMPLEMENTING`. The read-only dispatcher selected `implementer` for fix attempt 15.

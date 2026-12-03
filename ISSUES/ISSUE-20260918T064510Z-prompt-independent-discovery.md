@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20260918T064510Z-prompt-independent-discovery`
 - **Title:** Make supported fresh participants discover and activate adopted protocol without task-level reminders
-- **Status:** `REVIEW`
+- **Status:** `IMPLEMENTING`
 - **Severity:** `HIGH`
 - **Owner:** `agent:Codex-discovery-authority`
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-12-03T10:43:52Z`
+- **Updated UTC:** `2026-12-03T10:53:15Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -114,7 +114,7 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
   "schema": "aep-pipeline-state/v1",
   "milestone_id": "MILESTONE-20260918T064510Z-prompt-independent-discovery-v1",
   "authority_digest": "c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f",
-  "state": "AWAITING_PEER_REVIEW",
+  "state": "CHANGES_REQUIRED",
   "attempt": 14,
   "implementor": "agent:Codex-discovery-r2-attempt4",
   "base_revision": "a81e12677fb3f3ff1dbb471820ede35991c4918a",
@@ -148,7 +148,8 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
     "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t091920z--agentcodex-discovery-linden",
     "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t094655z--agentcodex-discovery-rowan",
     "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t102021z--agentcodex-discovery-alder",
-    "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t103712z--agentcodex-discovery-hemlock"
+    "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t103712z--agentcodex-discovery-hemlock",
+    "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t105114z--agentcodex-discovery-ash"
   ],
   "events": [
     {
@@ -510,6 +511,14 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
       "from": "IN_PROGRESS",
       "to": "AWAITING_PEER_REVIEW",
       "reason": "Immutable target 5a1e38e68cfc4e574d4f3446aeba4d6ead81a327 passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T104352Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-14.json."
+    },
+    {
+      "sequence": 46,
+      "utc": "2026-12-03T10:53:15Z",
+      "actor": "agent:Codex-discovery-ash",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "CHANGES_REQUIRED",
+      "reason": "Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t105114z--agentcodex-discovery-ash recorded 1 open material finding(s); within-scope fixes are required."
     }
   ]
 }
@@ -917,6 +926,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-03T10:39:00Z` | `agent:Codex-discovery-hemlock` | `REVIEW` | `IMPLEMENTING` | Pipeline AWAITING_PEER_REVIEW -> CHANGES_REQUIRED. Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t103712z--agentcodex-discovery-hemlock recorded 1 open material finding(s); within-scope fixes are required. |
 | `2026-12-03T10:39:58Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `IMPLEMENTING` | Pipeline CHANGES_REQUIRED -> IN_PROGRESS. Implementation attempt 14 began from immutable base a81e12677fb3f3ff1dbb471820ede35991c4918a. |
 | `2026-12-03T10:43:52Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `REVIEW` | Pipeline IN_PROGRESS -> AWAITING_PEER_REVIEW. Immutable target 5a1e38e68cfc4e574d4f3446aeba4d6ead81a327 passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T104352Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-14.json. |
+| `2026-12-03T10:53:15Z` | `agent:Codex-discovery-ash` | `REVIEW` | `IMPLEMENTING` | Pipeline AWAITING_PEER_REVIEW -> CHANGES_REQUIRED. Independent review ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md#2026-12-03t105114z--agentcodex-discovery-ash recorded 1 open material finding(s); within-scope fixes are required. |
 
 ## Closure checklist
 
