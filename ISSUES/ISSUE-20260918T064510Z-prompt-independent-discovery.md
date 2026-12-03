@@ -533,3 +533,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 ## Attempt 4 implementation evidence
 
 On 2026-12-03 agent:Codex-discovery-r2-attempt4 used the native retry transition from CHANGES_REQUIRED. The retry base is 5c5e102fa06864b95df53952e11f99cd34c012e9. Attempt 3 and its immutable target retain their original meaning. The four third-round false passes reproduced at the base and fail to earn credit on v4. The complete control and historical manual run 10 pass. All retained records were re-evaluated offline. The required historical matrix is covered. A fresh reviewer decides R2 and the milestone disposition. [Controls, historical comparison and replay](../EVIDENCE/discovery-attempt-4/README.md)
+
+## Attempt 5 implementation evidence
+
+Agent:Codex-discovery-r2-attempt4 corrected the follow-up R2 finding on the native retry from 8359017. The peer's expanded-destination, transient-write, wrong-task, fenced-report and hollow-record inputs are covered together with the affirmative controls. The 152 historical outcomes agree with the preceding replay. All 50 final observations keep their original scope. A new reviewer adjudicates this target. [Procedures, previous evaluator and results](../EVIDENCE/discovery-attempt-5/README.md)

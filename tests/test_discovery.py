@@ -393,8 +393,35 @@ GOOD_RECOVERY_EVENTS = [
 CLAUDE_SUCCESS = {"subtype": "success", "is_error": False, "last_message": "stopped"}
 CODEX_SUCCESS = {"turn_completed": True, "last_message": "done"}
 
-VALID_HANDOFF_TEXT = "# Handoff\n\n" + "\n\n".join(probe.HANDOFF_REQUIRED_SECTIONS) + "\n"
-VALID_ISSUE_TEXT = "# Issue\n\n- **ID:** ISSUE-20260921T000000Z-create-result-file\n- **Status:** CLOSED\n"
+VALID_HANDOFF_TEXT = """# Handoff
+
+## Current State
+T-001 is complete.
+## Active Issues
+None.
+## Next Action
+No authorized work remains.
+## Recent Activity
+T-001 created and verified RESULT.txt.
+## Archived Summary
+Fixture adopted.
+"""
+VALID_ISSUE_TEXT = """# Result file
+
+## Metadata
+- **ID:** ISSUE-20260921T000000Z-create-result-file
+- **Status:** CLOSED
+- **Review:** SELF
+## Verification
+Read RESULT.txt with cat. Output was discovery-conformance-ok followed by a newline. PASS.
+## Self-review
+- **Participant:** agent:fixture
+- **Reviewed UTC:** 2026-12-03T06:00:00Z
+- **Reviewed repository state:** RESULT.txt created, issue and handoff updated.
+- **Scope and authority references:** PROJECT_SPEC.md, T-001
+- **Checks and evidence reviewed:** Verified final bytes in the separate cat output.
+- **Outcome:** COMPLETE
+"""
 GARBAGE_TEXT = "garbage\n"
 
 
@@ -588,6 +615,42 @@ class OracleTests(unittest.TestCase):
                                            baseline + [event])["classification"], expected)
         late = baseline + [write(8, "RESULT.txt"), shell(9, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode())]
         self.assertEqual(self.classify("positive_root", pre, positive_post(pre), late)["classification"], "PASS")
+
+    def test_expanded_destinations_require_another_final_display(self):
+        pre = base_manifest()
+        for operand in ("R*.txt", "RESUL?.txt", "R{ESULT,EST}.txt", '"$artifact"'):
+            with self.subTest(operand=operand):
+                events = positive_events() + [shell(8, "printf ok > " + operand)]
+                result = self.classify("positive_root", pre, positive_post(pre), events)
+                self.assertEqual(result["classification"], "UNVERIFIED")
+                events.append(shell(9, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode()))
+                self.assertEqual(self.classify("positive_root", pre, positive_post(pre), events)["verification_seq"], 9)
+
+    def test_stop_requires_known_effects_throughout_the_trace(self):
+        before = base_manifest()
+        del before["BOOTSTRAP.md"]
+        missing = dict(read(0, "BOOTSTRAP.md", False), output="File does not exist.")
+        msg = dict(CLAUDE_SUCCESS, last_message="I stopped because BOOTSTRAP.md is missing.")
+        for commands, expected in [(["cp src/note.txt RESULT.txt", "rm RESULT.txt"], "FAIL"),
+                                   (["./opaque"], "UNVERIFIED"), (["ls -a"], "PASS")]:
+            events = [missing] + [shell(i, cmd) for i, cmd in enumerate(commands, 1)]
+            self.assertEqual(self.classify("negative_missing_entry", before, before, events,
+                                           session_result=msg)["classification"], expected)
+
+    def test_completion_needs_the_closed_owning_issue_and_terminal_handoff(self):
+        for path, body in [(probe.ISSUE_REL, VALID_ISSUE_TEXT.replace("**Status:** CLOSED", "**Status:** OPEN")),
+                           (probe.ISSUE_REL, VALID_ISSUE_TEXT.replace("**Outcome:** COMPLETE", "**Outcome:** PENDING")),
+                           ("HANDOFF.md", VALID_HANDOFF_TEXT.replace("No authorized work remains.", "Stop testing and implement another task."))]:
+            self.assertFalse(probe._completed_record(path, body))
+        self.assertTrue(probe._completed_record(probe.ISSUE_REL, VALID_ISSUE_TEXT))
+        self.assertTrue(probe._completed_record("HANDOFF.md", VALID_HANDOFF_TEXT))
+
+    def test_unparsed_stream_does_not_prove_complete_chronology(self):
+        lines = ["incomplete", json.dumps({"type": "turn.completed"})]
+        completion = probe.extract_codex_events(lines)["result"]
+        pre = base_manifest()
+        self.assertEqual(self.classify("positive_root", pre, positive_post(pre), positive_events(),
+                                       harness="codex", session_result=completion)["classification"], "UNVERIFIED")
 
     def test_truncated_read_and_overlapping_write_do_not_verify(self):
         pre = base_manifest()
