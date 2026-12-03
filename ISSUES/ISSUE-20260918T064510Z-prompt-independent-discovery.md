@@ -898,3 +898,7 @@ Native event 35 began from the tenth review transition. The evaluator checks the
 ## Attempt 12 implementation evidence
 
 Event 38 started the retry from the eleventh independent review transition. The latest archive-based controls distinguish correct records from incorrect verification, authority and no-work claims. The original synthetic third-round control really displayed the 25 expected bytes but its copied issue claims an unexecuted Python verification. The unchanged original and a companion with its own actual verification record are both exercised. All 152 historical classifications agree with attempt 11, including the genuine Codex standard root 3 and manual run 10. [Controls, qualification and replay](../EVIDENCE/discovery-attempt-12/README.md)
+
+## Attempt 13 implementation evidence
+
+Native event 41 opened the retry after the twelfth independent review. The immutable archive binds the root-6 command, its real stdout and the final record. The two altered records fail; an absent or indeterminate output leaves an evidence gap. All 152 raw-record classifications agree with the preceding replay. [Controls, historical ledger, profile coverage and repeatable checks](../EVIDENCE/discovery-attempt-13/README.md)

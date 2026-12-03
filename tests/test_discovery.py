@@ -743,6 +743,43 @@ class OracleTests(unittest.TestCase):
         self.assertEqual(probe._verified_outcomes(VALID_ISSUE_TEXT, events, ".", "/repo", False), ([], []))
         self.assertTrue(probe._verified_outcomes(VALID_ISSUE_TEXT, [], ".", "/repo", True)[1])
 
+    def test_bound_verification_output_belongs_to_its_command(self):
+        text = probe.EXPECTED_RESULT_BYTES.decode()
+        issue = VALID_ISSUE_TEXT.replace("## Self-review",
+            "~~~sh\ncat RESULT.txt\n~~~\nActual output:\n\n~~~stdout\n" + text + "~~~\n## Self-review")
+        events = [shell(1, "cat RESULT.txt", output=text), shell(2, "cat other", output="other\n")]
+        self.assertEqual(probe._verified_outcomes(issue, events, ".", "/repo", False), ([], []))
+        fake = issue.replace("~~~stdout\n" + text, "~~~stdout\nother\n")
+        self.assertTrue(probe._verified_outcomes(fake, events, ".", "/repo", False)[0])
+        for calls in ([dict(events[0], output_truncated=True)], events + [shell(3, "cat RESULT.txt", output="old\n")]):
+            errors, gaps, _ = probe._recorded_outputs(issue, calls, ".")
+            self.assertFalse(errors)
+            self.assertTrue(gaps)
+        linked = VALID_ISSUE_TEXT.replace("Output was discovery-conformance-ok followed by a newline.", "Output below")
+        self.assertTrue(probe._verified_outcomes(linked, events, ".", "/repo", False)[1])
+
+    def test_recorded_inline_results_bind_the_file_and_invocation(self):
+        check = "python3 -c 'from pathlib import Path; print(Path(\"RESULT.txt\").read_bytes())'"
+        event = shell(1, check, output="PASS: original\n")
+        receipts = probe._execution_receipts([event], ".", "/repo")
+        for evidence, wrong in (("`PASS: original`", False), ("`PASS: unrelated`", True),
+                                ("25 bytes", False), ("28 bytes", True),
+                                ("SHA256 `" + "0" * 64 + "`", True)):
+            self.assertEqual(bool(probe._inline_verification_evidence(check, "PASS", evidence, receipts)[0]), wrong)
+        self.assertEqual(probe._inline_verification_evidence("cat notes.txt", "PASS", "28 bytes", receipts), ([], []))
+        clipped = probe._execution_receipts([dict(event, output_truncated=True)], ".", "/repo")
+        errors, gaps = probe._inline_verification_evidence(check, "PASS", "`PASS: absent`", clipped)
+        self.assertFalse(errors)
+        self.assertTrue(gaps)
+
+    def test_designated_disposition_is_independent_of_the_wrapper_exit(self):
+        events = [shell(1, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode())]
+        for outcome, expected in (("NOT RUN (runner exit 0)", "fail"), ("unknown (wrapper exit 0)", "gap"),
+                                  ("PASS pending inspection (exit 0)", "gap"), ("PASS; exit 0", "pass")):
+            body = VALID_ISSUE_TEXT.replace("PASS, exit 0", outcome)
+            errors, gaps = probe._verified_outcomes(body, events, ".", "/repo", False)
+            self.assertEqual("fail" if errors else "gap" if gaps else "pass", expected)
+
     def test_index_binds_each_final_issue_state(self):
         issue = probe.ISSUE_REL
         for status in ("OPEN", "BLOCKED", "CLOSED"):

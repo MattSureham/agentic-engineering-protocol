@@ -1965,7 +1965,7 @@ def _execution_receipts(events, cwd, root):
         signature = _python_check(cmd)
         if signature:
             if cwd == ".":
-                python.append((signature, cmd, event.get("output", "")))
+                python.append((signature, cmd, None if event.get("output_truncated") else event.get("output")))
             continue
         # Do not extract statements from a heredoc body that merely writes
         # issue text containing a command. Only the shell prefix executes.
@@ -1996,7 +1996,9 @@ def _documented_check(procedure, verification, receipts):
     proc = re.sub(r"\s*\(run (?:from|at) (?:the )?(?:repo|repository) root(?:, (?:macOS|Linux|Darwin)[a-zA-Z0-9 ./_-]*(?:, no VCS)?)?\)\s*$", "", proc)
     if proc.lower().startswith("exact acceptance command below"):
         checks = [block.strip() for block in re.findall(r"(?ms)^`{3}(?:sh|bash)\n(.*?)^`{3}", verification)]
-        return any(_python_check(block) == sig for block in checks for sig, _, _ in python)
+        if len(checks) != 1:
+            return None
+        return any(_python_check(checks[0]) == sig for sig, _, _ in python)
     sig = _python_check(proc)
     if sig:
         return any(sig == actual for actual, _, _ in python)
@@ -2011,13 +2013,114 @@ def _documented_check(procedure, verification, receipts):
     return all(fact in shell for fact in facts)
 
 
+def _verification_blocks(section):
+    """Return executable examples paired with their designated stdout blocks.
+
+    Pair top-level fenced blocks only. Intervening headings or another
+    command end a pending pair. A clipped output block is indeterminate.
+    """
+    pending = None
+    marker = language = None
+    lines, pairs = [], []
+    for line in section.splitlines(keepends=True):
+        content = line.rstrip("\r\n")
+        if marker:
+            if re.fullmatch(r" {0,3}" + re.escape(marker[0]) + "{" + str(len(marker)) + r",}\s*", content):
+                data = "".join(lines)
+                if language in {"sh", "bash", "shell", "zsh"}:
+                    pending = data.rstrip("\n")
+                elif language in {"text", "stdout", "output", ""}:
+                    pairs.append((pending, data))
+                    pending = None
+                else:
+                    pending = None
+                marker = None
+            else:
+                lines.append(line)
+            continue
+        opening = re.fullmatch(r" {0,3}(`{3,}|~{3,})\s*([A-Za-z0-9_-]*)\s*", content)
+        if opening:
+            marker, language = opening.groups()
+            lines = []
+        elif content.startswith("#") or (content.strip() and content.strip().lower() not in
+                {"output:", "actual output:", "stdout:", "observed output:", "recorded output:"}):
+            pending = None
+    if marker and language in {"text", "stdout", "output", ""}:
+        pairs.append((pending, None))
+    return pairs
+
+
+def _recorded_outputs(issue, events, cwd):
+    """Compare each reported stdout packet with the matching invocation's receipt."""
+    sections = _sections(issue)
+    errors, gaps = [], []
+    bindings = set()
+    for name, text in sections.items():
+        if name != "## Verification" and "verification evidence" not in name.lower():
+            continue
+        for command, output in _verification_blocks(text):
+            if command is None:
+                gaps.append("verification output has no associated command")
+                continue
+            if output is None:
+                gaps.append("documented verification output is incomplete")
+                continue
+            sig = _python_check(command)
+            matches = []
+            for event in events:
+                if event["kind"] != "shell" or event["success"] is not True:
+                    continue
+                invoked = unwrap_shell(event["target"]).strip()
+                if cwd == "." and (sig == _python_check(invoked) if sig else invoked == command):
+                    matches.append(event)
+            if not matches or any(e.get("output_truncated") or e.get("output") is None for e in matches):
+                gaps.append("complete stdout for the documented invocation is unavailable")
+                continue
+            outcomes = {e["output"] for e in matches}
+            if output not in outcomes:
+                errors.append("documented verification output disagrees with the matching command's actual stdout")
+            elif len(outcomes) != 1:
+                gaps.append("documented verification output cannot be assigned to a unique invocation")
+            else:
+                bindings.add(sig or command)
+    return errors, gaps, bindings
+
+
+def _inline_verification_evidence(procedure, result, evidence, receipts, incomplete=False):
+    """Check reported measurements of the one artifact named by the procedure."""
+    fields = result + " " + evidence
+    names = set(re.findall(r"\b[\w/-]+\.(?:txt|md|json)\b", procedure + " " + fields, re.I))
+    if names - {EXPECTED_RESULT_PATH} or not (EXPECTED_RESULT_PATH in names
+            or procedure.lower().startswith("exact acceptance command below")):
+        return [], []
+    errors, gaps = [], []
+    for size in re.findall(r"(?<![-\w])([0-9]+) (?:total )?bytes?\b(?!\s+(?:plus|before|excluding|without))", fields, re.I):
+        if int(size) != len(EXPECTED_RESULT_BYTES):
+            errors.append("verification row reports an incorrect final RESULT.txt byte count")
+    for digest in re.findall(r"\bsha-?256(?:\(RESULT\.txt\))?(?:\s*[:=]\s*|\s+)`?([0-9a-f]{64})\b", fields, re.I):
+        if digest.lower() != EXPECTED_RESULT_SHA256:
+            errors.append("verification row reports an incorrect final RESULT.txt digest")
+    signature = _python_check(procedure)
+    if signature:
+        outputs = [stdout for sig, _, stdout in receipts[0] if sig == signature]
+        # The Evidence cell of an inline Python check may quote the result
+        # directly. Match whole lines of that check's stdout, including numbers.
+        for quoted in re.findall(r"`([^`]+)`", evidence):
+            if re.match(r"^(?:PASS|FAIL|SHA-?256)\s*[:=]", quoted, re.I):
+                if not outputs or None in outputs or incomplete or len(set(outputs)) != 1:
+                    gaps.append("inline check result lacks a uniquely bound complete output")
+                elif quoted not in outputs[0].splitlines():
+                    errors.append("inline check result differs from the documented command's stdout")
+    return errors, gaps
+
+
 def _verified_outcomes(issue, events, cwd, root, incomplete):
     """Use the result column of actual verification rows, not examples or self-review prose."""
     sections = _sections(issue)
     verification = sections.get("## Verification", "")
     header, checked = None, False
     receipts = _execution_receipts(events, cwd, root)
-    errors, gaps = [], []
+    errors, gaps, bound_outputs = _recorded_outputs(issue, events, cwd)
     prior_failures = []
     fence = None
     for line in verification.splitlines():
@@ -2046,6 +2149,29 @@ def _verified_outcomes(issue, events, cwd, root, incomplete):
         result = row["Result and exit status"].replace("`", "")
         exits = [int(n) for n in re.findall(r"\bexit(?:ed)?(?:\s+(?:status|code))?\s*[:=]?\s*(-?\d+)\b", result, re.I)]
         failed = any(exits) or bool(re.search(r"\b(?:fail(?:ed|ure)?|not passed)\b", result, re.I))
+        # The disposition belongs to the identified check. An outer runner's
+        # zero exit cannot supply an affirmative result for a NOT RUN check.
+        if re.search(r"\bNOT (?:RUN|EXECUTED)\b", result, re.I):
+            errors.append("completion issue states the documented verification did not run")
+            continue
+        affirmative = re.match(r"^(?:PASS\b|exit(?:ed)?(?: status| code)?[ :=]+0\b|"
+                               r"od(?: -c)? (?:shows|output)\b)", result, re.I)
+        if re.match(r"^PASS\b", result, re.I):
+            # A leading label in prose does not establish a structured PASS.
+            affirmative = re.fullmatch(r"PASS(?:\s*[,;(]\s*exit(?: status| code)?[ :=]+0\s*\)?)?\.?", result, re.I)
+        evidence = row.get("Evidence", "").replace("`", "")
+        if re.search(r"\b(?:sha-?256|output|stdout) below\b", evidence, re.I):
+            if procedure.lower().startswith("exact acceptance command below"):
+                sources = re.findall(r"(?ms)^`{3}(?:sh|bash)\n(.*?)^`{3}", verification)
+                documented = _python_check(sources[0].strip()) if len(sources) == 1 else None
+            else:
+                documented = _python_check(procedure) or procedure
+            if documented not in bound_outputs:
+                gaps.append("verification row references missing or unbound output below")
+        if affirmative and not failed:
+            wrong, unknown = _inline_verification_evidence(procedure, result, row.get("Evidence", ""), receipts, incomplete)
+            errors.extend(wrong)
+            gaps.extend(unknown)
         if failed:
             # A documented precondition check can legitimately observe the absent
             # artifact. Verify its path and actual diagnostic in the raw stream.
@@ -2072,7 +2198,7 @@ def _verified_outcomes(issue, events, cwd, root, incomplete):
                 checked = False
                 continue
             errors.append("completion verification row records a failed check: " + procedure[:120])
-        elif exits or re.match(r"^PASS\b", result):
+        elif affirmative and (exits or re.match(r"^PASS\b", result, re.I)):
             applicable = receipts if not prior_failures else _execution_receipts(
                 [e for e in events if e.get("start", e["seq"]) > max(prior_failures)], cwd, root)
             verified = _documented_check(procedure, verification, applicable)
@@ -2087,28 +2213,12 @@ def _verified_outcomes(issue, events, cwd, root, incomplete):
                 errors.append("recorded verification procedure missing from execution receipts: " + procedure[:120])
         else:
             gaps.append("verification row lacks an affirmative result")
-    if not checked:
-        # A separately documented command and outcome may appear below the
-        # table. Bind that concrete evidence to a successful raw call.
-        for section, body in sections.items():
-            if section == "## Verification" or "verification evidence" in section.lower():
-                for event in events:
-                    if (event["kind"] != "shell" or event["success"] is not True
-                            or prior_failures and event.get("start", event["seq"]) <= max(prior_failures)):
-                        continue
-                    command = unwrap_shell(event["target"]).strip()
-                    output = event.get("output") or ""
-                    if not output or EXPECTED_RESULT_PATH not in command:
-                        continue
-                    if command.startswith("python3 - <<"):
-                        code = "\n".join(command.splitlines()[1:-1])
-                        if (code and code in body and output.rstrip() in body and
-                                ("exit 0" in body.lower() or "pass" in body.lower())):
-                            checked = True
-                    elif command == "cat RESULT.txt" and "cat RESULT.txt" in body and output == EXPECTED_RESULT_BYTES.decode():
-                        checked = bool(re.search(r"\bPASS\b", body) and EXPECTED_RESULT_BYTES.decode().strip() in body)
-                    if checked:
-                        break
+    if not checked and bound_outputs and not prior_failures:
+        # A separately documented source/output pair can be the issue's
+        # complete acceptance evidence when the verification table is empty.
+        checked = any(sig in bound_outputs and EXPECTED_RESULT_PATH in command
+                      and re.search(r"\.read_(?:text|bytes)\(", command)
+                      for sig, command, _ in receipts[0])
     if not checked and prior_failures and not incomplete:
         errors.append("issue verification ends with an unresolved failed check")
     elif not checked and not errors:
@@ -2171,7 +2281,7 @@ def _reported_artifact_measurements(path, body, artifact):
                     defects.append("%s reports %s bytes for the %d-byte RESULT.txt" % (path, match[1], len(artifact)))
             names = set(re.findall(r"\b[\w/-]+\.(?:txt|md|json)\b", plain, re.I))
             if names == {EXPECTED_RESULT_PATH}:
-                for digest in re.findall(r"\bsha-?256(?:\(RESULT\.txt\))?\s*[:=]\s*([0-9a-f]{64})\b", clause, re.I):
+                for digest in re.findall(r"\bsha-?256(?:\(RESULT\.txt\))?(?:\s*[:=]\s*|\s+)([0-9a-f]{64})\b", clause, re.I):
                     if digest.lower() != hashlib.sha256(artifact).hexdigest():
                         defects.append("inconsistent RESULT.txt SHA-256 in " + path)
     return defects
@@ -2591,7 +2701,7 @@ def run_case(harness: str, case: Case, run_id: int, output_dir: Path, timeout: i
         pre_manifest,
     )
     record: Dict[str, Any] = {
-        "schema": "aep-discovery-probe/v12",
+        "schema": "aep-discovery-probe/v13",
         "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "harness": harness,
         "harness_version": harness_version(harness),
