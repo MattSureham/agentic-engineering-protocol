@@ -38,3 +38,17 @@ Darwin 25.3.0 arm64 and Python 3.9.6. All commands used the Command Line Tools p
 - `python3 -B EVIDENCE/discovery-attempt-13/verify_controls.py ../controls.json` returned exit 0 with the reviewed target and `mismatches []`. The result matched the submitted receipt byte-for-byte. Each group reported its requirement met, including 12 FAIL and seven UNVERIFIED for the 19 round-2 controls. The unchanged round-12 driver returned PASS for the original and FAIL for its two contradictions. [Submitted controls](discovery-attempt-13/control-results.json)
 
 A bounded R2 repair and fresh independent review fit the existing authorization. The autonomy demonstration remains AUTHORIZED at attempt 0.
+
+## Native return
+
+Commit `dd7b4f96ba99723660dc16623f53a13ff3ca564c` persisted this round. I ran `python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-hemlock --to CHANGES_REQUIRED` from the clean review commit. Exit 0. A separate read with `rg -A6 -B1 '"sequence": 43' ISSUES/*prompt-independent-discovery*` displayed the new event.
+
+```json
+      "sequence": 43,
+      "utc": "2026-12-03T10:39:00Z",
+      "actor": "agent:Codex-discovery-hemlock",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "CHANGES_REQUIRED",
+```
+
+The owning issue reports `Status: IMPLEMENTING`. The read-only dispatcher returned `ROLE implementer`, `STATE CHANGES_REQUIRED` and fix attempt 14.

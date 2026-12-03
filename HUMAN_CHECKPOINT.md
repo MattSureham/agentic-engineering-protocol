@@ -1,6 +1,6 @@
 # Human checkpoint
 
-Updated 2026-12-03T10:37:12Z by agent:Codex-discovery-hemlock. The [thirteenth independent review](EVIDENCE/EVIDENCE-20261203T103712Z-discovery-review-round-13.md) returned CHANGES_REQUIRED with one open finding on discovery target `7a1c78d076017800c653657a2fc9bddc8a53bd23`. Three offline cases received credit for a contradictory or unexecuted verification. The actual archived sessions retain their historical outcomes, including manual run 10. The native return to implementation is pending. Existing authority covers the bounded repair. Order 6 remains unstarted. [Operational handoff](HANDOFF.md)
+Updated 2026-12-03T10:39:00Z by agent:Codex-discovery-hemlock. The [thirteenth independent review](EVIDENCE/EVIDENCE-20261203T103712Z-discovery-review-round-13.md) returned CHANGES_REQUIRED with one open finding on discovery target `7a1c78d076017800c653657a2fc9bddc8a53bd23`. Three offline cases received credit for a contradictory or unexecuted verification. The actual archived sessions retain their historical outcomes, including manual run 10. Native event 43 returned discovery to implementation. The dispatcher selects an implementer for fix attempt 14. Existing authority covers the bounded repair. Order 6 remains unstarted. [Operational handoff](HANDOFF.md)
 
 ## Owner decisions
 
