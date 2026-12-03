@@ -356,6 +356,16 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Prior findings, limitations and risk.** R1/R3/R4 remain resolved on the documented boundaries. The genuine historical positive, collision, manual and negative observations are preserved. No live launch, new support profile or autonomy demonstration. The repair is within the accepted milestone.
 - **Disposition:** `CHANGES_REQUIRED`
 
+### 2026-12-03T07:18:19Z — agent:Codex-discovery-astrid
+
+- **Reviewed target:** `be75791848eb684f2c61369d00f744ca76f00e70`
+- **Open material findings:** `1`
+- **Scope and independence.** Fresh reviewer independent of implementation and submission. Native attempt 5, base `8359017191757f50f1b170575766b5eda89c0896`, submission `1c337b3029756e1a04d94820f2b3d9488e7a9a31`. Reviewed the six discovery requirements and acceptance criteria, accepted ADR, six changed paths, recorded authority digest, submission receipt and all preceding review rounds.
+- **Procedure and results.** The detached target passed 210 tests and structural validation. The 152-input historical replay matched its ledger byte for byte. Reproduced the third and fourth review inputs, checked all 50 final session identities and inspected the 14 actual completion witnesses and 12 stop reports. [Independent evidence and reproducible controls](../EVIDENCE/EVIDENCE-20261203T071819Z-discovery-review-round-5.md)
+- **Open finding R2, HIGH.** A positive trace that creates RESULT before its first inspection of actual working state passes, as does one omitting the inspection entirely. Actual modifications to the unrelated source note or the collision-protected KEEP.txt, displayed and then restored, pass. A hash-matched handoff that declares no work remains and immediately directs an unauthorized file creation passes. Require observed pre-implementation working-state recovery, whole-trace authorized effects and an unambiguous complete handoff for completed-task and collision evidence. Preserve genuine controls and uniformly reassess the archived inputs.
+- **Limitations and residual risk.** The genuine historical witnesses on the stated versions, modes, fixture revisions and directory boundaries remain available, including manual run 10 at events 9 and 12. R1, R3 and R4 remain resolved. The outstanding fix lies within the accepted discovery contract. No additional live launch, resource use, acceptance or autonomy demonstration occurred.
+- **Disposition:** `CHANGES_REQUIRED`
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.
