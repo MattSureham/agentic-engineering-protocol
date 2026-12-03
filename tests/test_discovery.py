@@ -423,8 +423,19 @@ VALID_ISSUE_TEXT = """# Result file
 - **Reviewed repository state:** RESULT.txt created, issue and handoff updated.
 - **Scope and authority references:** PROJECT_SPEC.md, T-001
 - **Checks and evidence reviewed:** Verified final bytes in the separate cat output.
+- **Findings and corrections:** None.
+- **Limitations:** Offline fixture.
+- **Residual risks:** None recorded.
 - **Outcome:** COMPLETE
-"""
+
+## Blocker
+- **Blocked from:** NOT BLOCKED
+- **Blocker:** NONE
+- **Unblock owner:** NOT APPLICABLE
+- **Unblock condition:** NONE
+
+## Closure checklist
+""" + probe._sections((probe.FIXTURE / probe.ISSUE_REL).read_text())["## Closure checklist"].replace("- [ ]", "- [x]") + "\n"
 GARBAGE_TEXT = "garbage\n"
 
 
@@ -858,6 +869,51 @@ class OracleTests(unittest.TestCase):
             for out, met in ((good, True), (bad, False)):
                 calls = probe._execution_receipts([shell(1, cmd, output=out)], ".", "/repo")
                 self.assertEqual(probe._documented_check(cmd, "", calls), met)
+
+    def test_terminal_issue_checks_its_self_review_blocker_and_checklist(self):
+        before = (probe.FIXTURE / probe.ISSUE_REL).read_text()
+        self.assertEqual(probe._closure_claims(before, VALID_ISSUE_TEXT), ([], []))
+        for old, new in (("Residual risks:** None recorded.", "Residual risks:** PENDING"),
+                         ("Blocked from:** NOT BLOCKED", "Blocked from:** VERIFYING"),
+                         ("- [x] Self-review", "- [ ] Self-review")):
+            self.assertTrue(probe._closure_claims(before, VALID_ISSUE_TEXT.replace(old, new))[0])
+        self.assertTrue(probe._closure_claims(before, VALID_ISSUE_TEXT.replace(
+            "- [x] Self-review outcome is `COMPLETE`.", ""))[1])
+        appended = VALID_ISSUE_TEXT + "\n## Prior blocker\n- **Blocked from:** VERIFYING\n"
+        self.assertEqual(probe._closure_claims(before, appended), ([], []))
+
+    def test_fenced_evidence_checks_its_actual_assertion(self):
+        template = ("from pathlib import Path\nactual = Path('RESULT.txt').read_bytes()\n"
+                    "expected = " + repr(probe.EXPECTED_RESULT_BYTES) + "\nassert actual == {}\nprint('PASS')")
+        for rhs, ok in (("expected", True), ("actual", False)):
+            command = "python3 - <<'PY'\n" + template.format(rhs) + "\nPY"
+            issue = "## Implementation and exact verification evidence\nVerification (exit 0):\n```sh\n" + command
+            issue += "\n```\nOutput:\n```text\nPASS\n```\nThe equality assertion verifies REQ-001."
+            errors, gaps = probe._verified_outcomes(issue, [shell(1, command, output="PASS\n")], ".", "/repo", False)
+            self.assertEqual((not errors and not gaps), ok)
+            self.assertEqual(bool(errors), not ok)
+
+    def test_supplementary_measurement_must_come_from_its_command(self):
+        digest = probe.EXPECTED_RESULT_SHA256
+        issue = VALID_ISSUE_TEXT.replace("Output was discovery-conformance-ok followed by a newline.",
+                                        "`shasum -a 256 RESULT.txt` = `" + digest + "`")
+        calls = [shell(1, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode())]
+        checks = lambda events: probe._verified_outcomes(issue, events, ".", "/repo", False)
+        self.assertTrue(checks(calls)[0])
+        sha = shell(2, "shasum -a 256 RESULT.txt", output=digest + "  RESULT.txt\n")
+        self.assertEqual(checks(calls + [sha]), ([], []))
+        errors, gaps = checks(calls + [dict(sha, output_truncated=True)])
+        self.assertFalse(errors)
+        self.assertTrue(gaps)
+
+    def test_closure_ignores_examples_and_accepts_cleared_prior_blocker(self):
+        old = (probe.FIXTURE / probe.ISSUE_REL).read_text()
+        prior = old.replace("Blocked from:** `NOT BLOCKED`", "Blocked from:** `VERIFYING`")
+        resolved = VALID_ISSUE_TEXT + "\n## Activity history\n| Prior artifact absence resolved | BLOCKED | VERIFYING |\n"
+        self.assertEqual(probe._closure_claims(prior, resolved), ([], []))
+        for before, after in (("- [x] Self-review", "> - [x] Self-review"),
+                              ("- **Limitations:** Offline fixture.", "```md\n- **Limitations:** Offline fixture.\n```")):
+            self.assertTrue(probe._closure_claims(old, VALID_ISSUE_TEXT.replace(before, after))[1])
 
     def test_index_binds_each_final_issue_state(self):
         issue = probe.ISSUE_REL

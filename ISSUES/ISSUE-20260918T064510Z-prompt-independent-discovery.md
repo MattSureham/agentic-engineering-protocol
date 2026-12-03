@@ -1037,3 +1037,7 @@ After the thirteenth independent review, native event 44 opened the retry. Verif
 ## Attempt 15 implementation evidence
 
 Native event 47 began the retry after the fourteenth signed review. The claimed final check must have executed against the final artifact version with its own matching output. The peer's genuine display passes; the stale display and absent check fail for distinct recorded reasons. All 152 historical classifications retain their preceding outcomes. [Independent inputs, positive controls, replay and bounded coverage](../EVIDENCE/discovery-attempt-15/README.md)
+
+## Attempt 16 implementation evidence
+
+Native event 50 began the retry after two fifteenth-round findings. Fenced assertions, additional measured commands and their results are bound to the final artifact. Operative self-review fields, the adopted checklist and current blockers must agree with a terminal closure. The four false certificates now fail and the two artificial and two genuine archive controls pass. The attempt-12 fixtures' unchecked checklist is disclosed with a separately executed, completed-checklist companion. All 152 retained classifications remain stable. [Controls, raw replay, qualifications and profile bounds](../EVIDENCE/discovery-attempt-16/README.md)
