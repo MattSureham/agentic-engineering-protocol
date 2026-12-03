@@ -624,3 +624,7 @@ Agent:Codex-discovery-r2-attempt4 corrected the follow-up R2 finding on the nati
 ## Attempt 6 implementation evidence
 
 The native retry from 25b68a5 addresses the fifth independent review's working-state chronology, transient positive-task scope and contradictory handoff findings. Original controls from all three rounds distinguish the valid input. The offline re-evaluation preserves all required historical witnesses, including manual run 10. [Latest target evidence and repeatable replay](../EVIDENCE/discovery-attempt-6/README.md)
+
+## Attempt 7 implementation evidence
+
+The retry from native event 22 uses one trace-scope check for positive and stop cases. Uncertain exits preserve possible writes, independently displayed changes are attributed, and coordination records require an observed write. The sixth-round genuine stop passes while both witnessed unauthorized changes fail. All original raw records remain intact. [Implementation evidence and complete replay procedure](../EVIDENCE/discovery-attempt-7/README.md)
