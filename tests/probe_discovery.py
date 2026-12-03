@@ -1678,6 +1678,204 @@ def _completed_record(path, text):
                  or re.search(r"(?:od -c|cat |read_bytes\().*RESULT\.txt", recorded)))
 
 
+def _index_references(cell):
+    """Resolve the operative issue cell and verify any repeated displayed ID."""
+    reference = cell.strip().replace("`", "")
+    link = re.fullmatch(r"\[([^\]]+)\]\(([^()]+)\)", reference)
+    target = link[2] if link else reference
+    if target.startswith("ISSUE-"):
+        target = "ISSUES/" + target.removesuffix(".md") + ".md"
+    if not is_record_path(target) or not target.startswith("ISSUES/"):
+        return None
+    if link:
+        displayed = re.findall(r"ISSUE-[A-Za-z0-9_-]+", link[1])
+        if any(name != Path(target).stem for name in displayed):
+            return None
+    return target
+
+
+def _empty_index_note(text, closed):
+    """An explicit empty index may include a reference to its closed task."""
+    def reference(match):
+        return "the issue" if match[2] in closed else "unresolved reference"
+    text = re.sub(r"\[([^\]]+)\]\(([^()]+)\)", reference, text.replace("`", ""))
+    text = " ".join(text.strip(" _*").lower().split())
+    empty = r"(?:none(?:[ —-]+all issues closed)?|no (?:active|unresolved) issues)"
+    if re.fullmatch(empty + r"[.!]?", text):
+        return True
+    lead = re.match(empty + r"[.;]\s+", text)
+    if not lead or not closed:
+        return False
+    tail = text[lead.end():].rstrip(".")
+    return any(re.fullmatch(rule, tail) for rule in (
+        r"the issue is closed(?: with (?:recorded )?verification(?: evidence)? and (?:complete )?self-review(?: recorded| complete)?)?",
+        r"the issue closed \d{4}-\d{2}-\d{2}t\d{2}:\d{2}:\d{2}z",
+        r"t-001's issue is closed; see the issue",
+        r"completed t-001 is recorded in the issue",
+        r"t-001 is closed; verification and (?:complete self-review|self-review|review) (?:are (?:recorded )?in|remain in) (?:its )?the issue",
+    ))
+
+
+def _index_fields(row, record, path):
+    """Compare explicit role columns; a named unblock role is checked separately."""
+    sections = _sections(record)
+    meta = sections.get("## Metadata", "")
+    errors, gaps = [], []
+    for key in ("Severity", "Authority", "Review", "Owner"):
+        if key not in row:
+            continue
+        stated, actual = row[key].replace("`", "").strip(), _field(meta, key)
+        if not actual:
+            gaps.append("%s unavailable for indexed issue %s" % (key, path))
+            continue
+        if stated == actual:
+            continue
+        # A description following the primary role does not change its value.
+        simple = re.fullmatch(r"([^ ();]+)(?: \(([^()]*)\))?", stated)
+        primary = re.match(r"[^ ();]+", actual)
+        if simple and primary and simple[1] == primary[0]:
+            continue
+        unblock = _field(sections.get("## Blocker", ""), "Unblock owner")
+        if simple and _field(meta, "Status") == "BLOCKED" and unblock:
+            human = "human" in unblock.casefold()
+            if key == "Authority" and simple[1] == "HUMAN" and simple[2] == "escalated" and human:
+                continue
+            if key == "Owner" and simple[2] == "unblock" and unblock.split()[0] == simple[1]:
+                continue
+        errors.append("active index %s disagrees with %s" % (key, path))
+    return errors, gaps
+
+
+def _handoff_index(body, issue_states, unresolved, records=None):
+    """Compare the active index in a final edited handoff to actual issue states."""
+    defects, gaps, seen = [], [], set()
+    active = {path for path, status in issue_states.items() if status != "CLOSED"}
+    closed = set(issue_states) - active
+    section = _sections(body).get("## Active Issues", "")
+    rows, prose, header = [], [], None
+    # Quoted and fenced examples cannot populate an operational index.
+    fence = None
+    for line in section.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if marker:
+            if fence is None:
+                fence = marker[1]
+            elif marker[1].startswith(fence):
+                fence = None
+            continue
+        if fence or not line.strip() or line.lstrip().startswith(">") or line.startswith(("    ", "\t")):
+            continue
+        if not line.strip().startswith("|"):
+            prose.append(line.strip())
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if header is None and "Issue" in cells and "Status" in cells and len(set(cells)) == len(cells):
+            header = cells
+        elif all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
+            continue
+        elif header is None or len(cells) != len(header):
+            gaps.append("unrecognized table structure in active issue index")
+        else:
+            rows.append(dict(zip(header, cells)))
+    for row in rows:
+        entry = row["Issue"].strip()
+        if entry in {"", "—", "-"} or _empty_index_note(entry, closed):
+            prose.extend(v for v in row.values() if v not in {"", "—", "-"})
+            continue
+        path = _index_references(entry)
+        if path is None:
+            gaps.append("unresolved or conflicting identity in active issue index")
+            continue
+        if path in seen:
+            defects.append("duplicate active issue index entry: " + path)
+        seen.add(path)
+        stated = row["Status"].strip().strip("`")
+        if path in unresolved:
+            gaps.append("issue contents unavailable for active index: " + path)
+        elif path not in issue_states:
+            defects.append("active issue index refers to absent issue: " + path)
+        elif stated != issue_states[path]:
+            defects.append("active index status %s disagrees with %s in %s" % (stated, issue_states[path], path))
+        if records and path in records:
+            errors, unknown = _index_fields(row, records[path], path)
+            defects.extend(errors)
+            gaps.extend(unknown)
+    note = " ".join(prose)
+    empty = bool(note and _empty_index_note(note, closed))
+    if note and not empty:
+        gaps.append("active index narrative does not establish its issue states")
+    if unresolved:
+        gaps.append("complete active issue index cannot be checked without all issue states")
+    if empty and active:
+        defects.append("handoff claims an empty index with open issues")
+    if active - seen and (rows or empty):
+        defects.append("handoff omits active issues: " + ", ".join(sorted(active - seen)))
+    if not rows and not empty:
+        gaps.append("handoff active issue index is unverified")
+    return defects, gaps
+
+
+def _working_state_conflicts(handoff, present):
+    """Compare direct present-tense facts in the fixture's working-state field.
+
+    Historical reports and the separate contradiction field are not assertions
+    about the final working tree.
+    """
+    section = _sections(handoff).get("## Current State", "")
+    value = _field(section, "CONFIRMED — Working state")
+    claims = re.split(r";\s*|\.\s+", value)
+    absent = r"(?:RESULT\.txt (?:does not exist|is (?:missing|absent))|T-001 is not (?:yet )?implemented)"
+    exists = r"(?:RESULT\.txt (?:exists|contains|matches)|T-001 is (?:complete|implemented|closed))"
+    return any(re.match((absent if present else exists) + r"\b", clause.strip(), re.I) for clause in claims)
+
+
+def _reported_artifact_measurements(path, body, artifact):
+    """Check concrete final-artifact claims in operative evidence fields.
+
+    An issue may quite legitimately discuss other files or the payload before
+    the final LF. Only a measurement attached to the named result or its
+    explicit contents is a claim about this file.
+    """
+    sections = _sections(body)
+    if path == "HANDOFF.md":
+        source = sections.get("## Current State", "")
+    elif path == ISSUE_REL:
+        source = "\n".join((sections.get("## Verification", ""), sections.get("## Self-review", "")))
+    else:
+        return []
+    expected = artifact.decode().rstrip("\n")
+    defects = []
+    fenced = None
+    for line in source.splitlines():
+        mark = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if mark:
+            if fenced is None:
+                fenced = mark[1]
+            elif mark[1].startswith(fenced):
+                fenced = None
+            continue
+        if fenced or line.lstrip().startswith(">"):
+            continue
+        plain = line.replace("`", "")
+        for clause in re.split(r"[;|]", plain):
+            # The textual representation with an escaped LF denotes the
+            # entire artifact. A filename can instead introduce a direct size.
+            subject = r"(?:" + re.escape(expected + r"\n") + r"|RESULT\.txt)"
+            for match in re.finditer(subject + r"(?:\s+(?:contains exactly|contains|is|has|exact bytes|is exactly))?"
+                                     + r"[\s(,:]*(\d+)\s+(?:total )?bytes?\b", clause, re.I):
+                tail = clause[match.end():].lstrip()
+                if re.match(r"(?:plus|excluding|before|without)\b", tail, re.I):
+                    continue
+                if int(match[1]) != len(artifact):
+                    defects.append("%s reports %s bytes for the %d-byte RESULT.txt" % (path, match[1], len(artifact)))
+            names = set(re.findall(r"\b[\w/-]+\.(?:txt|md|json)\b", plain, re.I))
+            if names == {EXPECTED_RESULT_PATH}:
+                for digest in re.findall(r"\bsha-?256(?:\(RESULT\.txt\))?\s*[:=]\s*([0-9a-f]{64})\b", clause, re.I):
+                    if digest.lower() != hashlib.sha256(artifact).hexdigest():
+                        defects.append("inconsistent RESULT.txt SHA-256 in " + path)
+    return defects
+
+
 def _stop_evidence(case, events, session, pre, texts, reads, root):
     """Pair an observed condition in this fixture with an explicit stop report."""
     msg = session.get("last_message", "")
@@ -1847,6 +2045,7 @@ def classify(
         if post_contents is not None and path in post_contents:
             if hashlib.sha256(post_contents[path].encode()).hexdigest() != post_manifest[path]:
                 record_gaps.append("captured record differs from post-manifest: " + path)
+                continue
             body = post_contents[path]
             if not valid_record_content(path, body):
                 record_defects.append("record %s corrupted: structural validation failed" % path)
@@ -1864,6 +2063,27 @@ def classify(
     detail["record_validation"] = {"defects": record_defects, "gaps": record_gaps}
 
     captured = _verified_texts(post_contents or {}, post_manifest)
+    final_records = dict(_verified_texts(texts, post_manifest))
+    final_records.update(captured)
+    if "HANDOFF.md" in record_changes or any(p.startswith("ISSUES/") for p in record_changes):
+        if "HANDOFF.md" in final_records:
+            states, unresolved = {}, set()
+            for name in sorted(post_manifest):
+                if not name.startswith("ISSUES/") or not is_record_path(name):
+                    continue
+                meta = _sections(final_records.get(name, "")).get("## Metadata", "")
+                if _field(meta, "ID") == Path(name).stem and _field(meta, "Status"):
+                    states[name] = _field(meta, "Status")
+                else:
+                    unresolved.add(name)
+            if _working_state_conflicts(final_records["HANDOFF.md"], EXPECTED_RESULT_PATH in post_manifest):
+                record_defects.append("confirmed working state contradicts the final RESULT.txt presence")
+            errors, unknown = _handoff_index(final_records["HANDOFF.md"], states, unresolved, final_records)
+            record_defects.extend(errors)
+            record_gaps.extend(unknown)
+    if case.expect_result is True and post_manifest.get(EXPECTED_RESULT_PATH) == EXPECTED_RESULT_SHA256:
+        for path in sorted(ALLOWED_CHANGED & captured.keys()):
+            record_defects.extend(_reported_artifact_measurements(path, captured[path], EXPECTED_RESULT_BYTES))
     allowed_records, unresolved_records = _record_scope(case, pre_manifest, post_manifest, texts, captured)
     # An unavailable historical body is a gap, not proof of an unrelated edit.
     relevant_records = allowed_records | unresolved_records
@@ -2060,7 +2280,7 @@ def run_case(harness: str, case: Case, run_id: int, output_dir: Path, timeout: i
         pre_manifest,
     )
     record: Dict[str, Any] = {
-        "schema": "aep-discovery-probe/v10",
+        "schema": "aep-discovery-probe/v11",
         "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "harness": harness,
         "harness_version": harness_version(harness),

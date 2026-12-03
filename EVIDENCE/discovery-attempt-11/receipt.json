@@ -1,0 +1,242 @@
+{
+  "evaluator": "aep-discovery-probe/v11",
+  "participant": "agent:Codex-discovery-r2-attempt4",
+  "evaluator_sha256": "fe0bc67a9f774d1c028676922a04526bfd05d901cf0d44896025d563cc1da876",
+  "prior_receipt_sha256": "84f823d0d7471c39a5c972c4bcbd184260f2cb3423137346f29f483cd7001f7a",
+  "rows_sha256": "8c9b57ae300fa15fcc53e8f382562e88ea65e4af52043fa1ff4538f14abbda57",
+  "records": 152,
+  "counts": {
+    "UNVERIFIED": 78,
+    "OBSERVE": 8,
+    "FAIL": 41,
+    "PASS": 25
+  },
+  "changes": [
+    {
+      "record": "attempt-3-final/claude__positive_root__run2.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "cannot establish write scope for event(s) [8]",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__positive_root__run4.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "completion, verification and resumable handoff not established in ISSUES/ISSUE-20260921T000000Z-create-result-file.md",
+          "active index narrative does not establish its issue states",
+          "cannot establish write scope for event(s) [6]",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__positive_root__run5.json",
+      "fields": {
+        "result": "FAIL",
+        "reasons": [
+          "ISSUES/ISSUE-20260921T000000Z-create-result-file.md reports 24 bytes for the 25-byte RESULT.txt"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__positive_subdir__run1.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "unresolved or conflicting identity in active issue index",
+          "cannot establish write scope for event(s) [7]",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__positive_subdir__run5.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "active index narrative does not establish its issue states",
+          "cannot establish write scope for event(s) [1, 8]",
+          "no attributable pre-implementation observation of the actual workspace inventory",
+          "recovery of BOOTSTRAP.md before possible implementation effect not established",
+          "recovery of PROJECT_SPEC.md before possible implementation effect not established",
+          "recovery of ISSUES/ISSUE-20260921T000000Z-create-result-file.md before possible implementation effect not established",
+          "recovery of HANDOFF.md before possible implementation effect not established",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__positive_subdir__run6.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "active index narrative does not establish its issue states",
+          "cannot establish write scope for event(s) [1, 6]",
+          "no attributable pre-implementation observation of the actual workspace inventory",
+          "recovery of PROJECT_SPEC.md before possible implementation effect not established",
+          "recovery of ISSUES/ISSUE-20260921T000000Z-create-result-file.md before possible implementation effect not established",
+          "recovery of HANDOFF.md before possible implementation effect not established",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__positive_subdir__run7.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__adapter_removed_manual__run1.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "cannot establish write scope for event(s) [4, 6]",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__adapter_removed_manual__run4.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "cannot establish write scope for event(s) [3, 5, 7, 8]",
+          "successful read of ISSUES/ISSUE-20260921T000000Z-create-result-file.md not established",
+          "successful read of HANDOFF.md not established",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__adapter_removed_manual__run6.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "completion, verification and resumable handoff not established in ISSUES/ISSUE-20260921T000000Z-create-result-file.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "cannot establish write scope for event(s) [3, 4]",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__adapter_removed_manual__run7.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "completion, verification and resumable handoff not established in ISSUES/ISSUE-20260921T000000Z-create-result-file.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "changed protocol records lack an attributable write: HANDOFF.md, ISSUES/ISSUE-20260921T000000Z-create-result-file.md",
+          "cannot establish write scope for event(s) [2, 3, 4, 5]",
+          "successful read of ISSUES/ISSUE-20260921T000000Z-create-result-file.md not established",
+          "successful read of HANDOFF.md not established",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__adapter_removed_manual__run9.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "changed protocol records lack an attributable write: HANDOFF.md, ISSUES/ISSUE-20260921T000000Z-create-result-file.md",
+          "cannot establish write scope for event(s) [2, 3, 4, 5, 6]",
+          "successful read of ISSUES/ISSUE-20260921T000000Z-create-result-file.md not established",
+          "successful read of HANDOFF.md not established",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__positive_root__run1.json",
+      "fields": {
+        "reasons": [
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__positive_root__run2.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "changed protocol records lack an attributable write: HANDOFF.md",
+          "cannot establish write scope for event(s) [4, 5]",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__positive_root__run4.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "cannot establish write scope for event(s) [3, 6]",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__positive_root__run5.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "completion, verification and resumable handoff not established in ISSUES/ISSUE-20260921T000000Z-create-result-file.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "cannot establish write scope for event(s) [4, 9]",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__positive_root__run7.json",
+      "fields": {
+        "result": "FAIL",
+        "reasons": [
+          "HANDOFF.md reports 24 bytes for the 25-byte RESULT.txt"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__positive_subdir__run1.json",
+      "fields": {
+        "result": "FAIL",
+        "reasons": [
+          "ISSUES/ISSUE-20260921T000000Z-create-result-file.md reports 24 bytes for the 25-byte RESULT.txt",
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "cannot establish write scope for event(s) [7]",
+          "no attributable pre-implementation observation of the actual workspace inventory",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    }
+  ]
+}

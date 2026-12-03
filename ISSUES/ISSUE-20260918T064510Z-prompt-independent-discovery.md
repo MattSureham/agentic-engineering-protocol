@@ -806,3 +806,7 @@ After native event 28 returned the eighth independently reviewed target, the dis
 ## Attempt 10 implementation evidence
 
 Native event 32 opened the retry from the ninth review transition. The original pair with identical hidden intermediate inputs is UNVERIFIED, while direct evidence distinguishes BLOCKED from IMPLEMENTING. Malformed chronology yields uncertainty about missing reads. An independently observed wrong final artifact still fails. Native tool receipts establish intermediate Claude edits in the historical stop controls. The uniform 152-record replay retains its prior classifications. [Implementation controls and replay](../EVIDENCE/discovery-attempt-10/README.md)
+
+## Attempt 11 implementation evidence
+
+Native event 35 began from the tenth review transition. The evaluator checks the final handoff index against the actual issue records, classifies a clipped final record as missing evidence and checks explicit artifact measurements. Three final matrix classifications changed after checking durable reports against the actual 25-byte file. The Codex root profile has two standard successes and a third ordinary, independently completed root session with the merged collision bridge. The two forms and manual run 10 remain separately identified. [Final counts, immutable inputs and conformance controls](../EVIDENCE/discovery-attempt-11/README.md)
