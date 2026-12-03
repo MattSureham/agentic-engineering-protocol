@@ -43,3 +43,17 @@ Both bridge-free automatic cases are observational. The designated manual fallba
 - Reran the package-only adoption block preceding the contract audit in the second reviewer’s script. Fresh and existing-README installation passed. A pre-existing normative file prevented copying. Existing regular, directory and dangling-symlink host entry points were preserved. The second-round adverse driver returned 12 FAIL and seven UNVERIFIED. [Package checks](discovery-review-round-2/reviewer_audit.py) · [Second-round inputs](discovery-review-round-2/reviewer_probes.py)
 - Executed the third-round embedded program and all fourth- through eighth-round reviewer drivers on the target. Genuine completion and stop controls passed. Silent verification and a last write without another content display remained unverified. The eighth-round witnessed recovery note passed, its path-only counterpart was UNVERIFIED, early RESULT creation failed, a genuine blocked handoff passed and the immediate-implementation handoff failed. The earlier concrete corrections remain intact. [Third round](EVIDENCE-20261203T035513Z-discovery-peer-round-3.md) · [Eighth round](EVIDENCE-20261203T082358Z-discovery-review-round-8.md)
 - **ALIGNED** with the accepted four-layer discovery boundary. I inspected the six base-to-target paths and all four post-target submission records. The adapters, governed authority, ten-file package, role eligibility and lifecycle mechanisms retain their accepted boundaries. Contract digest `c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f`. R1, R3 and R4 remain resolved on these historical profiles. R2 remains within the authorized discovery repair. The order-6 demonstration remains at AUTHORIZED, attempt 0. [Discovery ADR](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
+
+## Native reviewer transition
+
+I committed the review at `0b37765ba089744766b98c24b4c22cd37c0573d7`. The command `python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-juniper --to CHANGES_REQUIRED` exited 0. A separate subsequent `rg -A8 -B4 '"actor": "agent:Codex-discovery-juniper"' ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md` displayed the following event fields.
+
+```json
+      "sequence": 31,
+      "utc": "2026-12-03T08:49:03Z",
+      "actor": "agent:Codex-discovery-juniper",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "CHANGES_REQUIRED",
+```
+
+The issue reports `Status: IMPLEMENTING`. Read-only dispatch returned `role: implementer`, `state: CHANGES_REQUIRED` and identified attempt 10 as the next bounded action.
