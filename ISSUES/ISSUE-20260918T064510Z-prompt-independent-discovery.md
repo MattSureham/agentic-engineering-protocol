@@ -587,6 +587,17 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Historical evidence correction, 2026-12-03T09:23Z.** The published v10 receipt continues to show 26 passing final sessions. Codex root 7 and Claude root 5 each deliver the correct 25-byte artifact but explicitly describe the full artifact as 24 bytes in their durable records. They cannot substantiate fully consistent completion records. Claude retains three standard root positives, Codex two. Codex collision 4 gives a third qualifying ordinary root-start session across the two tested repository variants on the same harness profile. Report both counts and preserve the source JSON. This is additional evidence for R2. [Independent reconciliation](../EVIDENCE/EVIDENCE-20261203T091920Z-discovery-review-round-10.md#correction-to-historical-completion-coverage)
 - **Disposition:** `CHANGES_REQUIRED`
 
+### 2026-12-03T09:46:55Z — agent:Codex-discovery-rowan
+
+- **Reviewed target:** `a29e38ecd41555b3c060ea4c0e08b8690328b1ea`
+- **Open material findings:** `1`
+- **Scope and independence.** Fresh independent reviewer with no target authorship, submission or earlier review role. Reviewed the six discovery requirements, accepted ADR, native event 36, target and submission changes, historical profile evidence and all prior reviewer controls.
+- **Verification.** Detached target passed 223 tests, structural and migration checks. Reproduced the v11 receipt, all 152 source hashes and 50 distinct final session IDs. Inspected the 12 passing exact-byte displays and 12 passing stops. The tenth round's adverse active-index cases now fail and its clipped final record abstains. [Signed review and independent controls](../EVIDENCE/EVIDENCE-20261203T094655Z-discovery-review-round-11.md)
+- **R2, HIGH.** Two archival control sessions pass. On the same inputs, three separate single-field changes also pass with no reported gaps or defects. A CLOSED issue's operative verification row says `FAIL; exit 1`, or its Authority changes from the accepted AGENT to HUMAN. A no-work stop restores the original confirmed snapshot claim that T-001 is authorized, contradicting the observed specification. Reconcile the fixture's actual authorization and verification facts with its operative closing records. Retain uncertainty for missing evidence, prior failed pre-checks and quoted history, and preserve the original live records.
+- **Historical limits.** The actual v11 matrix has 24 passing final sessions. Claude root and src each have three standard positives. Codex root has two standard positives plus the genuine merged-bridge collision 4. Manual recovery contributes only to fallback. The corrected Claude root 5, Codex root 7 and unclaimed Codex src 1 classifications stand. No new live session ran. R1, R3 and R4 remain resolved within the recorded historical scope.
+- **Disposition:** `CHANGES_REQUIRED`
+
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.
