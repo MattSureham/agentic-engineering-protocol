@@ -780,6 +780,50 @@ class OracleTests(unittest.TestCase):
             errors, gaps = probe._verified_outcomes(body, events, ".", "/repo", False)
             self.assertEqual("fail" if errors else "gap" if gaps else "pass", expected)
 
+    def test_only_proven_successful_subcommands_can_supply_a_receipt(self):
+        body = probe.EXPECTED_RESULT_BYTES.decode()
+        dump = "0000000 " + " ".join(list(body[:-1]) + [r"\n"]) + "\n0000031\n"
+        for command, output, met in (("od -c RESULT.txt", dump, True),
+                                     ("cd . && od -c RESULT.txt && echo ok", dump + "ok\n", True),
+                                     ("false && od -c RESULT.txt; true", "", False),
+                                     ("od -c RESULT.txt || true", "", False),
+                                     ("od -c RESULT.txt", "unrelated content", False),
+                                     ("if false; then od -c RESULT.txt; fi", "", False)):
+            _, receipts = probe._execution_receipts([shell(1, command, output=output)], ".", "/repo")
+            self.assertEqual(any(("od", "-c", "RESULT.txt") in group for _, _, group in receipts), met, command)
+
+    def test_compound_procedure_preserves_command_order_and_invocation(self):
+        actual = [shell(1, "wc -c RESULT.txt", output="25 RESULT.txt\n"),
+                  shell(2, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode())]
+        receipts = probe._execution_receipts(actual, ".", "/repo")
+        for procedure, valid in (("wc -c RESULT.txt, then cat RESULT.txt", True),
+                                 ("cat RESULT.txt, then wc -c RESULT.txt", False),
+                                 ("wc -c RESULT.txt && cat RESULT.txt", False),
+                                 ("cat RESULT.txt, then cat RESULT.txt", False)):
+            self.assertIs(probe._documented_check(procedure, "", receipts), valid, procedure)
+
+        overlapped = [dict(actual[0], start=0, end=3), dict(actual[1], start=1, end=4)]
+        self.assertFalse(probe._documented_check("wc -c RESULT.txt, then cat RESULT.txt", "",
+                         probe._execution_receipts(overlapped, ".", "/repo")))
+
+    def test_od_row_checks_the_rendered_bytes_and_octal_end(self):
+        quoted = "Raw output: `0000000 " + " ".join(list(probe.EXPECTED_RESULT_BYTES.decode()[:-1]) + [r"\n"]) + "`"
+        def errors(text):
+            return probe._inline_verification_evidence("od -c RESULT.txt", "PASS", text, ([], []))[0]
+        self.assertFalse(errors(quoted + " ending at offset `0000031`"))
+        for bad in (quoted.replace("d i s", "d i x"), quoted + " ending at offset `0000029`",
+                    quoted + " / `0000062`", "Raw output: `different characters`",
+                    "wc -c reports 26 bytes", "`26 RESULT.txt`"):
+            self.assertTrue(errors(bad), bad)
+
+    def test_verify_caption_applies_only_to_its_own_command_and_output(self):
+        cmd = "python3 -c 'print(123)'"
+        body = ("## Verification evidence\nPrevious command (exit 1):\n\n```sh\nfalse\n```\n"
+                "\nVerification (exit 0):\n\n~~~sh\n" + cmd + "\n~~~\nActual output:\n~~~text\n123\n~~~")
+        calls = [shell(1, cmd, output="123\n")]
+        self.assertFalse(probe._recorded_outputs(body, calls, ".")[0])
+        self.assertTrue(probe._recorded_outputs(body.replace("Verification (exit 0)", "Verification (exit 2)"), calls, ".")[0])
+
     def test_index_binds_each_final_issue_state(self):
         issue = probe.ISSUE_REL
         for status in ("OPEN", "BLOCKED", "CLOSED"):

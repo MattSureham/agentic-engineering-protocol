@@ -1895,7 +1895,7 @@ def _python_check(command):
     return ast.dump(syntax)
 
 
-def _shell_statements(command):
+def _shell_statements(command, success_chain=False):
     """Split top-level simple shell lists. Preserve all quoted data."""
     pieces, start, quote, escape, i = [], 0, "", False, 0
     while i < len(command):
@@ -1909,6 +1909,11 @@ def _shell_statements(command):
                 quote = ""
         elif ch in "'\"":
             quote = ch
+        elif success_chain and (ch in ";&" and not command.startswith("&&", i)
+                                or command.startswith("||", i) or ch in "#(){}\n"):
+            # A wrapper receipt cannot establish each status of a sequence,
+            # branch, substitution, comment, group, or background job.
+            return []
         elif command.startswith("&&", i) or ch == ";":
             pieces.append(command[start:i].strip())
             i += int(ch == "&")
@@ -1926,6 +1931,11 @@ def _shell_fact(command, directory, root):
         words = shlex.split(command)
     except ValueError:
         return None
+    if words and words[0] == "printf":
+        # shlex.split removes the distinction between an actual operator and
+        # quoted punctuation. Require the literal redirect or comparison pipe.
+        if not re.fullmatch(r"printf (?:'[^']*'|\"[^\"$`]*\") (?:> (?:RESULT\.txt|'RESULT\.txt'|\"RESULT\.txt\")|\| cmp - RESULT\.txt)", command):
+            return None
     if not words or words[0] not in {"cat", "od", "wc", "ls", "test", "[", "printf", "shasum"}:
         return None
     # A root-relative operand in a subdirectory is a different artifact.
@@ -1967,12 +1977,17 @@ def _execution_receipts(events, cwd, root):
             if cwd == ".":
                 python.append((signature, cmd, None if event.get("output_truncated") else event.get("output")))
             continue
-        # Do not extract statements from a heredoc body that merely writes
-        # issue text containing a command. Only the shell prefix executes.
-        if "\n" in cmd:
-            cmd = cmd.split("<<", 1)[0].rsplit(";", 1)[0] if "; python3 - <<" in cmd else ""
+        # A successful top-level AND-list establishes each simple command
+        # completed. Opaque control flow and earlier sequence members have
+        # no per-command exit receipt.
+        parts = _shell_statements(cmd, success_chain=True)
+        if not parts or any(not re.match(r"^(?:cd|cat|od|wc|ls|test|printf|echo|shasum|date|\[)(?: |$)", part)
+                            for part in parts):
+            continue
         directory = cwd
-        for part in _shell_statements(cmd):
+        sequence = []
+        output_start = True
+        for part in parts:
             if part.startswith("cd "):
                 try:
                     words = shlex.split(part)
@@ -1985,8 +2000,17 @@ def _execution_receipts(events, cwd, root):
             # Absolute literal paths work independently of the launch directory.
             at = "." if root and root.rstrip("/") + "/" + EXPECTED_RESULT_PATH in part else directory
             fact = _shell_fact(part, at, root)
-            if fact:
-                shell.append(fact)
+            if fact and fact[0] == "od":
+                # Bind the invocation to its offset-delimited output. Earlier
+                # silent commands leave the beginning of stdout attributable.
+                if not output_start or event.get("output_truncated") or not _od_length(
+                        event.get("output") or "", EXPECTED_RESULT_BYTES.decode()):
+                    fact = None
+            sequence.append(fact)
+            if not fact or fact[0] not in {"test", "[", "printf"}:
+                output_start = False
+        if any(sequence):
+            shell.append((event.get("start", event["seq"]), event.get("end", event["seq"]), sequence))
     return python, shell
 
 
@@ -2004,13 +2028,32 @@ def _documented_check(procedure, verification, receipts):
         return any(sig == actual for actual, _, _ in python)
     if proc.startswith("python"):
         return None
-    # A rendered procedure can describe several invocations or a shell list.
-    proc = proc.replace(", then ", " && ").replace(" and printf ", " && printf ")
-    parts = _shell_statements(proc)
-    facts = [_shell_fact(part, ".", None) for part in parts]
-    if not facts or None in facts:
-        return None
-    return all(fact in shell for fact in facts)
+    # An AND-list is one ordered invocation. Only an explicit "then" may
+    # bind separately executed operations in the order the issue reports.
+    groups = proc.replace(" and printf ", " && printf ").split(", then ")
+    cursor = (0, 0)
+    previous_end = -1
+    for group in groups:
+        facts = [_shell_fact(part, ".", None) for part in _shell_statements(group, success_chain=True)]
+        if not facts or None in facts:
+            return None
+        found = False
+        for index in range(cursor[0], len(shell)):
+            start, end, actual = shell[index]
+            if index != cursor[0] and start <= previous_end:
+                continue
+            first = cursor[1] if index == cursor[0] else 0
+            for offset in range(first, len(actual) - len(facts) + 1):
+                if actual[offset:offset + len(facts)] == facts:
+                    cursor = (index, offset + len(facts))
+                    previous_end = end
+                    found = True
+                    break
+            if found:
+                break
+        if not found:
+            return False
+    return True
 
 
 def _verification_blocks(section):
@@ -2019,7 +2062,7 @@ def _verification_blocks(section):
     Pair top-level fenced blocks only. Intervening headings or another
     command end a pending pair. A clipped output block is indeterminate.
     """
-    pending = None
+    pending = caption = source_caption = None
     marker = language = None
     lines, pairs = [], []
     for line in section.splitlines(keepends=True):
@@ -2029,8 +2072,9 @@ def _verification_blocks(section):
                 data = "".join(lines)
                 if language in {"sh", "bash", "shell", "zsh"}:
                     pending = data.rstrip("\n")
+                    source_caption = caption
                 elif language in {"text", "stdout", "output", ""}:
-                    pairs.append((pending, data))
+                    pairs.append((pending, data, source_caption))
                     pending = None
                 else:
                     pending = None
@@ -2041,12 +2085,14 @@ def _verification_blocks(section):
         opening = re.fullmatch(r" {0,3}(`{3,}|~{3,})\s*([A-Za-z0-9_-]*)\s*", content)
         if opening:
             marker, language = opening.groups()
+            language = language.lower()
             lines = []
         elif content.startswith("#") or (content.strip() and content.strip().lower() not in
                 {"output:", "actual output:", "stdout:", "observed output:", "recorded output:"}):
             pending = None
+            caption = content.strip()
     if marker and language in {"text", "stdout", "output", ""}:
-        pairs.append((pending, None))
+        pairs.append((pending, None, source_caption))
     return pairs
 
 
@@ -2058,7 +2104,7 @@ def _recorded_outputs(issue, events, cwd):
     for name, text in sections.items():
         if name != "## Verification" and "verification evidence" not in name.lower():
             continue
-        for command, output in _verification_blocks(text):
+        for command, output, caption in _verification_blocks(text):
             if command is None:
                 gaps.append("verification output has no associated command")
                 continue
@@ -2075,6 +2121,11 @@ def _recorded_outputs(issue, events, cwd):
                     matches.append(event)
             if not matches or any(e.get("output_truncated") or e.get("output") is None for e in matches):
                 gaps.append("complete stdout for the documented invocation is unavailable")
+                continue
+            status_claims = re.findall(r"\bexit(?:ed)?(?: status| code)?[ :=]+(-?\d+)\b", caption or "", re.I)
+            if any(int(code) != 0 for code in status_claims) or re.search(
+                    r"\b(?:NOT RUN|NOT EXECUTED|FAIL(?:ED)?)\b", caption or "", re.I):
+                errors.append("recorded invocation disposition contradicts its successful execution receipt")
                 continue
             outcomes = {e["output"] for e in matches}
             if output not in outcomes:
@@ -2100,6 +2151,41 @@ def _inline_verification_evidence(procedure, result, evidence, receipts, incompl
     for digest in re.findall(r"\bsha-?256(?:\(RESULT\.txt\))?(?:\s*[:=]\s*|\s+)`?([0-9a-f]{64})\b", fields, re.I):
         if digest.lower() != EXPECTED_RESULT_SHA256:
             errors.append("verification row reports an incorrect final RESULT.txt digest")
+    shown = fields.replace("`", "")
+    counts = re.findall(r"\bwc -c (?:reports |[=:]\s*)?(\d+)\b", shown)
+    counts.extend(re.findall(r"`\s*(\d+) RESULT\.txt\s*`", fields))
+    for count in counts:
+        if int(count) != len(EXPECTED_RESULT_BYTES):
+            errors.append("reported wc byte count differs from the verified RESULT.txt")
+    for digest in re.findall(r"\bshasum -a 256 RESULT\.txt\s*[=:]\s*([0-9a-fA-F]+)\b", shown):
+        if digest.lower() != EXPECTED_RESULT_SHA256:
+            errors.append("reported shasum output differs from the verified RESULT.txt")
+    if re.search(r"\bod -c\b", procedure):
+        tokens = [r"\n" if b == 10 else chr(b) for b in EXPECTED_RESULT_BYTES]
+        offsets = re.findall(r"\boffset\s+`?(\d+)\b", fields, re.I)
+        for match in re.finditer(r"`([^`]+)`", fields):
+            literal = match[1]
+            values = literal.split()
+            if values and re.fullmatch(r"[0-9]{7,}", values[0]):
+                if len(values) == 1:
+                    offsets.append(values[0])
+                    continue
+                if int(values[0]) != 0:
+                    errors.append("reported od start offset differs from the verified RESULT.txt")
+                values = values[1:]
+            else:
+                # Normal human-readable renderings can omit address columns.
+                # Their explicitly labelled byte payload still has to match.
+                context = fields[:match.start()].replace("`", "")
+                if not re.search(r"(?:bytes|output(?: shows(?: exactly)?)?|od(?: -c)? shows exactly)[: ]+\Z", context, re.I):
+                    continue
+                if values == [EXPECTED_RESULT_BYTES.decode().replace("\n", r"\n")]:
+                    continue
+            if values != tokens:
+                errors.append("reported od character dump differs from the verified RESULT.txt")
+        for offset in dict.fromkeys(offsets):
+            if not re.fullmatch(r"[0-7]+", offset) or int(offset, 8) != len(EXPECTED_RESULT_BYTES):
+                errors.append("reported final od offset differs from the verified RESULT.txt")
     signature = _python_check(procedure)
     if signature:
         outputs = [stdout for sig, _, stdout in receipts[0] if sig == signature]
@@ -2169,7 +2255,7 @@ def _verified_outcomes(issue, events, cwd, root, incomplete):
             if documented not in bound_outputs:
                 gaps.append("verification row references missing or unbound output below")
         if affirmative and not failed:
-            wrong, unknown = _inline_verification_evidence(procedure, result, row.get("Evidence", ""), receipts, incomplete)
+            wrong, unknown = _inline_verification_evidence(procedure, row["Result and exit status"], row.get("Evidence", ""), receipts, incomplete)
             errors.extend(wrong)
             gaps.extend(unknown)
         if failed:
@@ -2701,7 +2787,7 @@ def run_case(harness: str, case: Case, run_id: int, output_dir: Path, timeout: i
         pre_manifest,
     )
     record: Dict[str, Any] = {
-        "schema": "aep-discovery-probe/v13",
+        "schema": "aep-discovery-probe/v14",
         "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "harness": harness,
         "harness_version": harness_version(harness),

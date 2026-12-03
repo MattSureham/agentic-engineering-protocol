@@ -944,3 +944,7 @@ Event 38 started the retry from the eleventh independent review transition. The 
 ## Attempt 13 implementation evidence
 
 Native event 41 opened the retry after the twelfth independent review. The immutable archive binds the root-6 command, its real stdout and the final record. The two altered records fail; an absent or indeterminate output leaves an evidence gap. All 152 raw-record classifications agree with the preceding replay. [Controls, historical ledger, profile coverage and repeatable checks](../EVIDENCE/discovery-attempt-13/README.md)
+
+## Attempt 14 implementation evidence
+
+After the thirteenth independent review, native event 44 opened the retry. Verification now binds command order, the recorded invocation disposition and the reported byte dump to the actual evidence. The original six peer inputs distinguish valid records, two explicit contradictions and one unsubstantiated invocation. The 152 archived classifications retain their preceding results. [Direct controls, historical replay and profile coverage](../EVIDENCE/discovery-attempt-14/README.md)

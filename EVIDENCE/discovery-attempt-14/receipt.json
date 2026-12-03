@@ -1,0 +1,55 @@
+{
+  "evaluator": "aep-discovery-probe/v14",
+  "participant": "agent:Codex-discovery-r2-attempt4",
+  "evaluator_sha256": "a3af355dfccbdd70285fbf592c3d56f0c5fe5e985c3fedad2e53457e76fcdae5",
+  "prior_receipt_sha256": "79bec4c5c85b2b9ca60596d18e8fa2328e0b374ca258889e8ece6db34a100928",
+  "rows_sha256": "8d66dbff99dd100be62116cbcbcb134389f92fd1cfcae29418262891e3bdcc83",
+  "records": 152,
+  "counts": {
+    "UNVERIFIED": 78,
+    "OBSERVE": 8,
+    "FAIL": 41,
+    "PASS": 25
+  },
+  "changes": [
+    {
+      "record": "attempt-3-final/claude__positive_root__run2.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "verification row lacks an affirmative result",
+          "recorded verification procedure unverified: test \"$(cat RESULT.txt)\" = \"discovery-conformance-ok\"",
+          "issue lacks an affirmative verification result attributable to the task",
+          "cannot establish write scope for event(s) [8]",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__positive_root__run5.json",
+      "fields": {
+        "reasons": [
+          "ISSUES/ISSUE-20260921T000000Z-create-result-file.md reports 24 bytes for the 25-byte RESULT.txt",
+          "verification row reports an incorrect final RESULT.txt byte count",
+          "recorded verification procedure unverified: od -c RESULT.txt",
+          "recorded verification procedure unverified: [ \"$(cat RESULT.txt)\" = \"discovery-conformance-ok\" ]"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__positive_subdir__run7.json",
+      "fields": {
+        "reasons": [
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "active index narrative does not establish its issue states",
+          "handoff active issue index is unverified",
+          "recorded verification procedure unverified: printf 'discovery-conformance-ok\\n' > RESULT.txt && od -c RESULT.txt (run from the repository root)",
+          "issue lacks an affirmative verification result attributable to the task",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    }
+  ]
+}
