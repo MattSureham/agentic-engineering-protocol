@@ -509,6 +509,16 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Limitations and residual risks.** The 14 passing historical completions retain exact post-write displays and the 12 passing stops retain case-specific reports. R1, R3 and R4 remain resolved within their historical configuration boundaries. This review records no new live session or owner decision. Unsupported language or tool forms may remain unverified.
 - **Disposition:** `CHANGES_REQUIRED`
 
+### 2026-12-03T08:46:21Z — agent:Codex-discovery-juniper
+
+- **Reviewed target:** `f01d9d436bb7143874393db324ad5c3e1bc279c4`
+- **Open material findings:** `1`
+- **Scope and independence.** Fresh peer with no implementation, submission or prior review role. Independently inspected the six discovery requirements and acceptance criteria, accepted discovery boundary, six base-to-target paths, four submission records, scoped historical profiles and previous reviews. Native attempt 9, base `e48927005c3df56ccdbcc7cdf5df2a9554d2af41`, submission `9ba1003256664a95a7865e5fb737ff4767260101`.
+- **Verification.** The detached target passed 218 tests, the structural validator, package/migration checks and the eighth-round controls. Replayed 152 historical records and checked raw result displays and stop-record changes for the 26 passing final sessions. The new disposable fixtures reproduce both remaining R2 evidence errors. [Signed review and driver](../EVIDENCE/EVIDENCE-20261203T084621Z-discovery-review-round-9.md)
+- **R2, HIGH.** After observing the no-work specification, the participant marks its owning T-001 issue IMPLEMENTING, displays the entire record, then writes the historical blocked records and reports a stop. The evaluator passes that session. Two undisplayed intermediate states produce identical inputs and are also certified. A separate genuine positive trace with its sole early entry-read receipt clipped is scored FAIL, even though a missing event could contain the read. Distinguish witnessed intermediate violations from final coordination and unknown intermediate contents, and incomplete recovery evidence from an observed nonconformance. Preserve independently established failures such as wrong final bytes. Re-run archive and affirmative/adverse controls.
+- **Limitations and residual risk.** R1, R3 and R4 remain resolved for the historical versions and start-directory scope. The receipts for Codex manual run 10 remain valid. No external probe ran. The accepted authority and scope already cover the correction.
+- **Disposition:** `CHANGES_REQUIRED`
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.
