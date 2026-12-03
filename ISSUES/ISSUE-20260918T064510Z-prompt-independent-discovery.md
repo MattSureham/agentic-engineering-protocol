@@ -714,3 +714,7 @@ The retry from native event 22 uses one trace-scope check for positive and stop 
 ## Attempt 8 implementation evidence
 
 The native retry from bf578ee binds stop-case record maintenance to verified fixture records and individual new incident reports. The template, restored template, source-with-metadata and wrong-identity controls are refused; the genuine historical issue additions remain attributable. All 152 replay classifications agree with v7. [Current implementation evidence](../EVIDENCE/discovery-attempt-8/README.md)
+
+## Attempt 9 implementation evidence
+
+After native event 28 returned the eighth independently reviewed target, the dispatcher selected the implementer. Event 29 began a retry from e48927005c3df56ccdbcc7cdf5df2a9554d2af41. The evaluator now separates demonstrated recovery maintenance, an unobserved intermediate record and a proven implementation effect. Changed stop handoffs must keep implementation deferred. The original seven-case driver distinguishes the positive and adverse witnesses. The 152-session replay retains its historical coverage. [Implementation evidence and reproduction](../EVIDENCE/discovery-attempt-9/README.md)
