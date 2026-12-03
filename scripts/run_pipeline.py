@@ -2131,13 +2131,24 @@ def _handover_contributors(root: Path, milestone: Milestone, state: Mapping[str,
     section = _strip_fenced_blocks(snapshot).partition("\n" + heading + "\n")[2].split("\n## ", 1)[0]
     prefix = "Implementation handover for attempt {} from ".format(state["attempt"])
     labels = set()
+    submission_only = set()
+    declaration = "Submission only for attempt {}. No implementation contribution.".format(state["attempt"])
     for line in section.splitlines():
         fields = [part.strip() for part in line.strip("|").split("|", 4)]
-        if len(fields) == 5 and fields[4].startswith(prefix):
+        if len(fields) != 5:
+            continue
+        action = fields[4]
+        if action.startswith(prefix) or action == declaration:
             label = fields[1].strip("`")
             if ACTOR_RE.fullmatch(label) is None:
                 raise PipelineError("AEP-PIPE-REVIEW", milestone.issue, "handover has an invalid participant label")
-            labels.add(label)
+            if action == declaration:
+                submission_only.add(label)
+            else:
+                labels.add(label)
+    submitter = next(event["actor"] for event in reversed(state["events"]) if event["to"] == "AWAITING_PEER_REVIEW")
+    if submitter != state["implementor"] and submitter not in submission_only:
+        labels.add(submitter)
     return sorted(labels)
 
 

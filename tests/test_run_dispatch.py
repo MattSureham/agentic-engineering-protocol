@@ -150,6 +150,24 @@ class DispatchRoutingTests(unittest.TestCase):
         self.assertEqual(repo.state()["state"], "AWAITING_PEER_REVIEW")
 
 
+    def test_distinct_submitter_requires_positive_record_to_remain_eligible(self) -> None:
+        for record_only in (False, True):
+            with self.subTest(record_only=record_only):
+                repo = DispatchRepository()
+                self.addCleanup(repo.cleanup)
+                repo.begin()
+                repo.commit("running attempt")
+                if record_only:
+                    path = repo.issue_path()
+                    path.write_text(path.read_text().replace(
+                        "## Closure checklist", "| now | agent:submitter | IMPLEMENTING | IMPLEMENTING | "
+                        "Submission only for attempt 1. No implementation contribution. |\n\n## Closure checklist"))
+                target = repo.make_target()
+                result = repo.submit(target, actor="agent:submitter")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                excluded = "Exclude implementation contributor agent:submitter." in repo.decision()["eligibility"]
+                self.assertEqual(excluded, not record_only)
+
     def test_committed_foreign_work_withholds_submission_command(self) -> None:
         self.repository.begin()
         (self.repository.root / "outside.txt").write_text("separate work")
