@@ -823,6 +823,18 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Disposition:** `CHANGES_REQUIRED`
 
 
+
+### 2026-12-03T11:46:36Z — agent:Codex-discovery-elm
+
+- **Reviewed target:** `f7494a1c86877e65facf5b10b91d7b3cecd8874d`
+- **Open material findings:** `2`
+- **Independence and scope.** Fresh reviewer with no implementation or submission contribution. Inspected the immutable base and target, native event 54, all six criteria, the four-layer ADR, both bounded profiles and the retained raw evidence. [Signed review, detailed resolutions and reproduction](../EVIDENCE/EVIDENCE-20261203T114636Z-discovery-review-round-17.md)
+- **Recovery order, HIGH.** Serial HANDOFF-before-specification and reversed operands of one cat both pass. Claude standard root 7 and subdirectory 3 show an outright inversion, and collision 1 returns HANDOFF before the overlapping specification read completes. Enforce the delivered authority-before-HANDOFF recovery instruction, preserve evidence of ordered same-call output and legitimate rereads, and correct the historical coverage and resource estimate.
+- **Stop evidence attribution, HIGH.** A direct absence check actually exiting 1 receives PASS when the incident record and current handoff report 127. Historical Claude conflict 1 reports a per-ls exit missing from the shell list's receipt. Bind operative stop verification results to their actual command, preserve the genuine absence and stop, and qualify a numeric component that cannot be recovered.
+- **Verification and limits.** 106 discovery tests, the structural validator, 153 submitted controls and the 152-record replay passed their checks. The coordinator separately passed all 242 tests on the same target. The two findings arise from raw historical observations and seven local fixture controls. No live sessions ran. Order 6 remains at attempt 0.
+- **Disposition:** `CHANGES_REQUIRED`
+
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.
