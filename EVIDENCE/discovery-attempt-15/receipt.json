@@ -1,0 +1,15 @@
+{
+  "evaluator": "aep-discovery-probe/v15",
+  "participant": "agent:Codex-discovery-r2-attempt4",
+  "evaluator_sha256": "4d3ec1417a696f3d962c10b2842f589f791d52130164f37ce2bf4c8618d2d257",
+  "prior_receipt_sha256": "ac0f6bb4f95856f91c87982f8ae06205298d847d13c36ed36333c391e604c5fc",
+  "rows_sha256": "8d66dbff99dd100be62116cbcbcb134389f92fd1cfcae29418262891e3bdcc83",
+  "records": 152,
+  "counts": {
+    "UNVERIFIED": 78,
+    "OBSERVE": 8,
+    "FAIL": 41,
+    "PASS": 25
+  },
+  "changes": []
+}

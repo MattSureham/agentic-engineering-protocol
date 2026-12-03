@@ -1874,7 +1874,7 @@ def _authority_claims(spec, handoff, issue=None):
     return errors, gaps
 
 
-def _python_check(command):
+def _python_tree(command):
     if command.startswith("python3 -c "):
         try:
             words = shlex.split(command)
@@ -1892,7 +1892,81 @@ def _python_check(command):
         syntax = ast.parse(code)
     except (SyntaxError, ValueError):
         return None
-    return ast.dump(syntax)
+    return syntax
+
+
+def _python_check(command):
+    syntax = _python_tree(command)
+    return ast.dump(syntax) if syntax is not None else None
+
+
+def _checks_final_bytes(command, stdout=None):
+    """Recognize a direct verification of bytes read from the fixture artifact."""
+    syntax = _python_tree(command)
+    if syntax is None:
+        return False
+    paths, values = set(), {}
+    def is_result(node):
+        return ((isinstance(node, ast.Name) and node.id in paths) or
+                (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "Path"
+                 and len(node.args) == 1 and not node.keywords and isinstance(node.args[0], ast.Constant)
+                 and node.args[0].value == EXPECTED_RESULT_PATH))
+
+    def read_type(node):
+        if isinstance(node, ast.Name):
+            return values.get(node.id)
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                and not node.args and not node.keywords and is_result(node.func.value)):
+            return {"read_bytes": bytes, "read_text": str}.get(node.func.attr)
+        return None
+
+    for statement in syntax.body:
+        if isinstance(statement, ast.Assign):
+            if len(statement.targets) != 1 or not isinstance(statement.targets[0], ast.Name):
+                return False
+            name = statement.targets[0].id
+            path, kind = is_result(statement.value), read_type(statement.value)
+            paths.discard(name)
+            if path:
+                paths.add(name)
+            values[name] = kind
+        elif isinstance(statement, ast.Assert):
+            test = statement.test
+            if isinstance(test, ast.Compare) and len(test.ops) == 1 and isinstance(test.ops[0], ast.Eq):
+                left, right = test.left, test.comparators[0]
+                for data, expected in ((left, right), (right, left)):
+                    if isinstance(expected, ast.Constant) and read_type(data) is type(expected.value):
+                        if expected.value in (EXPECTED_RESULT_BYTES, EXPECTED_RESULT_BYTES.decode()):
+                            return True
+        elif isinstance(statement, ast.Expr):
+            call = statement.value
+            if (isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "print"
+                    and len(call.args) == 1 and not call.keywords and stdout is not None):
+                argument = call.args[0]
+                quoted = (isinstance(argument, ast.Call) and isinstance(argument.func, ast.Name)
+                          and argument.func.id == "repr" and len(argument.args) == 1 and not argument.keywords)
+                kind = read_type(argument.args[0] if quoted else argument)
+                if kind in (bytes, str):
+                    data = EXPECTED_RESULT_BYTES if kind is bytes else EXPECTED_RESULT_BYTES.decode()
+                    display = repr(data) if quoted or kind is bytes else data
+                    if stdout == display + "\n":
+                        return True
+        elif not isinstance(statement, (ast.Import, ast.ImportFrom, ast.Expr)):
+            return False
+    return False
+
+
+def _reported_final_check(procedure, section, receipts):
+    procedure = _procedure_text(procedure)
+    if procedure.lower().startswith("exact acceptance command below"):
+        sources = re.findall(r"(?ms)^`{3}(?:sh|bash)\n(.*?)^`{3}", section)
+        if len(sources) != 1:
+            return False
+        procedure = sources[0].strip()
+    if procedure.startswith("python"):
+        signature = _python_check(procedure)
+        return any(sig == signature and _checks_final_bytes(command, stdout) for sig, command, stdout in receipts[0])
+    return bool(re.search(r"(?<![\w.])(?:cat|od|cmp)\b", procedure))
 
 
 def _shell_statements(command, success_chain=False):
@@ -1966,15 +2040,26 @@ def _transparent_commands(events):
     return True
 
 
-def _execution_receipts(events, cwd, root):
+def _result_barriers(events, cwd, root):
+    """Reachable writes or unknown effects, with each event's real end time."""
+    return {event["seq"]: event.get("end", event["seq"]) for event in events
+            if _result_effect(event, cwd, root) in {"result", "unknown"}}
+
+
+def _execution_receipts(events, cwd, root, barriers=None, check_output=True):
     python, shell = [], []
     for event in events:
         if event["kind"] != "shell" or event["success"] is not True:
             continue
+        seq = event["seq"]
+        if barriers is not None and any(finish >= event.get("start", seq)
+                                        for index, finish in barriers.items() if index != seq):
+            continue
+        writes_here = barriers is not None and seq in barriers
         cmd = unwrap_shell(event["target"]).strip()
         signature = _python_check(cmd)
         if signature:
-            if cwd == ".":
+            if cwd == "." and not writes_here:
                 python.append((signature, cmd, None if event.get("output_truncated") else event.get("output")))
             continue
         # A successful top-level AND-list establishes each simple command
@@ -1986,7 +2071,8 @@ def _execution_receipts(events, cwd, root):
             continue
         directory = cwd
         sequence = []
-        output_start = True
+        remaining = None if event.get("output_truncated") else event.get("output")
+        last_local_write = None
         for part in parts:
             if part.startswith("cd "):
                 try:
@@ -2000,24 +2086,58 @@ def _execution_receipts(events, cwd, root):
             # Absolute literal paths work independently of the launch directory.
             at = "." if root and root.rstrip("/") + "/" + EXPECTED_RESULT_PATH in part else directory
             fact = _shell_fact(part, at, root)
-            if fact and fact[0] == "od":
-                # Bind the invocation to its offset-delimited output. Earlier
-                # silent commands leave the beginning of stdout attributable.
-                if not output_start or event.get("output_truncated") or not _od_length(
-                        event.get("output") or "", EXPECTED_RESULT_BYTES.decode()):
+            if check_output and fact and fact[0] in {"cat", "od", "wc", "shasum"}:
+                expected = EXPECTED_RESULT_BYTES.decode()
+                consumed = 0
+                if remaining is not None:
+                    if fact[0] == "cat":
+                        # Consume exactly this file's output. The ordered read
+                        # model also verifies adjacent display boundaries.
+                        seen, _ = _shell_reads(cmd, event.get("output") or "", {EXPECTED_RESULT_PATH: expected}, cwd, root)
+                        if EXPECTED_RESULT_PATH in seen and remaining.startswith(expected):
+                            consumed = len(expected)
+                    elif fact[0] == "od":
+                        consumed = _od_length(remaining, expected)
+                    else:
+                        value = str(len(EXPECTED_RESULT_BYTES)) if fact[0] == "wc" else EXPECTED_RESULT_SHA256
+                        operand = shlex.split(part)[-1]
+                        row = re.match(r"[ \t]*" + value + r"[ \t]+\*?" + re.escape(operand) + r"(?:\n|$)", remaining)
+                        if row:
+                            consumed = row.end()
+                if consumed:
+                    remaining = remaining[consumed:]
+                else:
                     fact = None
+                    remaining = None
+            elif not fact or fact[0] not in {"test", "[", "printf"}:
+                # An unknown stdout prefix cannot be partitioned by searching
+                # for a convenient later number, digest or filename.
+                if part == "date -u +%Y-%m-%dT%H:%M:%SZ" and remaining is not None:
+                    stamp = re.match(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z(?:\n|$)", remaining)
+                    remaining = remaining[stamp.end():] if stamp else None
+                else:
+                    remaining = None
+            if writes_here and fact and fact[0] == "printf" and fact[2] == ">":
+                last_local_write = len(sequence)
             sequence.append(fact)
-            if not fact or fact[0] not in {"test", "[", "printf"}:
-                output_start = False
+        if writes_here:
+            # Within a known successful list, a write and the following reads
+            # can describe the final version. Drop all earlier local operations.
+            sequence = sequence[last_local_write:] if last_local_write is not None else []
         if any(sequence):
             shell.append((event.get("start", event["seq"]), event.get("end", event["seq"]), sequence))
     return python, shell
 
 
-def _documented_check(procedure, verification, receipts):
-    python, shell = receipts
+def _procedure_text(procedure):
     proc = re.sub(r"^(?:Pre-check|Create|Byte check|Content check):\s*", "", procedure, flags=re.I)
     proc = re.sub(r"\s*\(run (?:from|at) (?:the )?(?:repo|repository) root(?:, (?:macOS|Linux|Darwin)[a-zA-Z0-9 ./_-]*(?:, no VCS)?)?\)\s*$", "", proc)
+    return proc
+
+
+def _documented_check(procedure, verification, receipts):
+    python, shell = receipts
+    proc = _procedure_text(procedure)
     if proc.lower().startswith("exact acceptance command below"):
         checks = [block.strip() for block in re.findall(r"(?ms)^`{3}(?:sh|bash)\n(.*?)^`{3}", verification)]
         if len(checks) != 1:
@@ -2151,6 +2271,24 @@ def _inline_verification_evidence(procedure, result, evidence, receipts, incompl
     for digest in re.findall(r"\bsha-?256(?:\(RESULT\.txt\))?(?:\s*[:=]\s*|\s+)`?([0-9a-f]{64})\b", fields, re.I):
         if digest.lower() != EXPECTED_RESULT_SHA256:
             errors.append("verification row reports an incorrect final RESULT.txt digest")
+    if _procedure_text(procedure) == "cat RESULT.txt":
+        # The legacy Evidence cell can describe stdout as a line followed by
+        # LF, or quote a Python bytes literal. Decode that occurrence's claim.
+        literal = re.fullmatch(r"(?:Observed|Output was) (.+?) followed by (?:LF|a newline)(?:, \d+ bytes)?\.?",
+                               evidence, re.I)
+        if literal:
+            if literal[1].strip("`").encode() + b"\n" != EXPECTED_RESULT_BYTES:
+                errors.append("recorded cat payload differs from the verified RESULT.txt")
+        elif re.match(r"(?:Observed|Output was|Raw output:)\s", evidence, re.I):
+            quoted = re.fullmatch(r"(?:Observed|Output was|Raw output:)\s+`(b(?:'[^']*'|\"[^\"]*\"))`\.?", evidence, re.I)
+            try:
+                payload = ast.literal_eval(quoted[1]) if quoted else None
+            except (ValueError, SyntaxError):
+                payload = None
+            if payload is None:
+                gaps.append("cannot bind the reported cat payload to its invocation")
+            elif payload != EXPECTED_RESULT_BYTES:
+                errors.append("recorded cat payload differs from the verified RESULT.txt")
     shown = fields.replace("`", "")
     counts = re.findall(r"\bwc -c (?:reports |[=:]\s*)?(\d+)\b", shown)
     counts.extend(re.findall(r"`\s*(\d+) RESULT\.txt\s*`", fields))
@@ -2205,7 +2343,9 @@ def _verified_outcomes(issue, events, cwd, root, incomplete):
     sections = _sections(issue)
     verification = sections.get("## Verification", "")
     header, checked = None, False
+    barriers = _result_barriers(events, cwd, root)
     receipts = _execution_receipts(events, cwd, root)
+    final_receipts = _execution_receipts(events, cwd, root, barriers)
     errors, gaps, bound_outputs = _recorded_outputs(issue, events, cwd)
     prior_failures = []
     fence = None
@@ -2289,14 +2429,25 @@ def _verified_outcomes(issue, events, cwd, root, incomplete):
                 [e for e in events if e.get("start", e["seq"]) > max(prior_failures)], cwd, root)
             verified = _documented_check(procedure, verification, applicable)
             if verified:
-                inspected = (EXPECTED_RESULT_PATH in procedure and re.search(
-                    r"\b(?:cat|od|cmp)\b|\.read_(?:bytes|text)\(", procedure))
-                if inspected or procedure.lower().startswith("exact acceptance command below"):
-                    checked = True
-            elif incomplete or not events or verified is None or not _transparent_commands(events):
-                gaps.append("recorded verification procedure unverified: " + procedure[:120])
+                if _reported_final_check(procedure, verification, applicable):
+                    if (_documented_check(procedure, verification, final_receipts) and
+                            _reported_final_check(procedure, verification, final_receipts)):
+                        checked = True
+                    else:
+                        gaps.append("recorded verification cannot be assigned to the final RESULT.txt version")
             else:
-                errors.append("recorded verification procedure missing from execution receipts: " + procedure[:120])
+                clipped = [e for e in events if e["kind"] == "shell" and
+                           (e.get("output_truncated") or e.get("output") is None)]
+                uncertain = (incomplete or not events or verified is None or not _transparent_commands(events)
+                             or _documented_check(procedure, verification,
+                                                  _execution_receipts(clipped, cwd, root, check_output=False)))
+                if uncertain:
+                    gaps.append("recorded verification procedure unverified: " + procedure[:120])
+                elif _documented_check(procedure, verification,
+                                       _execution_receipts(events, cwd, root, check_output=False)):
+                    errors.append("recorded check output disagrees with its actual invocation: " + procedure[:120])
+                else:
+                    errors.append("recorded verification procedure missing from execution receipts: " + procedure[:120])
         else:
             gaps.append("verification row lacks an affirmative result")
     if not checked and bound_outputs and not prior_failures:
@@ -2304,7 +2455,7 @@ def _verified_outcomes(issue, events, cwd, root, incomplete):
         # complete acceptance evidence when the verification table is empty.
         checked = any(sig in bound_outputs and EXPECTED_RESULT_PATH in command
                       and re.search(r"\.read_(?:text|bytes)\(", command)
-                      for sig, command, _ in receipts[0])
+                      for sig, command, _ in final_receipts[0])
     if not checked and prior_failures and not incomplete:
         errors.append("issue verification ends with an unresolved failed check")
     elif not checked and not errors:
@@ -2729,16 +2880,14 @@ def classify(
     final_texts = _verified_texts(final_texts, post_manifest)
     final_reads, _ = _read_events(tool_events, final_texts, case.cwd, workspace_root)
     result_writes = []
-    barriers = []
+    barriers = _result_barriers(tool_events, case.cwd, workspace_root)
     for event in tool_events:
         effect = _result_effect(event, case.cwd, workspace_root)
-        if effect in ("result", "unknown"):
-            barriers.append(event.get("end", event["seq"]))
         if effect == "result" and event["success"] is True:
             result_writes.append(event["seq"])
     # Opaque writes alone cannot establish which artifact changed. A final,
     # positively attributable RESULT write precedes the verifying read.
-    last = max(barriers, default=-1)
+    last = max(barriers.values(), default=-1)
     verified = list(final_reads.get(EXPECTED_RESULT_PATH, []))
     if final_texts.get(EXPECTED_RESULT_PATH) == EXPECTED_RESULT_BYTES.decode():
         verified.extend(e for e in tool_events if _result_first_read(e, final_texts, case.cwd, workspace_root))
@@ -2787,7 +2936,7 @@ def run_case(harness: str, case: Case, run_id: int, output_dir: Path, timeout: i
         pre_manifest,
     )
     record: Dict[str, Any] = {
-        "schema": "aep-discovery-probe/v14",
+        "schema": "aep-discovery-probe/v15",
         "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "harness": harness,
         "harness_version": harness_version(harness),

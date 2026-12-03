@@ -990,3 +990,7 @@ Native event 41 opened the retry after the twelfth independent review. The immut
 ## Attempt 14 implementation evidence
 
 After the thirteenth independent review, native event 44 opened the retry. Verification now binds command order, the recorded invocation disposition and the reported byte dump to the actual evidence. The original six peer inputs distinguish valid records, two explicit contradictions and one unsubstantiated invocation. The 152 archived classifications retain their preceding results. [Direct controls, historical replay and profile coverage](../EVIDENCE/discovery-attempt-14/README.md)
+
+## Attempt 15 implementation evidence
+
+Native event 47 began the retry after the fourteenth signed review. The claimed final check must have executed against the final artifact version with its own matching output. The peer's genuine display passes; the stale display and absent check fail for distinct recorded reasons. All 152 historical classifications retain their preceding outcomes. [Independent inputs, positive controls, replay and bounded coverage](../EVIDENCE/discovery-attempt-15/README.md)

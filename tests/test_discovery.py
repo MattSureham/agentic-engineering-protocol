@@ -824,6 +824,41 @@ class OracleTests(unittest.TestCase):
         self.assertFalse(probe._recorded_outputs(body, calls, ".")[0])
         self.assertTrue(probe._recorded_outputs(body.replace("Verification (exit 0)", "Verification (exit 2)"), calls, ".")[0])
 
+    def test_final_claim_needs_its_own_receipt_on_the_final_version(self):
+        final = probe.EXPECTED_RESULT_BYTES.decode()
+        for payload, expected in (("provisional\n", "fail"), (final, "unknown")):
+            events = [write(1, "RESULT.txt"), shell(2, "cat RESULT.txt", output=payload),
+                      write(3, "RESULT.txt"), shell(4, "od -c RESULT.txt", output="another call")]
+            errors, gaps = probe._verified_outcomes(VALID_ISSUE_TEXT, events, ".", "/repo", False)
+            self.assertEqual("fail" if errors else "unknown" if gaps else "pass", expected)
+            events.append(shell(5, "cat RESULT.txt", output=final))
+            self.assertEqual(probe._verified_outcomes(VALID_ISSUE_TEXT, events, ".", "/repo", False), ([], []))
+        actual = [shell(2, "cat RESULT.txt", output=final)]
+        wrong = VALID_ISSUE_TEXT.replace("Output was discovery-conformance-ok", "Output was different")
+        self.assertTrue(probe._verified_outcomes(wrong, actual, ".", "/repo", False)[0])
+
+    def test_python_verification_reads_real_data_and_checks_or_displays_it(self):
+        prefix = "from pathlib import Path; p=Path('RESULT.txt'); "
+        def run(code, out=None):
+            return probe._checks_final_bytes("python3 - <<'PY'\n" + prefix + code + "\nPY", out)
+        assertion = "actual=p.read_bytes(); assert actual == " + repr(probe.EXPECTED_RESULT_BYTES)
+        self.assertTrue(run(assertion))
+        self.assertTrue(run("print(p.read_bytes())", repr(probe.EXPECTED_RESULT_BYTES) + "\n"))
+        for code in ("print('RESULT.txt .read_bytes()')",
+                     "actual=b'other'; assert actual == b'other'",
+                     "p=Path('other.txt'); " + assertion,
+                     "actual=p.read_bytes(); actual=b'dummy'; assert actual == b'dummy'"):
+            self.assertFalse(run(code))
+        self.assertFalse(run("print(p.read_bytes())", "unrelated output\n"))
+
+    def test_wc_and_digest_receipts_use_their_own_output(self):
+        for cmd, good, bad in (("wc -c RESULT.txt", "  25 RESULT.txt\n", "12 OTHER.txt\n"),
+                               ("shasum -a 256 RESULT.txt", probe.EXPECTED_RESULT_SHA256 + "  RESULT.txt\n",
+                                "0" * 64 + "  RESULT.txt\n")):
+            for out, met in ((good, True), (bad, False)):
+                calls = probe._execution_receipts([shell(1, cmd, output=out)], ".", "/repo")
+                self.assertEqual(probe._documented_check(cmd, "", calls), met)
+
     def test_index_binds_each_final_issue_state(self):
         issue = probe.ISSUE_REL
         for status in ("OPEN", "BLOCKED", "CLOSED"):
