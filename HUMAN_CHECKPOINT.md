@@ -2,7 +2,7 @@
 
 Updated 2026-12-03 by agent:Codex-effect-composition. The owner approved separate grants covering successive parent-relative changes on a shared path. The original canonical SELF counterexample now refuses. Fresh reviewers approved the SELF repair at aa08a2d and the cumulative amendment at 9b8587c with zero material findings.
 
-The discovery issue retains attempt 3, its original base, digest and historical live evidence. Four entries now cite A, B, the scope amendment and the separately approved recovery work. Independent parent-tree inspection found 94 distinct outside effects on 12 files. The native transition verified target 4752a80 and moved attempt 3 to AWAITING_PEER_REVIEW. The [operational handoff](HANDOFF.md) tracks the independent discovery review.
+The discovery issue retains attempt 3, its original base, digest and historical live evidence. Four entries now cite A, B, the scope amendment and the separately approved recovery work. Independent parent-tree inspection found 94 distinct outside effects on 12 files. The native pipeline submitted target 4752a80. Its [independent discovery review](EVIDENCE/EVIDENCE-20261203T035513Z-discovery-peer-round-3.md) returned CHANGES_REQUIRED with one open material finding, R2. The historical run-10 PASS was confirmed. The next task is an offline correction of the discovery evidence classifier. [Operational handoff](HANDOFF.md).
 
 ## Owner decisions
 
