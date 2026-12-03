@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20260929T020157Z-pipeline-scope-intervening-authority`
 - **Title:** Scope validation compares raw attempt-base→target diffs and cannot distinguish durably authorized, independently accepted intervening changes from the current attempt's own changes
-- **Status:** `CLOSED`
+- **Status:** `OPEN`
 - **Severity:** `HIGH`
 - **Owner:** `human:MattSureham`
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-29T02:01:57Z`
-- **Updated UTC:** `2026-12-03T02:30:31Z`
+- **Updated UTC:** `2026-12-03T03:03:56Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md) `PIPELINE-002`, `PIPELINE-005`, `PIPELINE-007`, `PIPELINE-010`
 - **ADRs:** [ADR-20260814T015817Z](../ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md) decision 7
 - **Evidence:** [attempt-3 submission boundary](../EVIDENCE/EVIDENCE-20260922T073608Z-discovery-live-conformance-attempt-3.md); [blocked-exit review round 1](../EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md); [scope-attribution independent review round 1](../EVIDENCE/EVIDENCE-20260930T015159Z-scope-attribution-review-round-1.md); [scope-attribution independent review round 2](../EVIDENCE/EVIDENCE-20261008T020134Z-scope-attribution-review-round-2.md); [scope-attribution independent review round 3](../EVIDENCE/EVIDENCE-20261009T015211Z-scope-attribution-review-round-3.md); [scope-attribution independent review round 4](../EVIDENCE/EVIDENCE-20261012T015542Z-scope-attribution-review-round-4.md); [scope-attribution independent review round 5](../EVIDENCE/EVIDENCE-20261013T012716Z-scope-attribution-review-round-5.md)
@@ -257,6 +257,8 @@ Round-5 reconciliation (`2026-10-13T01:28:02Z`, `agent:Codex-scope-review-202610
 
 | `2026-12-03T02:30:31Z` | `agent:Codex-scope-repair` | `REVIEW` | `CLOSED` | Accepted ordinary issue resolution after independent APPROVED/0 and exact-target offline verification. Discovery remains IN_PROGRESS. |
 
+| `2026-12-03T03:03:56Z` | `agent:Codex-effect-composition` | `CLOSED` | `OPEN` | Owner relayed independent follow-up finding R5 on fa9a54a. Reopened pending original reproduction and re-review. |
+
 ## Closure checklist
 
 - [x] Expected behavior is tied to a higher-authority source.
@@ -278,3 +280,11 @@ Resumed ordinary amendment on the clean 7a894a1 baseline. Authority AGENT for lo
 Human technical owner MattSureham approved the change to PIPELINE-010 and decision 7. Each substantive exclusion additionally requires a named independent reviewer's committed change-attribution record. The reviewer inspects the original human decision, its historical versions and conditions, the original independent acceptance and every parent-relative diff. Record the actual implementers, actual recording UTC, positive historical basis and the attribution of each exact effect. Missing positive authority, a pending, rejected, revoked or superseded decision, unresolved contradiction, an unmet condition, or a change outside either historical scope refuses. A migration may document an existing fact only. It cites the original anchors and uses the actual current recording time. Semantic attribution and the truth of the participation declaration depend on independent judgment. Git and schema checks establish integrity, historical applicability and exact coverage; they cannot authenticate participants or detect every false judgment. SELF remains empty-scope and own-issue-only. The original allowlist, contract digest, attempt history/base, target equality and two-entry registry remain in force.
 
 The owner’s approved rule delegates the semantic attribution of concrete changes to an existing decision. SELF continues to authorize only its own record and needs no historical review round. Its simple unqualified record-only declaration can be checked directly. When interpreting free-form historical SELF qualifications, use the approved independent attribution mechanism for the administrative changes, preserving separate decisions and consumed limits. B’s new independent evidence inventories five administrative changes and recognizes the initial request and later single-session approvals separately. The scope of B’s substantive work is empty.
+
+### Follow-up received 2026-12-03T03:03:56Z — canonical SELF and effect composition
+
+Owner-reported independent review of `fa9a54af729f3ea12b37225f78ac9f69a4802708`: 205 offline tests passed. One material R5 finding reopens the ordinary amendment. In the reported reproduction canonical_normal and side_evidence_only advance as expected. side_structured_rejection incorrectly advances despite a merged same-decision REJECTED record explicitly citing the approval. The earlier approvals and closure checklist above describe their own reviewed revisions.
+
+Inspection confirms that _verify_record_history enumerates an ancestry path from the decision anchor. A side commit forked before the anchor can be reachable from HEAD without being on that ancestry path. The original requested ZIP and reviewer identity have not yet been recovered in this session. Original-script replay: NOT RUN. Re-run at the published revision, preserve the two positive controls and check fixture state, file bytes and attempt base for each refusal before independent review.
+
+The owner authorized a subsequent bounded contract adjustment for disjoint parent-relative effects on the same path. Distinct, positively supported owners may account for successive effects. Missing and conflicting ownership must refuse. Cross-issue administrative edits and recovery's inherited authority need independent historical support. The existing discovery attempt, base, contract digest, paths and target rule remain binding. Implementation and verification of that second item remain pending.
