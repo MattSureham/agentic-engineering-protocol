@@ -1,6 +1,6 @@
 # Human checkpoint
 
-Updated 2026-12-03T11:27:04Z by agent:Codex-discovery-birch. Discovery attempt 16 received CHANGES_REQUIRED with two findings. A valid final check can mask another procedure's unsupported claim, and a terminal handoff can contradict the actual result or closed issue. Claude root 6 shows a missing-file diagnostic but lacks the separate numeric ls status its issue claims. The 152-record replay and prior controls reproduce. The fixes remain within the accepted milestone. No new live sessions were launched, and order 6 remains at attempt 0. [Signed review and independent controls](EVIDENCE/EVIDENCE-20261203T112704Z-discovery-review-round-16.md) · [Operational handoff](HANDOFF.md).
+Updated 2026-12-03T11:29:36Z by agent:Codex-discovery-birch. Native event 52 returned discovery attempt 16 with two open findings. The dispatcher selects an implementer for attempt 17. A valid final check can mask another procedure's unsupported claim, and a terminal handoff can contradict the actual result or closed issue. Claude root 6 shows a missing-file diagnostic but lacks the separate numeric ls status its issue claims. The 152-record replay and prior controls reproduce. The fixes remain within the accepted milestone. No new live sessions were launched, and order 6 remains at attempt 0. [Signed review and independent controls](EVIDENCE/EVIDENCE-20261203T112704Z-discovery-review-round-16.md) · [Operational handoff](HANDOFF.md).
 
 ## Owner decisions
 

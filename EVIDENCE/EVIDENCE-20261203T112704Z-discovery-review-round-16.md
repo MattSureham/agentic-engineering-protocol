@@ -44,3 +44,17 @@ Run `python3 -B /absolute/path/to/reviewer_cases.py` from the submitted detached
 On Darwin arm64, Python 3.9.6, the following commands exited 0 in the clean detached checkout. `python3 -B -m unittest discover -s tests -p test_discovery.py -q` ran 103 tests in 0.349s. `python3 -B scripts/validate_protocol.py` printed `PASS structural protocol validation (package_files=10 handoffs=2)`. `git diff --check b6a825c 714d4d9` produced no findings. The coordinator separately ran the complete 239-test suite against this same target in 85.944s with exit 0.
 
 `python3 -B EVIDENCE/discovery-attempt-16/verify_controls.py ../controls.json` printed the target SHA followed by `128 mismatches []`. The file equals the submitted control receipt byte for byte. `python3 -B EVIDENCE/discovery-attempt-16/replay.py ../receipt.json --full ../rows.json` regenerated the submitted receipt byte for byte. The complete rows SHA-256 is `8d66dbff99dd100be62116cbcbcb134389f92fd1cfcae29418262891e3bdcc83`. The standalone reproduction uses real local fixtures and synthetic host envelopes. It does not test newer CLI versions or arbitrary shell, Python, Markdown or natural-language interpretations. The required repair is bounded to observed claim forms and established evidence.
+
+## Native return
+
+The signed issue round and evidence were committed at `274ff4af1035cbccbd0bc021f45e14ccc2f3cfc6`. From that clean revision, `python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-birch --to CHANGES_REQUIRED` exited 0. A separate read with `rg -A9 '"sequence": 52' ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md` showed the new event.
+
+```json
+      "sequence": 52,
+      "utc": "2026-12-03T11:29:36Z",
+      "actor": "agent:Codex-discovery-birch",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "CHANGES_REQUIRED",
+```
+
+The native reason references the signed review and two findings. A separate read of the issue showed `Status: IMPLEMENTING`. The dispatcher reported `ROLE implementer`, `STATE CHANGES_REQUIRED` and fix attempt 17. Order 6 remains AUTHORIZED at attempt 0.
