@@ -16,7 +16,7 @@ Discovery remains IN_PROGRESS on attempt 3 with its original base, digest, two r
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [Scope attribution](ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Canonical SELF side-branch rejection and subsequent effect composition | Original archive replay, bounded repair and immutable-target review |
+| [Scope attribution](ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Canonical SELF side-branch rejection and subsequent effect composition | Original archive replay complete. SELF follow-up approved at aa08a2d; effect composition awaits independent review. |
 | [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 3 remains IN_PROGRESS with no submitted target; two v2 entries unchanged; discovery conformance not re-reviewed | Reopened R5 and 12 uncovered paths at published HEAD; submission deferred. |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
@@ -29,7 +29,7 @@ Discovery remains IN_PROGRESS on attempt 3 with its original base, digest, two r
 
 ## Next Action
 
-Run the supplied follow-up archive’s independent SELF scenarios on fa9a54a once the attachment is available.
+Independently review the frozen effect-composition changes and the historical ordinary grant bindings before registering or submitting discovery attempt 3.
 
 ## Recent Activity
 

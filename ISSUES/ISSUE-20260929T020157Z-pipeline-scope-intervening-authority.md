@@ -222,6 +222,14 @@ Round-5 reconciliation (`2026-10-13T01:28:02Z`, `agent:Codex-scope-review-202610
 - **Evidence:** [Independent review history](../EVIDENCE/scope-history-repair/audit/review.md) and [frozen verification](../EVIDENCE/EVIDENCE-20261203T022300Z-scope-and-recovery.md). Intermediate dispositions were CHANGES_REQUIRED on be05638, 79d00b7, 90c9380, f15c487 and b6c341f.
 - **Disposition:** `APPROVED`
 
+### 2026-12-03T03:30:06Z — agent:Codex-r5-side-review
+
+- **Reviewed target:** `aa08a2d89384239b2dc4b5d9edf05e5a94b95947`
+- **Scope:** Canonical SELF side-history follow-up only. Independent graph challenges and two retained ordinary review controls resolved material regressions on 385f204 and ba725c3. Original normal and evidence-only cases advance. A same-decision withdrawal refuses with identical files, machine state and base. 205 offline tests passed.
+- **Open material findings:** `0`
+- **Evidence:** [Independent F1 review](../EVIDENCE/effect-composition/independent-review-final.md).
+- **Disposition:** `APPROVED`
+
 ## Blocker
 
 - **Blocked from:** `NOT BLOCKED`
@@ -288,3 +296,10 @@ Owner-reported independent review of `fa9a54af729f3ea12b37225f78ac9f69a4802708`:
 Inspection confirms that _verify_record_history enumerates an ancestry path from the decision anchor. A side commit forked before the anchor can be reachable from HEAD without being on that ancestry path. The original requested ZIP and reviewer identity have not yet been recovered in this session. Original-script replay: NOT RUN. Re-run at the published revision, preserve the two positive controls and check fixture state, file bytes and attempt base for each refusal before independent review.
 
 The owner authorized a subsequent bounded contract adjustment for disjoint parent-relative effects on the same path. Distinct, positively supported owners may account for successive effects. Missing and conflicting ownership must refuse. Cross-issue administrative edits and recovery's inherited authority need independent historical support. The existing discovery attempt, base, contract digest, paths and target rule remain binding. Implementation and verification of that second item remain pending.
+
+
+### Execution of the follow-up under owner authority
+
+The original archive SHA-256 was `9bac734e545850563d05ec66b5cffe0f2fd0d2ca8412a37d7fce9e0731b4a948`. Its unchanged runner in a clean checkout of fa9a54a advanced all three cases. The merged REJECTED decision advanced incorrectly. At 385f204 the same runner advanced both positive controls and refused the withdrawal with unchanged files, state and attempt base. Independent review found an additional false refusal on a pre-review documentation fork. A second trial at ba725c3 still refused an inherited earlier round. aa08a2d confines the additional history scan to SELF, preserving the independent proof route and earlier round identities.
+
+Human technical owner MattSureham authorized successive parent-relative effects on the same file under separate proven grants. Ordinary work may cite already accepted requirements, retaining its original authority class. Cross-issue migrations need the editing work’s own acceptance and exact historical basis. The scope reviewer must examine both the pre-existing implementation and this follow-up. The original discovery contract, base, events and live evidence remain the sources for attempt 3.

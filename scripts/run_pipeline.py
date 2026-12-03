@@ -54,6 +54,7 @@ STATE_KEYS = {
 }
 EVENT_KEYS = {"sequence", "utc", "actor", "from", "to", "reason"}
 INTERVENING_KEYS = {"schema", "entries"}
+EFFECT_FIELDS = ("parent", "commit", "path", "old_blob", "new_blob", "old_mode", "new_mode", "change")
 INTERVENING_ENTRY_KEYS = {"issue", "from", "to", "paths", "recorded_utc", "recorded_by"}
 DECISION_BLOCK_KEYS = {
     "schema", "decision_id", "authority", "state", "scope", "unblock",
@@ -716,7 +717,7 @@ def _require_clean(root: Path, include_ignored: bool = False) -> None:
 
 
 def _target_revision(root: Path, supplied: str) -> str:
-    if FULL_REVISION_RE.fullmatch(supplied) is None:
+    if not isinstance(supplied, str) or FULL_REVISION_RE.fullmatch(supplied) is None:
         raise PipelineError("AEP-PIPE-TARGET", ".git", "target must be a full lowercase 40-character commit")
     resolved = _git(root, ["rev-parse", "--verify", supplied + "^{commit}"]).stdout.strip()
     if resolved != supplied:
@@ -747,7 +748,10 @@ def _parse_intervening_registry(text: str, path: str) -> List[Mapping[str, Any]]
     if not isinstance(entries, list):
         raise PipelineError("AEP-PIPE-SCHEMA", path, "intervening-authority entries must be an array", 2)
     for entry in entries:
-        _require_keys(entry, INTERVENING_ENTRY_KEYS, path, "intervening-authority entry")
+        extra = {"assessment"} if isinstance(entry, dict) and "assessment" in entry else set()
+        _require_keys(entry, INTERVENING_ENTRY_KEYS | extra, path, "intervening-authority entry")
+        if extra and entry["assessment"] != "accepted-requirement/v1":
+            raise PipelineError("AEP-PIPE-SCHEMA", path, "unsupported intervening assessment", 2)
         _require_string(entry["issue"], path, "intervening-authority issue")
         for field in ("from", "to"):
             if FULL_REVISION_RE.fullmatch(_require_string(entry[field], path, field)) is None:
@@ -942,16 +946,6 @@ def _commit_paths(root: Path, commit: str) -> List[str]:
     """
     output = _git(root, ["diff-tree", "--root", "-m", "--no-renames", "--no-commit-id", "--name-only", "-r", "-z", commit]).stdout
     return sorted(set(output.split("\0")[:-1]))
-
-
-def _specs_overlap(first: str, second: str) -> bool:
-    """Two declared path specs overlap when either can match the other's paths."""
-    if first == second:
-        return True
-    for prefix, other in ((first, second), (second, first)):
-        if prefix.endswith("/") and (other == prefix[:-1] or other.startswith(prefix)):
-            return True
-    return False
 
 
 def _is_ancestor(root: Path, ancestor: str, descendant: str) -> bool:
@@ -1385,39 +1379,23 @@ def _git_effects(root: Path, substantive: Mapping[str, Sequence[str]]) -> Set[Tu
             raw = _git(root, ["diff-tree", "--raw", "--no-abbrev", "--no-renames", "-r", "-z",
                               parent, commit]).stdout.split("\0")[:-1]
             for metadata, name in zip(raw[::2], raw[1::2]):
-                if name in substantive:
+                if commit in substantive.get(name, ()):
                     old_mode, new_mode, old_blob, new_blob, change = metadata[1:].split()
                     effects.add((parent, commit, name, old_blob, new_blob, old_mode, new_mode, change))
     return effects
 
 
-def _verify_change_attribution(root: Path, issue: str, implementor: Optional[str],
-                               decision: Mapping[str, Any], decision_anchor: str,
-                               review: Optional[Mapping[str, Any]], review_anchor: str,
-                               substantive: Mapping[str, Sequence[str]], qualified_conditions: Set[str]) -> None:
-    path = "EVIDENCE/" + Path(issue).stem + "-attribution.json"
+def _committed_assessment(root: Path, issue: str, path: str) -> Mapping[str, Any]:
     if not (root / path).exists():
         raise PipelineError("AEP-PIPE-SCOPE", issue, "missing independent change attribution " + path)
     committed = _git(root, ["show", "HEAD:" + path], check=False)
     text = _read_text(_resolve_owned_path(root, path), path)
     if committed.returncode or committed.stdout != text:
         raise PipelineError("AEP-PIPE-SCOPE", path, "attribution must match the committed evidence")
-    proof = _json_load(text, path)
-    bindings = dict(schema="aep-change-attribution/v1", issue=issue,
-                    decision_id=decision["decision_id"], decision_anchor=decision_anchor)
-    if review is not None:
-        bindings.update(round_id=review["round_id"], review_anchor=review_anchor, target=review["target"])
-    optional = {"conditions"} if isinstance(proof, dict) and "conditions" in proof else set()
-    _require_keys(proof, set(bindings) | optional | {"source", "reviewer", "contributors", "recorded_utc",
-                                          "basis", "effects"}, path, "change attribution")
-    if any(proof[key] != value for key, value in bindings.items()):
-        raise PipelineError("AEP-PIPE-SCOPE", path, "attribution does not bind this decision and accepted round")
-    source = _optional_revision(proof["source"], path, "source")
-    head = _head(root)
-    if not source or not _is_ancestor(root, review_anchor, source) or not _is_ancestor(root, source, head):
-        raise PipelineError("AEP-PIPE-SCOPE", path, "inspected source must cover the accepted round and belong to HEAD")
-    # Refuse an unexamined issue edit, including a temporary withdrawal later
-    # reverted. The source commit already identifies every ancestor and blob.
+    return _json_load(text, path)
+
+
+def _verify_inspected_history(root: Path, issue: str, source: str, head: str, path: str) -> None:
     original = _git(root, ["rev-parse", "--verify", source + ":" + issue]).stdout.strip()
     if _git(root, ["cat-file", "blob", original]).stdout != _read_text(_resolve_owned_path(root, issue), issue):
         raise PipelineError("AEP-PIPE-SCOPE", path, "current authority record differs from the inspected source")
@@ -1437,21 +1415,65 @@ def _verify_change_attribution(root: Path, issue: str, implementor: Optional[str
         if oid != original and (_is_ancestor(root, source, revision)
                                 or any(version(parent) != oid for parent in parents) or not parents):
             raise PipelineError("AEP-PIPE-SCOPE", path, "unexamined authority record since independent attribution")
+
+
+def _verify_assessor(root: Path, path: str, proof: Mapping[str, Any], source: str,
+                     implementor: Optional[str], peer: Optional[str], earliest_utc: str) -> None:
     reviewer = _require_string(proof["reviewer"], path, "reviewer")
     contributors = _require_string_list(proof["contributors"], path, "contributors", allow_empty=False)
     if (not all(ACTOR_RE.fullmatch(label) for label in contributors + [reviewer])
-            or reviewer in contributors or reviewer == implementor or (review is not None and review["reviewer"] in contributors)):
+            or reviewer in contributors or reviewer == implementor or peer in contributors):
         raise PipelineError("AEP-PIPE-SCOPE", path, "attribution lacks independent participants")
     _require_real_utc(proof["recorded_utc"], path, "recorded_utc")
     recorded = dt.datetime.strptime(proof["recorded_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
     source_time = int(_git(root, ["show", "-s", "--format=%ct", source]).stdout)
-    if (proof["recorded_utc"] < max(review["round_utc"] if review else "", decision["decided_utc"])
+    if (proof["recorded_utc"] < earliest_utc
             or recorded.timestamp() < source_time):
         raise PipelineError("AEP-PIPE-SCOPE", path, "attribution predates its historical sources")
     proof_commit = _git(root, ["log", "-1", "--format=%ct", "HEAD", "--", path]).stdout.strip()
     if not proof_commit or recorded.timestamp() > int(proof_commit):
         raise PipelineError("AEP-PIPE-SCOPE", path, "attribution time is later than the committed record")
     _require_string(proof["basis"], path, "positive historical basis")
+
+
+def _assessed_effects(proof: Mapping[str, Any], path: str, extra: Set[str]) -> Set[Tuple[str, ...]]:
+    if not isinstance(proof["effects"], list) or not proof["effects"]:
+        raise PipelineError("AEP-PIPE-SCOPE", path, "expected nonempty parent-relative effects")
+    actual = set()
+    for row in proof["effects"]:
+        _require_keys(row, set(EFFECT_FIELDS) | {"basis"} | extra, path, "attributed effect")
+        _require_string(row["basis"], path, "effect attribution basis")
+        effect = tuple(_require_string(row[k], path, k) for k in EFFECT_FIELDS)
+        if effect in actual:
+            raise PipelineError("AEP-PIPE-SCOPE", path, "duplicate attributed effect")
+        actual.add(effect)
+    return actual
+
+
+def _verify_change_attribution(root: Path, issue: str, implementor: Optional[str],
+                               decision: Mapping[str, Any], decision_anchor: str,
+                               review: Optional[Mapping[str, Any]], review_anchor: str,
+                               substantive: Mapping[str, Sequence[str]], qualified_conditions: Set[str]) -> None:
+    path = "EVIDENCE/" + Path(issue).stem + "-attribution.json"
+    proof = _committed_assessment(root, issue, path)
+    bindings = dict(schema="aep-change-attribution/v1", issue=issue,
+                    decision_id=decision["decision_id"], decision_anchor=decision_anchor)
+    if review is not None:
+        bindings.update(round_id=review["round_id"], review_anchor=review_anchor, target=review["target"])
+    optional = {"conditions"} if isinstance(proof, dict) and "conditions" in proof else set()
+    _require_keys(proof, set(bindings) | optional | {"source", "reviewer", "contributors", "recorded_utc",
+                                          "basis", "effects"}, path, "change attribution")
+    if any(proof[key] != value for key, value in bindings.items()):
+        raise PipelineError("AEP-PIPE-SCOPE", path, "attribution does not bind this decision and accepted round")
+    source = _optional_revision(proof["source"], path, "source")
+    head = _head(root)
+    if not source or not _is_ancestor(root, review_anchor, source) or not _is_ancestor(root, source, head):
+        raise PipelineError("AEP-PIPE-SCOPE", path, "inspected source must cover the accepted round and belong to HEAD")
+    # Refuse an unexamined issue edit, including a temporary withdrawal later
+    # reverted. The source commit already identifies every ancestor and blob.
+    _verify_inspected_history(root, issue, source, head, path)
+    _verify_assessor(root, path, proof, source, implementor, review["reviewer"] if review else None,
+                     max(review["round_utc"] if review else "", decision["decided_utc"]))
     conditions = proof.get("conditions", [])
     if not isinstance(conditions, list):
         raise PipelineError("AEP-PIPE-SCHEMA", path, "conditions must be an array", 2)
@@ -1468,19 +1490,172 @@ def _verify_change_attribution(root: Path, issue: str, implementor: Optional[str
         assessed.add(value)
     if assessed != qualified_conditions:
         raise PipelineError("AEP-PIPE-SCOPE", path, "legacy condition lacks an exact independent assessment")
-    keys = ("parent", "commit", "path", "old_blob", "new_blob", "old_mode", "new_mode", "change")
-    if not isinstance(proof["effects"], list) or not proof["effects"]:
-        raise PipelineError("AEP-PIPE-SCOPE", path, "expected nonempty parent-relative effects")
-    actual = set()
-    for row in proof["effects"]:
-        _require_keys(row, set(keys) | {"basis"}, path, "attributed effect")
-        _require_string(row["basis"], path, "effect attribution basis")
-        effect = tuple(_require_string(row[k], path, k) for k in keys)
-        if effect in actual:
-            raise PipelineError("AEP-PIPE-SCOPE", path, "duplicate attributed effect")
-        actual.add(effect)
+    actual = _assessed_effects(proof, path, set())
     if actual != _git_effects(root, substantive):
         raise PipelineError("AEP-PIPE-SCOPE", path, "attribution does not cover exactly the Git parent-relative changes")
+
+
+def _requirement_clause(spec: str, requirement: str, path: str) -> str:
+    text = _strip_fenced_blocks(spec)
+    status = re.findall(r"^# Specification status[ \t]*\n(.*?)(?=^# |\Z)", text, re.M | re.S)
+    if len(status) != 1:
+        raise PipelineError("AEP-PIPE-SCOPE", path, "missing unique specification authority")
+    fields = _metadata("# Specification status\n" + status[0], path)
+    if fields.get("Status") != "ACCEPTED" or not fields.get("Human technical owner"):
+        raise PipelineError("AEP-PIPE-SCOPE", path, "historical specification lacks accepted owner authority")
+    clauses = re.findall(r"^- \*\*" + re.escape(requirement) + r" — .+?:\*\* (.+)$", text, re.M)
+    if len(clauses) != 1:
+        raise PipelineError("AEP-PIPE-SCOPE", path, "missing unique accepted requirement " + requirement)
+    return clauses[0]
+
+
+def _verify_requirement_effects(root: Path, entry: Mapping[str, Any], target: str,
+                                implementor: Optional[str], commits: Set[str],
+                                allowed_paths: Sequence[str]) -> Set[Tuple[str, ...]]:
+    """Independently assessed ordinary work inheriting an accepted requirement."""
+    issue = entry["issue"]
+    path = "EVIDENCE/" + Path(issue).stem + "-requirement-effects.json"
+    proof = _committed_assessment(root, issue, path)
+    _require_keys(proof, {"schema", "issue", "from", "to", "authority", "source", "review_target",
+                          "reviewer", "contributors", "recorded_utc", "basis", "grants", "effects",
+                          "owner_decision"}, path, "requirement assessment")
+
+    def refuse(detail: str) -> None:
+        raise PipelineError("AEP-PIPE-SCOPE", path, detail)
+
+    if (proof["schema"] != "aep-requirement-effects/v1"
+            or any(proof[key] != entry[key] for key in ("issue", "from", "to"))):
+        refuse("assessment does not bind this entry")
+    source = _target_revision(root, proof["source"])
+    anchor = entry["to"]
+    if not _is_ancestor(root, anchor, source) or not _is_ancestor(root, source, target):
+        refuse("assessed history must include the review and belong to HEAD")
+
+    # The range tip is the original round record. Later changes to that issue
+    # require registration against a new applicable acceptance. Changes to the
+    # specification after the assessment require fresh inspection.
+    _verify_inspected_history(root, issue, anchor, target, path)
+    _verify_inspected_history(root, "PROJECT_SPEC.md", source, target, path)
+    issue_at_anchor = _git(root, ["show", anchor + ":" + issue]).stdout
+    peer = _tolerant_latest_review(issue_at_anchor, issue)
+    if (peer.disposition != "APPROVED" or peer.material_findings or peer.reviewer == implementor
+            or proof["review_target"] != peer.target or peer.target not in commits
+            or peer.target == anchor or not _is_ancestor(root, peer.target, anchor)):
+        refuse("assessment requires the applicable independent APPROVED/0 round on an earlier target")
+    heading = peer.utc + " — " + peer.reviewer
+    parents = _git(root, ["show", "-s", "--format=%P", anchor]).stdout.split()
+    if parents and _git(root, ["log", "--full-history", "-m", "-1", "--format=%H",
+                               "-S" + heading, *parents, "--", issue]).stdout.strip():
+        refuse("review anchor skips an earlier version of the dated round")
+    _verify_assessor(root, path, proof, source, implementor, peer.reviewer, peer.utc)
+
+    authority = proof["authority"]
+    if authority not in ("HUMAN", "AGENT"):
+        refuse("unknown ordinary authority class")
+    owner = proof["owner_decision"]
+    owner_anchor = None
+    if authority == "HUMAN":
+        _require_keys(owner, {"anchor", "paragraph"}, path, "original human decision")
+        owner_anchor = _target_revision(root, owner["anchor"])
+        _require_string(owner["paragraph"], path, "original positive owner decision")
+    elif owner is not None:
+        refuse("inherited authority cannot introduce a human decision")
+
+    # Inspect every historical change to the owning issue, including merged
+    # sides. Never use ordinary assessment to downgrade a native decision.
+    introduction = _issue_introduction(root, issue, path)
+    stages = set(_git(root, ["rev-list", "--full-history", "-m", "--no-renames",
+                             introduction + ".." + source, "--", issue]).stdout.split())
+    cited = _intervening_metadata(issue_at_anchor, issue)
+    if cited.get("Status") != "CLOSED":
+        refuse("ordinary work needs a closed owning issue at its acceptance anchor")
+    requirements = re.sub(r"([A-Z]+)-(\d+)/(\d+)", r"\1-\2 \1-\3", cited.get("Requirements", ""))
+    historical = set()
+    for revision in stages | {introduction, anchor}:
+        version = _git(root, ["show", revision + ":" + issue], check=False)
+        if version.returncode:
+            refuse("ordinary issue was removed from its assessed history")
+        narrative = _strip_fenced_blocks(version.stdout)
+        meta = _intervening_metadata(version.stdout, issue)
+        if (meta.get("ID") != Path(issue).stem or meta.get("Authority") != authority
+                or meta.get("Review") != "INDEPENDENT"
+                or any(token in narrative for token in (DECISION_BLOCK_BEGIN, DECISION_BLOCK_END,
+                                                        REVIEW_BLOCK_BEGIN, REVIEW_BLOCK_END))):
+            refuse("ordinary assessment conflicts with the historical issue identity or decision class")
+        if UNBLOCK_FIELD_RE.search(narrative):
+            _verify_unblock_value(_unblock_value(version.stdout, issue), issue)
+        if owner_anchor and _is_ancestor(root, owner_anchor, revision):
+            headings = list(DECISION_HEADING_RE.finditer(narrative))
+            if len(headings) != 1:
+                refuse("missing unique original owner decision")
+            body = _decision_prose_body(narrative, headings[0]).strip().split("\n\n")[0]
+            _verify_decision_effect(body, issue, "original ordinary decision")
+            if (body != owner["paragraph"] or not (meta.get("Owner") or "").startswith("human:")
+                    or not _decision_attributed(body, meta["Owner"], meta)):
+                refuse("original positive owner paragraph differs at an applicable revision")
+        historical.add(revision)
+    if owner_anchor and owner_anchor not in historical:
+        refuse("original decision must be anchored to an issue change")
+
+    grants = proof["grants"]
+    if not isinstance(grants, dict) or not grants:
+        refuse("missing original accepted requirements")
+    for grant in grants.values():
+        _require_keys(grant, {"anchor", "requirement", "quote"}, path, "source grant")
+        _target_revision(root, grant["anchor"])
+        requirement = _require_string(grant["requirement"], path, "requirement")
+        if not re.fullmatch(r"[A-Z][A-Z0-9]*-[0-9]+", requirement):
+            refuse("invalid requirement identifier")
+        if not re.search(r"(?<![A-Z0-9-])" + re.escape(requirement) + r"(?![A-Z0-9-])", requirements):
+            refuse("owning issue does not cite the accepted requirement")
+        _require_string(grant["quote"], path, "positive historical requirement text")
+
+    effects = _assessed_effects(proof, path, {"grant"})
+    touches: Dict[str, List[str]] = {}
+    uses: Dict[str, Set[str]] = {}
+    effect_records = {}
+    for row in proof["effects"]:
+        c, name = row["commit"], row["path"]
+        if c not in commits or _path_allowed(name, allowed_paths):
+            refuse("assessed effect falls outside the entry or inside the attempt allowlist")
+        if not _is_ancestor(root, introduction, c) or (owner_anchor and not _is_ancestor(root, owner_anchor, c)):
+            refuse("issue or owner decision postdates an assessed effect")
+        if not _is_ancestor(root, c, peer.target) and (c != anchor or name != issue):
+            refuse("an effect falls outside the reviewed target or its own review record")
+        grant_id = _require_string(row["grant"], path, "effect grant")
+        if grant_id not in grants:
+            refuse("effect lacks an original accepted requirement")
+        if c not in effect_records:
+            effect_records[c] = _intervening_metadata(_git(root, ["show", c + ":" + issue]).stdout, issue)
+        meta = effect_records[c]
+        if meta.get("Status") not in RESOLVED_ISSUE_STATUSES:
+            refuse("ordinary issue is blocked at the claimed effect")
+        if authority == "AGENT":
+            original = re.sub(r"([A-Z]+)-(\d+)/(\d+)", r"\1-\2 \1-\3", meta.get("Requirements", ""))
+            if grants[grant_id]["requirement"] not in re.findall(r"[A-Z][A-Z0-9]*-[0-9]+", original):
+                refuse("inherited requirement is absent at the claimed effect")
+        uses.setdefault(grant_id, set()).add(c)
+        touches.setdefault(name, []).append(c)
+
+    if set(uses) != set(grants) or set(entry["paths"]) != set(touches):
+        refuse("declared paths or grants differ from the assessed effects")
+    if not effects <= _git_effects(root, touches):
+        refuse("assessment differs from the actual Git parent-relative effects")
+    for identifier, revisions in uses.items():
+        grant = grants[identifier]
+        start = grant["anchor"]
+        snapshots = {start}
+        for c in revisions:
+            if not _is_ancestor(root, start, c):
+                refuse("accepted requirement postdates effect")
+            snapshots.add(c)
+            snapshots.update(_git(root, ["rev-list", "--full-history", start + ".." + c,
+                                         "--", "PROJECT_SPEC.md"]).stdout.split())
+        for c in snapshots:
+            spec = _git(root, ["show", c + ":PROJECT_SPEC.md"]).stdout
+            if grant["quote"] not in _requirement_clause(spec, grant["requirement"], path):
+                refuse("accepted requirement text is absent during the attributed work")
+    return effects
 
 
 def _verify_intervening_entry(
@@ -1511,7 +1686,7 @@ def _verify_intervening_entry(
         raise PipelineError("AEP-PIPE-SCOPE", registry_path, "a milestone cannot register itself as intervening authority")
     text = _read_text(_resolve_owned_path(context.root, issue), issue)
     metadata = _intervening_metadata(text, issue)
-    if metadata.get("Authority") != "HUMAN":
+    if "assessment" not in entry and metadata.get("Authority") != "HUMAN":
         raise PipelineError("AEP-PIPE-SCOPE", issue, "intervening work lacks durably recorded human authority")
     review_class = metadata.get("Review")
     if review_class not in {"INDEPENDENT", "SELF"}:
@@ -1531,6 +1706,10 @@ def _verify_intervening_entry(
     commits = set(_git(context.root, ["rev-list", "{}..{}".format(base, tip)]).stdout.splitlines())
     if not commits:
         raise PipelineError("AEP-PIPE-SCOPE", registry_path, "intervening range {}..{} is empty".format(base[:12], tip[:12]))
+    provenance = {"issue": issue, "from": base, "to": tip, "review": review_class}
+    if "assessment" in entry:
+        effects = _verify_requirement_effects(context.root, entry, target, implementor, commits, allowed_paths)
+        return dict(provenance, effects=effects)
     commit_paths = {commit: set(_commit_paths(context.root, commit)) for commit in commits}
     declared = list(entry["paths"])
 
@@ -1657,14 +1836,9 @@ def _verify_intervening_entry(
             _verify_change_attribution(context.root, issue, implementor, decision, decision_anchor,
                                        None, tip, {issue: touches}, qualified_conditions)
         excludable = [issue]
-    return {
-        "issue": issue,
-        "from": base,
-        "to": tip,
-        "review": review_class,
-        "commits": commits,
-        "excludable": excludable,
-    }
+    touches = {name: [c for c in commits if name in commit_paths[c]] for name in excludable}
+    return dict(provenance, commits=commits, excludable=excludable, effects=_git_effects(context.root, touches))
+
 
 
 def _verify_target_scope(context: Context, milestone: Milestone, state: Mapping[str, Any], target: str) -> List[Dict[str, Any]]:
@@ -1683,47 +1857,33 @@ def _verify_target_scope(context: Context, milestone: Milestone, state: Mapping[
         )
         for entry in _parse_intervening_registry(context.issue_texts[milestone.milestone_id], milestone.issue)
     ]
-    for index, first in enumerate(entries):
-        for second in entries[index + 1:]:
-            overlapping = [
-                (left, right)
-                for left in first["excludable"] for right in second["excludable"]
-                if _specs_overlap(left, right)
-            ]
-            if overlapping:
-                raise PipelineError(
-                    "AEP-PIPE-SCOPE", milestone.issue,
-                    "intervening entries claim overlapping exclusion scope: {}".format(
-                        ", ".join(sorted("{} ~ {}".format(left, right) for left, right in overlapping))
-                    ),
-                )
-    names = _git(context.root, ["diff", "--no-renames", "--name-only", "-z", "{}..{}".format(base, target)]).stdout.split("\0")[:-1]
-    outside = sorted(name for name in names if not _path_allowed(name, milestone.raw["allowed_paths"]))
-    exclusions: List[Dict[str, Any]] = []
-    if outside:
-        # Enumerate the whole attempt window once, merge-aware and without
-        # path-limited history simplification, so no touching commit is lost.
-        window = {
-            commit: set(_commit_paths(context.root, commit))
-            for commit in _git(context.root, ["rev-list", "{}..{}".format(base, target)]).stdout.splitlines()
-        }
-        uncovered = []
-        for name in outside:
-            touching = sorted(commit for commit, paths in window.items() if name in paths)
-            covering = [
-                {"issue": entry["issue"], "from": entry["from"], "to": entry["to"], "review": entry["review"]}
-                for entry in entries
-                if _path_allowed(name, entry["excludable"]) and set(touching) <= entry["commits"]
-            ]
-            if covering:
-                exclusions.append({"path": name, "touching_commits": touching, "covering": covering})
-            else:
-                uncovered.append(name)
-        if uncovered:
-            raise PipelineError(
-                "AEP-PIPE-SCOPE", ".git",
-                "target changes paths outside milestone scope: {}".format(", ".join(uncovered)),
-            )
+    owners = {}
+    for index, entry in enumerate(entries):
+        for effect in entry["effects"]:
+            if effect in owners:
+                raise PipelineError("AEP-PIPE-SCOPE", milestone.issue,
+                                    "intervening entries claim overlapping exclusion scope at {}:{}".format(effect[1], effect[2]))
+            owners[effect] = index
+    # Inspect every edge, including reverted edits and merge resolutions whose
+    # path disappears from the endpoint diff.
+    touches: Dict[str, List[str]] = {}
+    for commit in _git(context.root, ["rev-list", base + ".." + target]).stdout.splitlines():
+        for name in _commit_paths(context.root, commit):
+            if not _path_allowed(name, milestone.raw["allowed_paths"]):
+                touches.setdefault(name, []).append(commit)
+    effects = _git_effects(context.root, touches)
+    uncovered = sorted({effect[2] for effect in effects if effect not in owners})
+    if uncovered:
+        raise PipelineError("AEP-PIPE-SCOPE", ".git",
+                            "target changes paths outside milestone scope: {}".format(", ".join(uncovered)))
+    exclusions = []
+    for name, commits in sorted(touches.items()):
+        rows = sorted(effect for effect in effects if effect[2] == name)
+        indices = sorted({owners[row] for row in rows})
+        covering = [{k: entries[i][k] for k in ("issue", "from", "to", "review")} for i in indices]
+        exclusions.append({"path": name, "touching_commits": sorted(commits), "covering": covering,
+                           "effects": [dict(zip(EFFECT_FIELDS, row), covering_index=indices.index(owners[row]))
+                                       for row in rows]})
     spec_at_target = _git(context.root, ["show", "{}:PROJECT_SPEC.md".format(target)]).stdout
     target_milestones = _parse_contract_text(spec_at_target, "{}:PROJECT_SPEC.md".format(target))
     target_by_id = {item.milestone_id: item for item in target_milestones}

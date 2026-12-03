@@ -704,6 +704,99 @@ class AuthorizedMilestonePipelineTests(unittest.TestCase):
             "recorded_by": "agent:coordinator",
         }
 
+    def test_canonical_self_inspects_rejection_on_merged_preapproval_fork(self) -> None:
+        for rejected in (False, True):
+            with self.subTest(rejected=rejected):
+                fixture = self.fixture()
+                (fixture.root / "EVIDENCE" / "retain.md").write_text("fixture evidence")
+                fixture.commit("track initial evidence directory")
+                fixture.begin()
+                base = fixture.commit("record running attempt before branching")
+                fixture.git("branch", "parallel", base)
+                fixture.write_intervening_issue(review="SELF")
+                approval = fixture.commit("owner approves the record")
+                fixture.write_intervening_issue(review="SELF", decision_recorded=approval)
+                fixture.commit("reference original approval")
+                fixture.git("switch", "parallel")
+                if rejected:
+                    fixture.write_intervening_issue(review="SELF", decision_recorded=approval, decision_state="REJECTED")
+                else:
+                    (fixture.root / "EVIDENCE" / "parallel.md").write_text("unrelated evidence")
+                fixture.commit("record a parallel decision or unrelated evidence")
+                fixture.git("switch", "main")
+                fixture.git("merge", "--no-ff", "-s", "ours", "parallel", "-m", "retain positive endpoint")
+                fixture.add_registry([self.registry_entry(base, fixture.git("rev-parse", "HEAD"), paths=[])])
+                target = fixture.make_target()
+                before = fixture.state()
+                result = fixture.submit(target)
+                if rejected:
+                    self.assertIn("authority-decision fields changed", result.stderr)
+                    self.assertEqual(fixture.state(), before)
+                    self.assertEqual(fixture.git("status", "--porcelain"), "")
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_successive_requirement_effects_have_unique_owners(self) -> None:
+        fixture = self.fixture()
+        spec = fixture.root / "PROJECT_SPEC.md"
+        spec.write_text(spec.read_text().replace("# Specification status\n", "# Specification status\n\n- **Human technical owner:** `fixture-owner`\n")
+                        + "\n- **EDIT-001 — Spelling:** Correct the two misspellings in NOTES.\n")
+        notes = fixture.root / "NOTES"
+        notes.write_text("teh alpah\n")
+        grant = fixture.commit("owner accepts the bounded spelling requirement")
+        fixture.begin()
+        entries = []
+        proofs = []
+        for number, value in enumerate(("the alpah\n", "the alpha\n")):
+            base = fixture.git("rev-parse", "HEAD")
+            issue = "ISSUES/ISSUE-20260814T03100{}Z-spelling.md".format(number)
+            record = fixture.root / issue
+            record.write_text("# Spelling repair\n\n## Metadata\n\n"
+                              "- **ID:** `" + record.stem + "`\n- **Status:** `OPEN`\n"
+                              "- **Authority:** `AGENT`\n- **Review:** `INDEPENDENT`\n"
+                              "- **Requirements:** EDIT-001\n\n## Independent review rounds\n")
+            notes.write_text(value)
+            reviewed = fixture.commit("correct an explicitly authorized spelling")
+            record.write_text(record.read_text().replace("`OPEN`", "`CLOSED`")
+                              + "\n### 2026-08-14T03:30:00Z — agent:peer\n\n"
+                              + "- **Reviewed target:** `" + reviewed + "`\n"
+                              + "- **Open material findings:** `0`\n- **Disposition:** `APPROVED`\n")
+            tip = fixture.commit("record independent acceptance")
+            entry = dict(self.registry_entry(base, tip, issue, ["NOTES", issue]), assessment="accepted-requirement/v1")
+            entries.append(entry)
+            effects = pipeline._git_effects(fixture.root, {issue: [reviewed, tip], "NOTES": [reviewed]})
+            proof = dict(schema="aep-requirement-effects/v1", issue=issue, authority="AGENT",
+                         source=tip, review_target=reviewed, owner_decision=None, reviewer="agent:assessor",
+                         contributors=["agent:spelling"], recorded_utc=pipeline._utc_now(),
+                         basis="Fixture approvals cover the two identified spelling corrections.",
+                         grants={"spelling": {"anchor": grant, "requirement": "EDIT-001",
+                                              "quote": "Correct the two misspellings in NOTES."}},
+                         effects=[dict(zip(pipeline.EFFECT_FIELDS, effect), grant="spelling",
+                                       basis="Reviewed one spelling edit and its issue record.") for effect in effects])
+            proof.update({"from": base, "to": tip})
+            path = fixture.root / "EVIDENCE" / (record.stem + "-requirement-effects.json")
+            path.write_text(json.dumps(proof))
+            proofs.append(path)
+        fixture.add_registry(entries)
+        target = fixture.make_target()
+        for path in proofs:
+            with self.subTest(missing=path.name):
+                saved = path.read_bytes()
+                path.unlink()
+                refused = fixture.commit("remove a necessary assessment")
+                before = fixture.issue_path().read_bytes()
+                result = fixture.submit(refused)
+                self.assertIn("missing independent", result.stderr)
+                self.assertEqual(before, fixture.issue_path().read_bytes())
+                path.write_bytes(saved)
+                target = fixture.commit("restore authentic fixture assessment")
+        result = fixture.submit(target)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        evidence = json.loads((fixture.root / fixture.state()["verification_evidence"][-1]).read_text())
+        note = next(x for x in evidence["scope_exclusions"] if x["path"] == "NOTES")
+        self.assertEqual(len(note["effects"]), 2)
+        self.assertEqual({x["covering_index"] for x in note["effects"]}, {0, 1})
+
     def test_intervening_authority_excludes_verified_independent_range(self) -> None:
         fixture, base, reviewed, tip = self.intervening_fixture()
         fixture.record_fixture_attribution(base, tip, ["OTHER/amendment.md"])
