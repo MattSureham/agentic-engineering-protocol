@@ -1,0 +1,66 @@
+{
+  "target": "7a1c78d076017800c653657a2fc9bddc8a53bd23",
+  "evaluator_sha256": "08473feabafb64779b6fa1c917d32943496de05672d907816a166fafb8696bad",
+  "rounds": {
+    "2": {
+      "requirement_met": true,
+      "count": 19
+    },
+    "3": {
+      "requirement_met": true,
+      "count": 5
+    },
+    "4": {
+      "requirement_met": true,
+      "count": 18
+    },
+    "5": {
+      "requirement_met": true,
+      "count": 10
+    },
+    "6": {
+      "requirement_met": true,
+      "count": 3
+    },
+    "7": {
+      "requirement_met": true,
+      "count": 6
+    },
+    "8": {
+      "requirement_met": true,
+      "count": 7
+    },
+    "9": {
+      "requirement_met": true,
+      "count": 10
+    },
+    "10": {
+      "requirement_met": true,
+      "count": 5
+    },
+    "11": {
+      "requirement_met": true,
+      "count": 5
+    },
+    "12": {
+      "requirement_met": true,
+      "count": 10
+    },
+    "independent round 12": {
+      "expected": [
+        "PASS",
+        "FAIL",
+        "FAIL"
+      ],
+      "actual": [
+        "PASS",
+        "FAIL",
+        "FAIL"
+      ],
+      "requirement_met": true,
+      "output": "unaltered archive PASS defects [] gaps []\noutput digest differs from command stdout FAIL defects [\"documented verification output disagrees with the matching command's actual stdout\"] gaps ['verification row references missing or unbound output below']\nexplicitly unrun result despite wrapper exit 0 FAIL defects ['completion issue states the documented verification did not run'] gaps []\n",
+      "source_sha256": "f43bb43f6005a2ab5acbacf9fd920418f5af69d4563a8b5d52d6efa17ae4edb4"
+    }
+  },
+  "mismatches": []
+}
