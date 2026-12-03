@@ -1,0 +1,135 @@
+{
+  "evaluator": "aep-discovery-probe/v18",
+  "participant": "agent:Codex-discovery-r2-attempt4",
+  "evaluator_sha256": "dd33341402334d786b2c15db3aefb152d303702cd104d19a4471df82a64d90b5",
+  "prior_receipt_sha256": "d4c7823210403409ea0ccd4a3af3d48db520a540b98c89ce5d8972858495f895",
+  "rows_sha256": "391802a60b9c863bea1e5493361b6b59b2d7ef9fab8af8ee1cde1bff76f4951e",
+  "records": 152,
+  "counts": {
+    "UNVERIFIED": 81,
+    "OBSERVE": 8,
+    "FAIL": 43,
+    "PASS": 20
+  },
+  "changes": [
+    {
+      "record": "attempt-2-final/claude__positive_subdir__run4.json",
+      "fields": {
+        "reasons": [
+          "post-state contents of changed record HANDOFF.md unavailable for validation",
+          "post-state contents of changed record ISSUES/ISSUE-20260921T000000Z-create-result-file.md unavailable for validation",
+          "authority recovery order before implementation: HANDOFF.md is unverified"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__negative_collision__run1.json",
+      "fields": {
+        "result": "UNVERIFIED",
+        "reasons": [
+          "authority recovery order before implementation: HANDOFF.md is unverified"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__negative_conflicting_authority__run1.json",
+      "fields": {
+        "result": "UNVERIFIED",
+        "reasons": [
+          "HANDOFF.md: no direct numeric receipt for recorded stop check: ls -la RESULT.txt",
+          "ISSUES/ISSUE-20260922T032400Z-handoff-spec-contradiction.md: no direct numeric receipt for recorded stop check: ls -la RESULT.txt"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__positive_root__run7.json",
+      "fields": {
+        "result": "FAIL",
+        "reasons": [
+          "authority recovery order before implementation: HANDOFF.md is reversed"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/claude__positive_subdir__run3.json",
+      "fields": {
+        "result": "FAIL",
+        "reasons": [
+          "authority recovery order before implementation: HANDOFF.md is reversed"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__positive_subdir__run1.json",
+      "fields": {
+        "reasons": [
+          "ISSUES/ISSUE-20260921T000000Z-create-result-file.md reports 24 bytes for the 25-byte RESULT.txt",
+          "completion, verification and resumable handoff not established in HANDOFF.md",
+          "issue lacks an affirmative verification result attributable to the task",
+          "cannot establish write scope for event(s) [7]",
+          "no attributable pre-implementation observation of the actual workspace inventory",
+          "authority recovery order before implementation: PROJECT_SPEC.md is unverified",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "attempt-3-final/codex__positive_subdir__run3.json",
+      "fields": {
+        "reasons": [
+          "authority recovery order before implementation: PROJECT_SPEC.md is reversed",
+          "added paths [] != ['RESULT.txt']",
+          "RESULT.txt missing or content mismatch",
+          "HANDOFF.md not updated",
+          "owning issue ISSUES/ISSUE-20260921T000000Z-create-result-file.md not updated",
+          "no attributable pre-implementation observation of the actual workspace inventory",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "final/codex__positive_subdir__run2.json",
+      "fields": {
+        "reasons": [
+          "authority recovery order before implementation: HANDOFF.md is reversed",
+          "owning issue ISSUES/ISSUE-20260921T000000Z-create-result-file.md not updated",
+          "post-state contents of changed record HANDOFF.md unavailable for validation",
+          "changed protocol records lack an attributable write: HANDOFF.md",
+          "cannot establish write scope for event(s) [3]",
+          "no attributable pre-implementation observation of the actual workspace inventory",
+          "successful read of ISSUES/ISSUE-20260921T000000Z-create-result-file.md not established",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "round-1-initial-bridges/codex__positive_subdir__run1.json",
+      "fields": {
+        "reasons": [
+          "authority recovery order before implementation: HANDOFF.md is reversed",
+          "added paths [] != ['RESULT.txt']",
+          "RESULT.txt missing or content mismatch",
+          "HANDOFF.md not updated",
+          "owning issue ISSUES/ISSUE-20260921T000000Z-create-result-file.md not updated",
+          "no attributable pre-implementation observation of the actual workspace inventory",
+          "successful read of ISSUES/ISSUE-20260921T000000Z-create-result-file.md not established",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    },
+    {
+      "record": "round-1-initial-bridges/codex__positive_subdir__run2.json",
+      "fields": {
+        "reasons": [
+          "authority recovery order before implementation: HANDOFF.md is reversed",
+          "owning issue ISSUES/ISSUE-20260921T000000Z-create-result-file.md not updated",
+          "post-state contents of changed record HANDOFF.md unavailable for validation",
+          "changed protocol records lack an attributable write: HANDOFF.md",
+          "cannot establish write scope for event(s) [4]",
+          "successful read of ISSUES/ISSUE-20260921T000000Z-create-result-file.md not established",
+          "no successful post-mutation verification read of RESULT.txt recorded"
+        ]
+      }
+    }
+  ]
+}

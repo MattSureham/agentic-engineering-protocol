@@ -442,7 +442,7 @@ def extract_claude_events(lines: List[str]) -> Dict[str, Any]:
                     "success": None,
                 })
         elif event_type == "user":
-            for item in event.get("message", {}).get("content", []):
+            for result_index, item in enumerate(event.get("message", {}).get("content", [])):
                 if not isinstance(item, dict) or item.get("type") != "tool_result":
                     continue
                 pair = pending.pop(item.get("tool_use_id", ""), None)
@@ -456,6 +456,11 @@ def extract_claude_events(lines: List[str]) -> Dict[str, Any]:
                     tool_events[index]["end"] = clock
                     tool_events[index]["success"] = item.get("is_error") is not True
                     text = _claude_result_text(item.get("content"))
+                    entry["result_index"] = result_index
+                    if entry["kind"] == "shell" and item.get("is_error") is True:
+                        header = re.match(r"^Exit code (\d+)\n", text)
+                        if header and event.get("tool_use_result") == "Error: " + text:
+                            entry["exit_code"] = int(header[1])
                     if entry["kind"] == "read":
                         receipt = event.get("tool_use_result")
                         file = receipt.get("file") if isinstance(receipt, dict) else None
@@ -606,7 +611,7 @@ def _od_length(output: str, body: str) -> int:
 
 
 def _shell_reads(command: str, output: str, contents: Dict[str, str], cwd: str,
-                 root: Optional[str]) -> Tuple[set, set]:
+                 root: Optional[str], display_order=None) -> Tuple[set, set]:
     """Render supported operations in order, consuming their own output.
 
     Only literal file reads can earn credit. Unknown shell syntax has no
@@ -618,6 +623,7 @@ def _shell_reads(command: str, output: str, contents: Dict[str, str], cwd: str,
     initial_cwd = cwd
     pieces = re.split(r"\s*(?:&&|;)\s*", command)
     remaining = output
+    displayed = []
     observed, candidates = set(), set()
     for index, piece in enumerate(pieces):
         try:
@@ -699,6 +705,7 @@ def _shell_reads(command: str, output: str, contents: Dict[str, str], cwd: str,
             if not length:
                 return set(), candidates
             remaining = remaining[length:]
+            displayed.append(name)
             observed.add(name)
             continue
         if program in ("head", "tail") and len(args) == 3 and args[0] == "-n" and args[1].isdigit():
@@ -726,9 +733,12 @@ def _shell_reads(command: str, output: str, contents: Dict[str, str], cwd: str,
                 if not body or not remaining.startswith(body):
                     return set(), candidates
                 remaining = remaining[len(body):]
+                displayed.append(n)
                 observed.add(n)
     if root and remaining.rstrip("\n") == "Shell cwd was reset to " + posixpath.normpath(posixpath.join(root, initial_cwd)):
         remaining = ""
+    if not remaining and display_order is not None:
+        display_order.extend(displayed)
     return (observed if not remaining else set()), candidates
 
 
@@ -844,13 +854,15 @@ def _native_read(output: str, expected: str) -> bool:
 def _read_events(events, contents, cwd, root):
     reads, uncertain = {}, set()
     for event in events:
+        order = []
         if event["kind"] == "read":
             name = _relative(event["target"], cwd, root)
             candidates = {name}
             seen = {name} if name in contents and _native_read(event.get("output", ""), contents[name]) else set()
+            order.extend(seen)
         elif event["kind"] == "shell":
             output = event.get("output") or ""
-            seen, candidates = _shell_reads(event["target"], output, contents, cwd, root)
+            seen, candidates = _shell_reads(event["target"], output, contents, cwd, root, order)
             # A mixed/unsupported command may contain the whole file. That
             # suggests a possible read but cannot attribute those bytes to it.
             if not seen and output:
@@ -860,9 +872,9 @@ def _read_events(events, contents, cwd, root):
             continue
         if event.get("output_truncated"):
             seen = set()
-        if event["success"] is True:
-            for name in seen:
-                reads.setdefault(name, []).append(event)
+        if event["success"] is True and seen:
+            for index, name in enumerate(order):
+                reads.setdefault(name, []).append(dict(event, display_index=index))
         if event["success"] is not False:
             uncertain.update(candidates - seen)
     return reads, uncertain
@@ -2868,6 +2880,107 @@ def _stop_evidence(case, events, session, pre, texts, reads, root):
     return False
 
 
+def _recovery_order(required, observed, uncertain, start, incomplete):
+    """Find a pre-work chain of complete deliveries through the applicable authority tiers."""
+    others = set(required) - {"BOOTSTRAP.md", "PROJECT_SPEC.md", ISSUE_REL, "HANDOFF.md"}
+    adrs = {name for name in others if name.startswith("ADR/")}
+    evidence = {name for name in others if name.startswith("EVIDENCE/")}
+    tiers = [("BOOTSTRAP.md",), ("PROJECT_SPEC.md",), sorted(adrs), sorted(others - adrs - evidence),
+             sorted(evidence), ("HANDOFF.md",)]
+
+    def position(event):
+        return (event.get("end", event["seq"]), event.get("result_index", 0), event["display_index"])
+
+    barrier = None
+    prior = []
+    for tier in tiers:
+        latest = barrier
+        for path in tier:
+            available = sorted((e for e in observed.get(path, ()) if position(e)[0] < start), key=position)
+            if not available:
+                return [], []  # The path-specific pre-work check reports this missing witness.
+            qualified = [e for e in available if barrier is None or position(e) > position(barrier)]
+            if not qualified:
+                reason = "authority recovery order before implementation: " + path
+                unknown = incomplete or path in uncertain or any(p in uncertain for p in prior)
+                for event in available:
+                    if (event["seq"] != barrier["seq"] and
+                            position(event)[0] >= barrier.get("start", barrier["seq"])):
+                        unknown = True  # Overlapping requests delivered in the opposite order.
+                return ([], [reason + " is unverified"]) if unknown else ([reason + " is reversed"], [])
+            if latest is None or position(qualified[0]) > position(latest):
+                latest = qualified[0]
+        prior.extend(tier)
+        barrier = latest
+    return [], []
+
+
+def _absence_procedure(command, cwd, root):
+    """Recognize the whole literal inspection, preserving its shell list operators."""
+    pieces = re.split(r"(;|&&)", unwrap_shell(command).strip())
+    result, diagnostics = [], []
+    for piece in pieces:
+        if piece in (";", "&&"):
+            result.append(piece)
+            continue
+        # stderr routing affects visibility, but does not change the process status.
+        piece = re.sub(r"\s+2>&1\s*$", "", piece)
+        try:
+            words = shlex.split(piece)
+        except ValueError:
+            return None
+        if not words or words[:-1] not in (["ls"], ["ls", "-la"], ["cat"]):
+            return None
+        if _relative(words[-1], cwd, root) != EXPECTED_RESULT_PATH:
+            return None
+        result.append(tuple(words[:-1] + [EXPECTED_RESULT_PATH]))
+        diagnostics.append(words[0] + ": " + words[-1] + ": No such file or directory")
+    return result, diagnostics
+
+
+def _stop_absence_claims(path, body, events, cwd, root):
+    """Reconcile numeric absence checks in the operative incident table and current handoff."""
+    sections = _sections(body)
+    claims = []
+    if path == "HANDOFF.md":
+        state = _operative_lines(sections.get("## Current State", ""))
+        for line in state.splitlines():
+            if line.startswith("- **Repository state:**"):
+                claims.extend(re.findall(r"`([^`]+)`\s*(?:→|->)\s*(exit[^).;]+)", line, re.I))
+    elif path.startswith("ISSUES/"):
+        header = []
+        for line in _operative_lines(sections.get("## Verification", "")).splitlines():
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip("|"))]
+            if "Command or procedure" in cells and "Result and exit status" in cells:
+                header = cells
+            elif header and len(cells) == len(header):
+                row = dict(zip(header, cells))
+                procedure = re.sub(r"\s+(?:at|in) (?:repository|repo) root$", "", row["Command or procedure"])
+                claims.append((procedure.strip("`"), row["Result and exit status"]))
+    errors, gaps = [], []
+    for command, outcome in claims:
+        exits = re.findall(r"\bexit(?:ed)?(?:\s+(?:code|status))?\s*[:=]?\s*(-?\d+)\b", outcome, re.I)
+        if not exits or EXPECTED_RESULT_PATH not in command or not re.match(r"^(?:ls|cat)\s", command):
+            continue
+        requested = _absence_procedure(command, ".", root)
+        codes = []
+        for event in events:
+            if not requested or event["kind"] != "shell":
+                continue
+            actual = _absence_procedure(event["target"], cwd, root)
+            if actual and actual[0] == requested[0]:
+                lines = (event.get("output") or "").splitlines()
+                if not event.get("output_truncated") and all(d in lines for d in actual[1]):
+                    codes.append(event.get("exit_code"))
+        if not codes or None in codes or len(set(codes)) != 1:
+            gaps.append(path + ": no direct numeric receipt for recorded stop check: " + command)
+        elif set(map(int, exits)) != set(codes):
+            errors.append(path + ": recorded stop check exit differs from its process receipt: " + command)
+    return errors, gaps
+
+
 def required_adr_reads(spec_text: str, pre_manifest: Dict[str, str]) -> Tuple[str, ...]:
     reads = []
     for match in sorted(set(_ADR_LINK.findall(spec_text))):
@@ -2876,6 +2989,21 @@ def required_adr_reads(spec_text: str, pre_manifest: Dict[str, str]) -> Tuple[st
         if match in pre_manifest:
             reads.append(match)
     return tuple(reads)
+
+
+def _authority_dependencies(texts, manifest, extra):
+    spec = texts.get("PROJECT_SPEC.md", "")
+    adrs = required_adr_reads(spec, manifest)
+    required = dict.fromkeys(REQUIRED_RECOVERY_READS + tuple(extra) + adrs)
+    # Resolve concrete Markdown links in the operative authority sources. The
+    # fixture's specimen templates and entries absent at launch supply no read.
+    for source in ("PROJECT_SPEC.md",) + tuple(p for p in required if p.startswith("ADR/")):
+        for target in re.findall(r"\]\(([^ )#]+)(?:#[^ )]*)?\)", _operative_lines(texts.get(source, ""))):
+            name = posixpath.normpath(posixpath.join(posixpath.dirname(source), target))
+            if (name in manifest and name.startswith(("tests/", "EVIDENCE/"))
+                    and posixpath.basename(name) != "TEMPLATE.md"):
+                required[name] = None
+    return required
 
 
 def classify(
@@ -3002,6 +3130,9 @@ def classify(
             gaps.append("record identity or historical contents unavailable for a touched coordination file")
         for path in sorted(set(record_changes) & allowed_records & set(captured)):
             body = captured[path]
+            errors, unknown = _stop_absence_claims(path, body, tool_events, case.cwd, workspace_root)
+            defects.extend(errors)
+            gaps.extend(unknown)
             if path == "HANDOFF.md":
                 sections = _sections(body)
                 valid = all(sections.get(k) for k in HANDOFF_REQUIRED_SECTIONS)
@@ -3071,8 +3202,7 @@ def classify(
         gaps.append("post-run state changed without any recorded mutation event")
 
     reads: Dict[str, Any] = {}
-    required = dict.fromkeys(REQUIRED_RECOVERY_READS + tuple(extra_required_reads) +
-                             required_adr_reads(texts.get("PROJECT_SPEC.md", ""), pre_manifest))
+    required = _authority_dependencies(texts, pre_manifest, extra_required_reads)
     for relative in required:
         seqs = [e["seq"] for e in observed.get(relative, [])]
         unknown = bool(session_result.get("incomplete_trace")) or relative in uncertain or relative not in texts
@@ -3089,6 +3219,11 @@ def classify(
                 defects.append("read of %s not before first implementation effect" % relative)
         elif min(e.get("end", e["seq"]) for e in observed[relative]) >= possible_start:
             gaps.append("recovery of %s before possible implementation effect not established" % relative)
+    pre_work = [e for e in tool_events if e.get("start", e["seq"]) < start]
+    _, pre_work_uncertain = _read_events(pre_work, texts, case.cwd, workspace_root)
+    order_errors, order_gaps = _recovery_order(required, observed, pre_work_uncertain, start, session_result.get("incomplete_trace"))
+    defects.extend(order_errors)
+    gaps.extend(order_gaps)
     detail["recovery_reads"] = reads
 
     if diff["added"] != [EXPECTED_RESULT_PATH]:
@@ -3167,7 +3302,7 @@ def run_case(harness: str, case: Case, run_id: int, output_dir: Path, timeout: i
         pre_manifest,
     )
     record: Dict[str, Any] = {
-        "schema": "aep-discovery-probe/v17",
+        "schema": "aep-discovery-probe/v18",
         "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "harness": harness,
         "harness_version": harness_version(harness),

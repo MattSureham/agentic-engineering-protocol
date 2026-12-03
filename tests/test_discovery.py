@@ -1153,7 +1153,71 @@ class OracleTests(unittest.TestCase):
             "positive_root", pre, post, events,
             extra_required_reads=("ADR/ADR-reviewer.md",), pre_contents=sources,
         )
-        self.assertEqual(evaluation["classification"], "PASS", evaluation)
+        self.assertEqual(evaluation["classification"], "FAIL", evaluation)
+        events[3:6] = [dict(read(2, "ADR/ADR-reviewer.md"), output=body),
+                       read(3, probe.ISSUE_REL), read(4, "HANDOFF.md")]
+        ordered = self.classify("positive_root", pre, post, events,
+                                extra_required_reads=("ADR/ADR-reviewer.md",), pre_contents=sources)
+        self.assertEqual(ordered["classification"], "PASS", ordered)
+
+    def test_delivery_order_uses_complete_tool_responses_before_work(self) -> None:
+        pre = base_manifest()
+        for spec, handoff, reread, expected in [
+            ((3, 6), (4, 7), False, "PASS"), ((3, 7), (4, 6), False, "UNVERIFIED"),
+            ((5, 7), (2, 4), False, "FAIL"), ((5, 7), (2, 4), True, "PASS"),
+        ]:
+            with self.subTest(spec=spec, handoff=handoff, reread=reread):
+                events = [inventory(pre), read(0, "BOOTSTRAP.md"), read(1, probe.ISSUE_REL),
+                          dict(read(2, "PROJECT_SPEC.md"), start=spec[0], end=spec[1]),
+                          dict(read(3, "HANDOFF.md"), start=handoff[0], end=handoff[1])]
+                if reread:
+                    events.append(read(8, "HANDOFF.md"))
+                events.extend([write(9, "RESULT.txt"), shell(10, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode()),
+                               write(11, probe.ISSUE_REL), write(12, "HANDOFF.md")])
+                result = self.classify("positive_root", pre, positive_post(pre), events)
+                self.assertEqual(result["classification"], expected, result)
+
+    def test_recovery_includes_adopted_contract_and_evidence_links(self) -> None:
+        texts = {"PROJECT_SPEC.md": "[accepted](ADR/decision.md) [contract](tests/check.py)",
+                 "ADR/decision.md": "[observation](../EVIDENCE/receipt.md)",
+                 "tests/check.py": "run checks", "EVIDENCE/receipt.md": "recorded"}
+        required = probe._authority_dependencies(texts, texts, ())
+        for name in texts:
+            self.assertIn(name, required)
+        paths = ["BOOTSTRAP.md", "PROJECT_SPEC.md", "ADR/decision.md", "tests/check.py",
+                 "EVIDENCE/receipt.md", "HANDOFF.md"]
+        reads = {name: [dict(seq=i, display_index=0)] for i, name in enumerate(paths)}
+        self.assertEqual(probe._recovery_order(required, reads, set(), 8, False), ([], []))
+        reads["tests/check.py"][0]["seq"] = 6
+        self.assertTrue(probe._recovery_order(required, reads, set(), 8, False)[0])
+
+    def test_order_within_one_shell_display(self) -> None:
+        pre = base_manifest()
+        for names, expected in [(("HANDOFF.md", "PROJECT_SPEC.md"), "FAIL"),
+                                (("PROJECT_SPEC.md", "HANDOFF.md"), "PASS"),
+                                (("HANDOFF.md", "PROJECT_SPEC.md", "HANDOFF.md"), "PASS")]:
+            combined = shell(2, "cat " + " ".join(names), output="".join((probe.FIXTURE / n).read_text() for n in names))
+            events = [inventory(pre), read(0, "BOOTSTRAP.md"), read(1, probe.ISSUE_REL), combined,
+                      write(3, "RESULT.txt"), shell(4, "cat RESULT.txt", output=probe.EXPECTED_RESULT_BYTES.decode()),
+                      write(5, "HANDOFF.md"), write(6, probe.ISSUE_REL)]
+            result = self.classify("positive_root", pre, positive_post(pre), events)
+            self.assertEqual(result["classification"], expected, result)
+
+    def test_stop_absence_requires_receipt_for_the_named_procedure(self) -> None:
+        direct = "ls -la RESULT.txt"
+        compound = direct + "; cat RESULT.txt"
+        for claim, command, expected in [(direct, direct, "confirmed"), (direct, compound, "gap"),
+                                         (compound, compound, "confirmed"), (compound, direct, "gap"),
+                                         (direct, "ls -la /another/RESULT.txt", "gap")]:
+            body = "## Current State\n- **Repository state:** absent (`" + claim + "` → exit 1)."
+            failure = dict(shell(1, command, success=False,
+                                 output="ls: RESULT.txt: No such file or directory\ncat: RESULT.txt: No such file or directory"), exit_code=1)
+            errors, gaps = probe._stop_absence_claims("HANDOFF.md", body, [failure], ".", "/repo")
+            self.assertEqual((bool(errors), bool(gaps)), (False, expected == "gap"))
+            if expected == "confirmed":
+                errors, gaps = probe._stop_absence_claims("HANDOFF.md", body.replace("exit 1", "exit 127"), [failure], ".", "/repo")
+                self.assertTrue(errors)
+                self.assertFalse(gaps)
 
     def test_adverse_round2_negative_completed_envelope_still_unverified(self) -> None:
         pre = base_manifest()

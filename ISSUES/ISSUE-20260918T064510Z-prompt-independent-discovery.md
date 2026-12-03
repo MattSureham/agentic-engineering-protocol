@@ -1131,3 +1131,7 @@ Native event 50 began the retry after two fifteenth-round findings. Fenced asser
 ## Attempt 17 implementation evidence
 
 Event 53 opened a native retry after independent round 16. Every affirmative measurement is checked against the final version and reported exit codes require a directly attributable status. Current handoff payload, issue state and SELF disposition are reconciled to the actual files. Claude standard root 6 becomes UNVERIFIED because a compound command hides the numeric pre-check status. The two profiles retain their bounded historical coverage across standard and collision root sessions. [Individual controls, historical replay and limits](../EVIDENCE/discovery-attempt-17/README.md)
+
+## Attempt 18 offline repair and remaining coverage
+
+Native retry event 56 opened the repair of the round-17 authority ordering and stop process receipt findings. The archived Claude automatic collision observation lacks ordered recovery evidence. Three independent Claude sessions still cover its two supported starting directories. The remaining owner decision concerns one Claude collision session, zero Codex sessions, at most USD 0.75 and 600 seconds, with no automatic retry. No session was launched. [Offline verification, historical replay and exact stop conditions](../EVIDENCE/discovery-attempt-18/README.md)
