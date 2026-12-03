@@ -18,7 +18,7 @@ import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
 from validate_protocol import validate_repository
 
@@ -941,8 +941,8 @@ def _commit_paths(root: Path, commit: str) -> List[str]:
     merge content; ``-m`` diffs against each parent and the union is the
     complete touch set.
     """
-    output = _git(root, ["diff-tree", "--root", "-m", "--no-commit-id", "--name-only", "-r", commit]).stdout
-    return sorted(set(output.splitlines()))
+    output = _git(root, ["diff-tree", "--root", "-m", "--no-renames", "--no-commit-id", "--name-only", "-r", "-z", commit]).stdout
+    return sorted(set(output.split("\0")[:-1]))
 
 
 def _specs_overlap(first: str, second: str) -> bool:
@@ -1148,7 +1148,9 @@ def _verify_scope_consistent_prose(body: str, scope: Sequence[str], issue: str, 
     claimed = sorted(set(scope))
     for line in body.splitlines():
         for clause in CLAUSE_SPLIT_RE.split(line):
-            excluded = [name for name in claimed if name in clause]
+            excluded = [name for name in claimed if re.search(
+                r"(?<![\w./-])" + re.escape(name) + r"(?![\w/-]|\.[\w.-])", clause
+            )]
             if excluded and SCOPE_NEGATED_MENTION_RE.search(clause) is not None:
                 raise PipelineError(
                     "AEP-PIPE-SCOPE", issue,
@@ -1162,6 +1164,7 @@ def _verify_historical_record(
     review_class: str,
     block: Mapping[str, Any],
     kind: str,
+    qualified_conditions: Set[str],
 ) -> bool:
     """Check the facts together at one revision and report whether the block exists."""
     metadata_at = _metadata(text_at, issue)
@@ -1174,15 +1177,15 @@ def _verify_historical_record(
         if (begins or ends) and _decision_identity(_parse_authority_decision(text_at, issue)) != _decision_identity(block):
             raise PipelineError("AEP-PIPE-SCOPE", issue, "authority-decision fields changed since the anchor")
         _verify_decision_prose(text_at, issue, block, metadata_at)
-        if begins or metadata_at.get("Review") == "SELF":
-            _verify_unblock_condition(text_at, issue)
-        else:
-            # Legacy independent records can also describe a separately gated
-            # review in the remainder. Require a unique historical satisfied
-            # field before considering the independent round.
-            fields = list(UNBLOCK_FIELD_RE.finditer(_strip_fenced_blocks(text_at)))
-            if len(fields) != 1 or not UNBLOCK_SATISFIED_RE.match(fields[0].group("value").strip().strip("`")):
-                raise PipelineError("AEP-PIPE-SCOPE", issue, "missing satisfied historical unblock condition")
+        value = _unblock_value(text_at, issue)
+        try:
+            _verify_unblock_value(value, issue)
+        except PipelineError:
+            if begins or review_class != "INDEPENDENT" or not UNBLOCK_SATISFIED_RE.match(value):
+                raise
+            # A separate outstanding gate can appear in the same legacy
+            # field. Require a reviewed interpretation of this exact text.
+            qualified_conditions.add(value)
         return bool(begins)
     begins, ends = _structured_block_region(text_at, REVIEW_BLOCK_BEGIN, REVIEW_BLOCK_END)
     if (begins or ends) and _review_identity(_parse_review_round_block(text_at, issue)) != _review_identity(block):
@@ -1192,10 +1195,17 @@ def _verify_historical_record(
 
 
 def _verify_record_history(root: Path, issue: str, anchor: str, tip: str,
-                           block: Mapping[str, Any], kind: str, review_class: str) -> None:
+                           block: Mapping[str, Any], kind: str, review_class: str) -> Set[str]:
     """Check each distinct record and forbid erasing a native record on any edge."""
+    heading = ("Owner decision recorded " + block["decided_utc"] if kind == "decision"
+               else block["round_utc"] + " — " + block["reviewer"])
+    parents = _git(root, ["show", "-s", "--format=%P", anchor]).stdout.split()
+    if parents and _git(root, ["log", "--full-history", "-m", "-1", "--format=%H",
+                               "-S" + heading, *parents, "--", issue]).stdout.strip():
+        raise PipelineError("AEP-PIPE-SCOPE", issue, "anchor skips an earlier version of this dated record")
     revisions = _git(root, ["rev-list", "--reverse", "--topo-order", "--ancestry-path",
                             anchor + ".." + tip]).stdout.splitlines()
+    qualified_conditions: Set[str] = set()
     native = {}
     checked = {}
     for revision in [anchor] + revisions:
@@ -1205,12 +1215,14 @@ def _verify_record_history(root: Path, issue: str, anchor: str, tip: str,
         oid = blob.stdout.strip()
         if oid not in checked:
             snapshot = _git(root, ["cat-file", "blob", oid]).stdout
-            checked[oid] = _verify_historical_record(snapshot, issue, review_class, block, kind)
+            checked[oid] = _verify_historical_record(snapshot, issue, review_class, block, kind, qualified_conditions)
         native[revision] = checked[oid]
         if revision != anchor and not native[revision]:
             parents = _git(root, ["show", "-s", "--format=%P", revision]).stdout.split()
             if any(native.get(parent) for parent in parents):
                 raise PipelineError("AEP-PIPE-SCOPE", issue, "native record disappeared during registered history")
+
+    return qualified_conditions
 
 
 def _verify_decision_prose(
@@ -1252,7 +1264,7 @@ def _verify_decision_prose(
     _verify_scope_consistent_prose(body, decision["scope"], issue, "recorded owner decision")
 
 
-def _verify_unblock_condition(text: str, issue: str) -> None:
+def _unblock_value(text: str, issue: str) -> str:
     """Exactly one unblock record, recording satisfaction without contradiction."""
     stripped = _strip_fenced_blocks(text)
     matches = list(UNBLOCK_FIELD_RE.finditer(stripped))
@@ -1264,6 +1276,10 @@ def _verify_unblock_condition(text: str, issue: str) -> None:
     value = matches[0].group("value").strip()
     if len(value) > 1 and value.startswith("`") and value.endswith("`"):
         value = value[1:-1].strip()
+    return value
+
+
+def _verify_unblock_value(value: str, issue: str) -> None:
     if UNBLOCK_SATISFIED_RE.match(value) is None:
         raise PipelineError(
             "AEP-PIPE-SCOPE", issue,
@@ -1301,6 +1317,102 @@ def _verify_review_prose(text: str, issue: str, block: Mapping[str, Any], histor
         )
     _verify_scope_consistent_prose(body, block["scope"], issue, "recorded review round")
     return review
+
+
+def _git_effects(root: Path, substantive: Mapping[str, Sequence[str]]) -> Set[Tuple[str, ...]]:
+    """Derive each changed file on each parent edge, including mode-only changes."""
+    effects = set()
+    for commit in sorted({c for touches in substantive.values() for c in touches}):
+        parents = _git(root, ["show", "-s", "--format=%P", commit]).stdout.split()
+        if not parents:
+            raise PipelineError("AEP-PIPE-SCOPE", commit, "substantive change lacks an attributable parent")
+        for parent in parents:
+            raw = _git(root, ["diff-tree", "--raw", "--no-abbrev", "--no-renames", "-r", "-z",
+                              parent, commit]).stdout.split("\0")[:-1]
+            for metadata, name in zip(raw[::2], raw[1::2]):
+                if name in substantive:
+                    old_mode, new_mode, old_blob, new_blob, change = metadata[1:].split()
+                    effects.add((parent, commit, name, old_blob, new_blob, old_mode, new_mode, change))
+    return effects
+
+
+def _verify_change_attribution(root: Path, issue: str, implementor: Optional[str],
+                               decision: Mapping[str, Any], decision_anchor: str,
+                               review: Mapping[str, Any], review_anchor: str,
+                               substantive: Mapping[str, Sequence[str]], qualified_conditions: Set[str]) -> None:
+    path = "EVIDENCE/" + Path(issue).stem + "-attribution.json"
+    if not (root / path).exists():
+        raise PipelineError("AEP-PIPE-SCOPE", issue, "missing independent change attribution " + path)
+    committed = _git(root, ["show", "HEAD:" + path], check=False)
+    text = _read_text(_resolve_owned_path(root, path), path)
+    if committed.returncode or committed.stdout != text:
+        raise PipelineError("AEP-PIPE-SCOPE", path, "attribution must match the committed evidence")
+    proof = _json_load(text, path)
+    bindings = dict(schema="aep-change-attribution/v1", issue=issue,
+                    decision_id=decision["decision_id"], decision_anchor=decision_anchor,
+                    round_id=review["round_id"], review_anchor=review_anchor, target=review["target"])
+    optional = {"conditions"} if isinstance(proof, dict) and "conditions" in proof else set()
+    _require_keys(proof, set(bindings) | optional | {"source", "reviewer", "contributors", "recorded_utc",
+                                          "basis", "effects"}, path, "change attribution")
+    if any(proof[key] != value for key, value in bindings.items()):
+        raise PipelineError("AEP-PIPE-SCOPE", path, "attribution does not bind this decision and accepted round")
+    source = _optional_revision(proof["source"], path, "source")
+    head = _head(root)
+    if not source or not _is_ancestor(root, review_anchor, source) or not _is_ancestor(root, source, head):
+        raise PipelineError("AEP-PIPE-SCOPE", path, "inspected source must cover the accepted round and belong to HEAD")
+    # Refuse an unexamined issue edit, including a temporary withdrawal later
+    # reverted. The source commit already identifies every ancestor and blob.
+    original = _git(root, ["rev-parse", "--verify", source + ":" + issue]).stdout.strip()
+    if _git(root, ["cat-file", "blob", original]).stdout != _read_text(_resolve_owned_path(root, issue), issue):
+        raise PipelineError("AEP-PIPE-SCOPE", path, "current authority record differs from the inspected source")
+    for revision in _git(root, ["rev-list", "--ancestry-path", source + ".." + head]).stdout.splitlines():
+        current = _git(root, ["rev-parse", "--verify", revision + ":" + issue], check=False)
+        if current.returncode or current.stdout.strip() != original:
+            raise PipelineError("AEP-PIPE-SCOPE", path, "issue changed since independent attribution")
+    reviewer = _require_string(proof["reviewer"], path, "reviewer")
+    contributors = _require_string_list(proof["contributors"], path, "contributors", allow_empty=False)
+    if (not all(ACTOR_RE.fullmatch(label) for label in contributors + [reviewer])
+            or reviewer in contributors or reviewer == implementor or review["reviewer"] in contributors):
+        raise PipelineError("AEP-PIPE-SCOPE", path, "attribution lacks independent participants")
+    _require_real_utc(proof["recorded_utc"], path, "recorded_utc")
+    recorded = dt.datetime.strptime(proof["recorded_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    source_time = int(_git(root, ["show", "-s", "--format=%ct", source]).stdout)
+    if (proof["recorded_utc"] < max(review["round_utc"], decision["decided_utc"])
+            or recorded.timestamp() < source_time):
+        raise PipelineError("AEP-PIPE-SCOPE", path, "attribution predates its historical sources")
+    proof_commit = _git(root, ["log", "-1", "--format=%ct", "HEAD", "--", path]).stdout.strip()
+    if not proof_commit or recorded.timestamp() > int(proof_commit):
+        raise PipelineError("AEP-PIPE-SCOPE", path, "attribution time is later than the committed record")
+    _require_string(proof["basis"], path, "positive historical basis")
+    conditions = proof.get("conditions", [])
+    if not isinstance(conditions, list):
+        raise PipelineError("AEP-PIPE-SCHEMA", path, "conditions must be an array", 2)
+    assessed = set()
+    for condition in conditions:
+        _require_keys(condition, {"value", "owner_condition", "separate_condition", "basis"}, path, "legacy condition")
+        owner = _require_string(condition["owner_condition"], path, "satisfied owner condition")
+        separate = _require_string(condition["separate_condition"], path, "separate gate")
+        _require_string(condition["basis"], path, "historical condition basis")
+        value = owner + " " + separate
+        if not owner.endswith(".") or value != condition["value"] or value in assessed:
+            raise PipelineError("AEP-PIPE-SCOPE", path, "invalid or duplicate historical condition projection")
+        _verify_unblock_value(owner, path)
+        assessed.add(value)
+    if assessed != qualified_conditions:
+        raise PipelineError("AEP-PIPE-SCOPE", path, "legacy condition lacks an exact independent assessment")
+    keys = ("parent", "commit", "path", "old_blob", "new_blob", "old_mode", "new_mode", "change")
+    if not isinstance(proof["effects"], list) or not proof["effects"]:
+        raise PipelineError("AEP-PIPE-SCOPE", path, "expected nonempty parent-relative effects")
+    actual = set()
+    for row in proof["effects"]:
+        _require_keys(row, set(keys) | {"basis"}, path, "attributed effect")
+        _require_string(row["basis"], path, "effect attribution basis")
+        effect = tuple(_require_string(row[k], path, k) for k in keys)
+        if effect in actual:
+            raise PipelineError("AEP-PIPE-SCOPE", path, "duplicate attributed effect")
+        actual.add(effect)
+    if actual != _git_effects(root, substantive):
+        raise PipelineError("AEP-PIPE-SCOPE", path, "attribution does not cover exactly the Git parent-relative changes")
 
 
 def _verify_intervening_entry(
@@ -1369,9 +1481,9 @@ def _verify_intervening_entry(
             "AEP-PIPE-SCOPE", issue,
             "the owner decision's anchor commit is not an ancestor of the registered range tip",
         )
-    _verify_record_history(context.root, issue, decision_anchor, target, decision, "decision", review_class)
+    qualified_conditions = _verify_record_history(context.root, issue, decision_anchor, target, decision, "decision", review_class)
     _verify_decision_prose(text, issue, decision, metadata)
-    _verify_unblock_condition(text, issue)
+    _verify_unblock_value(_unblock_value(text, issue), issue)
 
     if review_class == "INDEPENDENT":
         if not declared:
@@ -1462,6 +1574,8 @@ def _verify_intervening_entry(
                         commit[:12], decision_anchor[:12]
                     ),
                 )
+        _verify_change_attribution(context.root, issue, implementor, decision, decision_anchor,
+                                   review_block, review_anchor, substantive, qualified_conditions)
         excludable = declared + [issue]
     else:
         if declared:
@@ -1511,7 +1625,7 @@ def _verify_target_scope(context: Context, milestone: Milestone, state: Mapping[
                         ", ".join(sorted("{} ~ {}".format(left, right) for left, right in overlapping))
                     ),
                 )
-    names = _git(context.root, ["diff", "--name-only", "{}..{}".format(base, target)]).stdout.splitlines()
+    names = _git(context.root, ["diff", "--no-renames", "--name-only", "-z", "{}..{}".format(base, target)]).stdout.split("\0")[:-1]
     outside = sorted(name for name in names if not _path_allowed(name, milestone.raw["allowed_paths"]))
     exclusions: List[Dict[str, Any]] = []
     if outside:

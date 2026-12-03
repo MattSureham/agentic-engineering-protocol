@@ -1,0 +1,70 @@
+{
+  "schema": "aep-change-attribution/v1",
+  "issue": "ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md",
+  "source": "7a894a102e39bcf488936ab7bbedbbbc60cbaac3",
+  "decision_id": "DECISION-20260923T013206Z-blocked-exit-approval",
+  "decision_anchor": "47a0cb40684ad8edc1d574eba28ded610ea2ba93",
+  "round_id": "ROUND-20260924T011904Z-blocked-exit-review-1",
+  "review_anchor": "79063cb2201517567c3a8fe9702fd59ca41e9e5d",
+  "target": "9e8f6b285b8e9f47022c7c3fb4ba67d5341601b3",
+  "reviewer": "agent:Codex-independent-scope-history",
+  "contributors": [
+    "agent:ClaudeCode-discovery-fix-3"
+  ],
+  "recorded_utc": "2026-12-03T02:05:51Z",
+  "basis": "At 610c672 A was a proposal awaiting a decision. At 47a0cb4 human:MattSureham approved the single blocked-state resume and its limits. The decision section identifies each of the four substantive changes, and the satisfaction field records that the owner approved them. Its separate outstanding requirement was independent review. The four parent edges in the registered range are linear. Only 610c672 to 47a0cb4 changed the four substantive files. Commit 9e8f6b2 recorded the actual resume and preserved their blobs. At 79063cb agent:ClaudeCode-blocked-exit-review-20260924 recorded full-diff inspection of the amendment and resume, APPROVED with zero open material findings on 9e8f6b2. The original evidence identifies agent:ClaudeCode-discovery-fix-3 as implementor. The final issue edit at d9bd6d8 appended the machine projections and updated their provenance. Inspection of A through the source revision found no intervening revocation or replacement of the decision or round. I independently compared the original owner and reviewer records with Git parent diffs and had no implementation role in these historical edits. Contributor identities are repository participant labels.",
+  "effects": [
+    {
+      "parent": "610c672082a44e591a13822ffc12a9aa58babadb",
+      "commit": "47a0cb40684ad8edc1d574eba28ded610ea2ba93",
+      "path": "ADR/ADR-20260814T015817Z-authorized-milestone-pipeline.md",
+      "old_blob": "87ea0b8f031597127bd858d7cd081ffa267cc53a",
+      "new_blob": "13d07abfad3854db3864778dbdf5a0895eabdba4",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "basis": "Decision 5 specifies the single blocked-to-in-progress edge, its original-blocker and owner-decision gates, the interrupted attempt, separate execution authority and the quota rule. The appended history row attributes those terms to the owner. Both hunks implement the decision recorded in the same commit. Round 1 checked edge fidelity and exit semantics on the unchanged result."
+    },
+    {
+      "parent": "610c672082a44e591a13822ffc12a9aa58babadb",
+      "commit": "47a0cb40684ad8edc1d574eba28ded610ea2ba93",
+      "path": "PROJECT_SPEC.md",
+      "old_blob": "bdd68a23fcb86d3b6922e1cc31a8c069f9495637",
+      "new_blob": "a4d48e379db7507db843f58670cffbf911de14fa",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "basis": "PIPELINE-003 points to the blocked-state exit. PIPELINE-009 states the authorized single edge, durable decision, attempt preservation, separate execution gates and quota boundary. The change record attributes these terms to the owner. Round 1 examined this specification and recorded its terminal-state wording observation O1 while approving the amendment."
+    },
+    {
+      "parent": "610c672082a44e591a13822ffc12a9aa58babadb",
+      "commit": "47a0cb40684ad8edc1d574eba28ded610ea2ba93",
+      "path": "scripts/run_pipeline.py",
+      "old_blob": "71a28be1bcd8f4068627384bb77623b800da4ac0",
+      "new_blob": "2f32edc69ef2a4fe938fdcfb32933f04d9883a93",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "basis": "The added transition, entry-blocker lookup, resolved-human-blocker check, CLI handling and resolved-blocker field reset implement the single approved resume. The resume branch preserves the existing attempt and cites its linked decision in the event. Round 1 inspected these functions and the actual resume and recorded the limits of the machine checks in O2 and O3."
+    },
+    {
+      "parent": "610c672082a44e591a13822ffc12a9aa58babadb",
+      "commit": "47a0cb40684ad8edc1d574eba28ded610ea2ba93",
+      "path": "tests/test_run_pipeline.py",
+      "old_blob": "677adc622723fee458f3be4d9008c75970b7a8f3",
+      "new_blob": "b5dfda9394508771e8b2e0634d9a89df93fbf25d",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "basis": "The two fixture helpers and four added tests exercise the approved resume and its bounds: recorded owner decision, preserved attempt and implementor, cleared blocker fields, original blocker identity, clean worktree, restricted flag use and refusal of other exit targets. Round 1 inspected all four tests and recorded a passing 167-test suite at the reviewed target."
+    }
+  ],
+  "conditions": [
+    {
+      "value": "SATISFIED — the owner recorded approval of the proposed amendment with bounded scope, and the amendment is implemented in `run_pipeline.py`, PROJECT_SPEC PIPELINE-003/PIPELINE-009, and ADR-20260814T015817Z decision 5 with deterministic test coverage. Independent review of the amendment remains outstanding and is tracked by this issue's Review field.",
+      "owner_condition": "SATISFIED — the owner recorded approval of the proposed amendment with bounded scope, and the amendment is implemented in `run_pipeline.py`, PROJECT_SPEC PIPELINE-003/PIPELINE-009, and ADR-20260814T015817Z decision 5 with deterministic test coverage.",
+      "separate_condition": "Independent review of the amendment remains outstanding and is tracked by this issue's Review field.",
+      "basis": "In 47a0cb4 the decision section records human:MattSureham's approval of the bounded amendment, the implementation section names all four changed files, and the activity row moves the owner blocker from BLOCKED to OPEN. The second sentence assigns the outstanding action to the issue's INDEPENDENT review field. Commit 79063cb preserves the first sentence verbatim and records agent:ClaudeCode-blocked-exit-review-20260924 approving the reviewed target 9e8f6b2 with zero open material findings. The owner approval and the later peer review have different deciding participants, actions and completion records."
+    }
+  ]
+}

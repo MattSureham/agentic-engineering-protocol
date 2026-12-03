@@ -434,6 +434,44 @@ human:fixture-owner approved this separate authority record.
         text = text.replace("\n## Blocker", "\n" + round_text + "## Blocker", 1)
         issue_path.write_text(text, encoding="utf-8")
 
+    def record_fixture_attribution(self, base: str, tip: str, paths: Sequence[str]) -> Path:
+        """Model a positive test review only for the explicitly listed fixture bytes."""
+        text = (self.root / INTERVENING_ISSUE).read_text()
+        decision = pipeline._parse_authority_decision(text, INTERVENING_ISSUE)
+        review = pipeline._parse_review_round_block(text, INTERVENING_ISSUE)
+        effects = []
+        for commit in self.git("rev-list", base + ".." + tip).splitlines():
+            for parent in self.git("show", "-s", "--format=%P", commit).split():
+                for path in paths:
+                    before = self.git("ls-tree", parent, "--", path)
+                    after = self.git("ls-tree", commit, "--", path)
+                    if before == after:
+                        continue
+                    old_mode, _, old_blob = before.split()[:3] if before else ("000000", "", "0" * 40)
+                    new_mode, _, new_blob = after.split()[:3] if after else ("000000", "", "0" * 40)
+                    for blob in (old_blob, new_blob):
+                        if blob != "0" * 40:
+                            content = self.git("cat-file", "blob", blob)
+                            assert content in {"separately authorized", "substantive bytes for OTHER/amendment.md"}, content
+                    effects.append(dict(parent=parent, commit=commit, path=path, old_blob=old_blob,
+                                        new_blob=new_blob, old_mode=old_mode, new_mode=new_mode,
+                                        change="A" if not before else "D" if not after else "M",
+                                        basis="Fixture reviewer checked the exact authorized text and filename."))
+        def anchor(block, identity):
+            return block["recorded_commit"] or self.git(
+                "log", "--reverse", "--format=%H", "-S" + block[identity], "--", INTERVENING_ISSUE
+            ).splitlines()[0]
+        proof = dict(schema="aep-change-attribution/v1", issue=INTERVENING_ISSUE, source=tip,
+                     decision_id=decision["decision_id"], decision_anchor=anchor(decision, "decision_id"),
+                     round_id=review["round_id"], review_anchor=anchor(review, "round_id"),
+                     target=review["target"], reviewer="agent:fixture-attribution-reviewer",
+                     contributors=["agent:fixture-amendment-implementer"],
+                     recorded_utc=pipeline.dt.datetime.now(pipeline.dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                     basis="Synthetic control: separate fixture participants approved this exact change.", effects=effects)
+        destination = self.root / "EVIDENCE" / (Path(INTERVENING_ISSUE).stem + "-attribution.json")
+        destination.write_text(json.dumps(proof))
+        return destination
+
     def add_registry(self, entries: Any, index: int = 0, schema: str = pipeline.INTERVENING_SCHEMA) -> None:
         block = {"schema": schema, "entries": entries}
         path = self.issue_path(index)
@@ -668,6 +706,7 @@ class AuthorizedMilestonePipelineTests(unittest.TestCase):
 
     def test_intervening_authority_excludes_verified_independent_range(self) -> None:
         fixture, base, reviewed, tip = self.intervening_fixture()
+        fixture.record_fixture_attribution(base, tip, ["OTHER/amendment.md"])
         fixture.add_registry([self.registry_entry(base, tip)])
         target = fixture.make_target()
         result = fixture.submit(target)
@@ -1013,6 +1052,7 @@ class AuthorizedMilestonePipelineTests(unittest.TestCase):
         fixture.git("switch", "main")
         fixture.git("merge", "--no-ff", "-m", "merge record-only side branch", "record-side")
         merge_tip = fixture.git("rev-parse", "HEAD")
+        fixture.record_fixture_attribution(base, merge_tip, ["OTHER/amendment.md"])
         fixture.add_registry([self.registry_entry(base, merge_tip)])
         target = fixture.make_target()
         result = fixture.submit(target)
@@ -1047,6 +1087,7 @@ class AuthorizedMilestonePipelineTests(unittest.TestCase):
         merged = fixture.commit("resolve merge to reviewed bytes")
         simplified = fixture.git("rev-list", "{}..{}".format(base, merged), "--", "OTHER/amendment.md").splitlines()
         self.assertNotIn(unauthorized, simplified)
+        fixture.record_fixture_attribution(base, tip, ["OTHER/amendment.md"])
         fixture.add_registry([self.registry_entry(base, tip)])
         target = fixture.make_target()
         before = fixture.issue_path().read_bytes()
@@ -1242,6 +1283,7 @@ class AuthorizedMilestonePipelineTests(unittest.TestCase):
     def test_intervening_octopus_record_only_merge_is_accepted(self) -> None:
         fixture, base = self.octopus_fixture()
         merge_tip = fixture.commit("record-only octopus merge")
+        fixture.record_fixture_attribution(base, merge_tip, ["OTHER/amendment.md"])
         fixture.add_registry([self.registry_entry(base, merge_tip)])
         target = fixture.make_target()
         result = fixture.submit(target)
@@ -1450,6 +1492,7 @@ class AuthorizedMilestonePipelineTests(unittest.TestCase):
         for name, build in (("merge_introduction_positive", merged_introduction), ("rename_positive", authorized_rename)):
             with self.subTest(case=name):
                 fixture, base, tip, paths = build()
+                fixture.record_fixture_attribution(base, tip, paths)
                 fixture.add_registry([self.registry_entry(base, tip, paths=paths)])
                 target = fixture.make_target()
                 result = fixture.submit(target)
@@ -1879,6 +1922,9 @@ class AuthorizedMilestonePipelineTests(unittest.TestCase):
             if legacy:
                 text = remove_block(text, "decision")
             issue.write_text(text, encoding="utf-8")
+            if case == "legacy_positive":
+                text = text.replace(body, "human:fixture-owner approved the fixture text in OTHER/amendment.md.")
+                issue.write_text(text)
             anchor = outside_anchor or fixture.commit("separate owner record before substantive work")
             if not own:
                 for name in paths:
@@ -1888,6 +1934,9 @@ class AuthorizedMilestonePipelineTests(unittest.TestCase):
                 reviewed = fixture.commit("substantive change after claimed authority")
                 fixture.add_intervening_review(reviewed, scope=paths)
                 text = issue.read_text(encoding="utf-8")
+                if case == "legacy_positive":
+                    text = text.replace("- **Reviewed immutable state:**",
+                                        "- **Scope:** Fixture text in OTHER/amendment.md.\n- **Reviewed immutable state:**")
                 if case in {"legacy_scope_widening", "legacy_review_scope_widening"}:
                     text = text.replace(
                         "- **Reviewed immutable state:**",
@@ -1982,6 +2031,8 @@ class AuthorizedMilestonePipelineTests(unittest.TestCase):
         for case, (code, token) in expectations.items():
             with self.subTest(case=case):
                 fixture, base, tip, paths = run_case(case)
+                if code == 0 and paths:
+                    fixture.record_fixture_attribution(base, tip, paths)
                 fixture.add_registry([self.registry_entry(base, tip, paths=paths)])
                 target = fixture.make_target()
                 before = fixture.issue_path().read_bytes()
