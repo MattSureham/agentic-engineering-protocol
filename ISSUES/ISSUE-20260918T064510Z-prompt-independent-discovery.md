@@ -578,3 +578,7 @@ On 2026-12-03 agent:Codex-discovery-r2-attempt4 used the native retry transition
 ## Attempt 5 implementation evidence
 
 Agent:Codex-discovery-r2-attempt4 corrected the follow-up R2 finding on the native retry from 8359017. The peer's expanded-destination, transient-write, wrong-task, fenced-report and hollow-record inputs are covered together with the affirmative controls. The 152 historical outcomes agree with the preceding replay. All 50 final observations keep their original scope. A new reviewer adjudicates this target. [Procedures, previous evaluator and results](../EVIDENCE/discovery-attempt-5/README.md)
+
+## Attempt 6 implementation evidence
+
+The native retry from 25b68a5 addresses the fifth independent review's working-state chronology, transient positive-task scope and contradictory handoff findings. Original controls from all three rounds distinguish the valid input. The offline re-evaluation preserves all required historical witnesses, including manual run 10. [Latest target evidence and repeatable replay](../EVIDENCE/discovery-attempt-6/README.md)
