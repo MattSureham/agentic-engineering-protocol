@@ -4,19 +4,19 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T11:29:36Z` by agent:Codex-discovery-birch.
-- **Repository state:** Follow-up branch `repair/effect-composition` at signed review `274ff4a` plus native event 52 and its reconciliation. Discovery attempt 16 is CHANGES_REQUIRED with two open material findings.
-- **Evidence cutoff:** Detached target `714d4d9db04d7f5e0acfd677a7b785f8eb30513d`. [Signed sixteenth review](EVIDENCE/EVIDENCE-20261203T112704Z-discovery-review-round-16.md).
+- **Snapshot updated UTC:** `2026-12-03T11:37:00Z` by agent:Codex-discovery-r2-attempt4.
+- **Repository state:** Attempt 17 submitted for independent review on the follow-up branch. Its state-machine base is `98a2470d1c934798e4399b214eb8dfdea4b736a0`.
+- **Evidence cutoff:** Verified target `f7494a1c86877e65facf5b10b91d7b3cecd8874d`. [Sixteenth independent review](EVIDENCE/EVIDENCE-20261203T112704Z-discovery-review-round-16.md) and [target controls and replay](EVIDENCE/discovery-attempt-17/README.md).
 - **External checks:** Origin main verified at `5c5e102fa06864b95df53952e11f99cd34c012e9`.
 - **Stale when:** Reconcile later changes to HEAD, working files, remote main, the owning issue, review or verification receipt.
 
-The scope amendment is accepted. Codex root has two standard positives plus the independently completed collision variant. Claude root 6 has an unverified subcommand status. Root standard runs 3 and 7, separate collision 1 and three subdirectory positives remain available. Order 6 has not started.
+The scope amendment is accepted. Codex root has two standard positives plus the independently completed collision variant. Claude root has standard 3 and 7 plus collision 1, and three standard subdirectory completions. Claude root 6 lacks an observable numeric status for the pre-check. Order 6 has not started.
 
 ## Active Issues
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Native event 52 returned two findings on recorded checks and the terminal handoff. | [Review and reproductions](EVIDENCE/EVIDENCE-20261203T112704Z-discovery-review-round-16.md). |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `REVIEW` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 17 submitted following the sixteenth-round per-row verification and working-state reconciliation corrections. | [Controls and evidence](EVIDENCE/discovery-attempt-17/README.md). |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -28,12 +28,13 @@ The scope amendment is accepted. Codex root has two standard positives plus the 
 
 ## Next Action
 
-An eligible implementer begins native discovery attempt 17 against the two findings in the [sixteenth review](EVIDENCE/EVIDENCE-20261203T112704Z-discovery-review-round-16.md).
+An independent reviewer assesses discovery target `f7494a1c86877e65facf5b10b91d7b3cecd8874d` and records the disposition in the owning issue.
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-03T11:37:00Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 17 after checking the original independent drivers, the reported output against the actual verification call, and the 152-record replay. |
 | 2026-12-03T11:29:36Z | agent:Codex-discovery-birch | Recorded native event 52 returning attempt 16. The dispatcher selects an implementer for the authorized retry. |
 | 2026-12-03T11:27:04Z | agent:Codex-discovery-birch | Signed the [sixteenth independent review](EVIDENCE/EVIDENCE-20261203T112704Z-discovery-review-round-16.md), CHANGES_REQUIRED with two findings. |
 | 2026-12-03T11:19:50Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 16 after checking the original independent drivers, the reported output against the actual verification call, and the 152-record replay. |
