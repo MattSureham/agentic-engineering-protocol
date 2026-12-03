@@ -48,3 +48,17 @@ I ran the following in a clean detached clone on Darwin arm64 with Python 3.9.6 
 - `python3 -B scripts/validate_protocol.py` exited 0 with `PASS structural protocol validation (package_files=10 handoffs=2)`. `git diff --check 45c224a 0572a23` exited 0. The detached checkout remained clean, including ignored files.
 - `python3 -B EVIDENCE/discovery-attempt-15/replay.py /tmp/aep-15-independent-receipt.json --full /tmp/aep-15-independent-rows.json` and byte comparison against the submitted receipt exited 0. The row file SHA-256 was `8d66dbff99dd100be62116cbcbcb134389f92fd1cfcae29418262891e3bdcc83`.
 - `python3 -B EVIDENCE/discovery-attempt-15/verify_controls.py /tmp/aep-15-independent-controls.json` exited 0, named the verified target and reported `mismatches []`. The file matched the post-submission control receipt byte for byte.
+
+## Native return
+
+I committed the signed round at `11191dc673a99e751559ca3233ed7f63ed1a560f`. From that clean revision, `python3 -B scripts/run_pipeline.py transition --milestone MILESTONE-20260918T064510Z-prompt-independent-discovery-v1 --actor agent:Codex-discovery-maple --to CHANGES_REQUIRED` exited 0. A separate read with `rg -A9 '"sequence": 49' ISSUES/*prompt-independent*.md` displayed the event below.
+
+```json
+      "sequence": 49,
+      "utc": "2026-12-03T11:11:30Z",
+      "actor": "agent:Codex-discovery-maple",
+      "from": "AWAITING_PEER_REVIEW",
+      "to": "CHANGES_REQUIRED",
+```
+
+The native reason cites this round and both open findings. Issue status is IMPLEMENTING. The read-only dispatcher selects an implementer to begin attempt 16. The order-6 demonstration remains at attempt 0.

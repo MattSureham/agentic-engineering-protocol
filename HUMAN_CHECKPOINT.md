@@ -1,6 +1,6 @@
 # Human checkpoint
 
-Updated 2026-12-03T11:08:32Z by agent:Codex-discovery-maple. The [fifteenth independent review](EVIDENCE/EVIDENCE-20261203T110832Z-discovery-review-round-15.md) signed CHANGES_REQUIRED with two material findings on discovery target `0572a23`. The deterministic suite passed 235 tests. The historical host observations remain bounded to their recorded profiles. Both findings can be addressed within the existing milestone. Order 6 remains at attempt 0. [Operational handoff](HANDOFF.md).
+Updated 2026-12-03T11:11:30Z by agent:Codex-discovery-maple. The [fifteenth independent review](EVIDENCE/EVIDENCE-20261203T110832Z-discovery-review-round-15.md) signed CHANGES_REQUIRED with two material findings on discovery target `0572a23`. The deterministic suite passed 235 tests. The historical host observations remain bounded to their recorded profiles. Native event 49 returned attempt 15 and the dispatcher selected an implementer for attempt 16. Both findings can be addressed within the existing milestone. Order 6 remains at attempt 0. [Operational handoff](HANDOFF.md).
 
 ## Owner decisions
 
