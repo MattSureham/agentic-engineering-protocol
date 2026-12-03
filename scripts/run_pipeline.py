@@ -93,7 +93,7 @@ DISPOSITIONS = {"APPROVED", "CHANGES_REQUIRED", "BLOCKED"}
 FULL_REVISION_RE = re.compile(r"^[0-9a-f]{40}$")
 UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 ACTOR_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9:._/@+-]{0,127}$")
-METADATA_RE = re.compile(r"^- \*\*(?P<key>[^*]+):\*\*\s+`?(?P<value>[^`\n]+)`?\s*$", re.MULTILINE)
+METADATA_RE = re.compile(r"^- \*\*(?P<key>[^*]+):\*\*[ \t]+(?P<value>[^\n]+?)[ \t]*$", re.MULTILINE)
 REVIEW_HEADING_RE = re.compile(r"^### (?P<utc>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z) — (?P<reviewer>\S.*?)\s*$", re.MULTILINE)
 # Referenced by the frozen reviewer harnesses under EVIDENCE/scope-attribution-review-round-*/;
 # this module's own checks use DECISION_HEADING_RE/DECISION_HEADING_ANY_RE instead.
@@ -294,7 +294,9 @@ def _metadata(text: str, path: str) -> Dict[str, str]:
         key = match.group("key")
         if key in result:
             raise PipelineError("AEP-PIPE-SCHEMA", path, "duplicate metadata field {!r}".format(key), 2)
-        result[key] = match.group("value").strip()
+        value = match.group("value").strip()
+        quoted = re.fullmatch(r"`([^`]+)`", value)
+        result[key] = quoted.group(1) if quoted else value
     return result
 
 
@@ -1222,15 +1224,19 @@ def _canonical_self_record(text: str, issue: str, decision: Mapping[str, Any]) -
     return declaration in lines and len(lines) == len(set(lines)) and set(lines) <= permitted
 
 
+def _require_original_heading(root: Path, issue: str, anchor: str, heading: str) -> None:
+    parents = _git(root, ["show", "-s", "--format=%P", anchor]).stdout.split()
+    if parents and _git(root, ["log", "--full-history", "-m", "-1", "--format=%H",
+                               "-S" + heading, *parents, "--", issue]).stdout.strip():
+        raise PipelineError("AEP-PIPE-SCOPE", issue, "anchor skips an earlier version of this dated record")
+
+
 def _verify_record_history(root: Path, issue: str, anchor: str, tip: str,
                            block: Mapping[str, Any], kind: str, review_class: str) -> Tuple[Set[str], bool]:
     """Check each distinct record and forbid erasing a native record on any edge."""
     heading = ("Owner decision recorded " + block["decided_utc"] if kind == "decision"
                else block["round_utc"] + " — " + block["reviewer"])
-    parents = _git(root, ["show", "-s", "--format=%P", anchor]).stdout.split()
-    if parents and _git(root, ["log", "--full-history", "-m", "-1", "--format=%H",
-                               "-S" + heading, *parents, "--", issue]).stdout.strip():
-        raise PipelineError("AEP-PIPE-SCOPE", issue, "anchor skips an earlier version of this dated record")
+    _require_original_heading(root, issue, anchor, heading)
     # A canonical SELF can advance without an independent history assessment.
     # For an accepted round, earlier forks may still carry an unrelated prior
     # round. The independent assessor binds those versions at its source.
@@ -1538,15 +1544,15 @@ def _verify_requirement_effects(root: Path, entry: Mapping[str, Any], target: st
     _verify_inspected_history(root, "PROJECT_SPEC.md", source, target, path)
     issue_at_anchor = _git(root, ["show", anchor + ":" + issue]).stdout
     peer = _tolerant_latest_review(issue_at_anchor, issue)
+    _require_real_utc(peer.utc, issue, "original independent round time")
+    if ACTOR_RE.fullmatch(peer.reviewer) is None:
+        refuse("original round must identify exactly one named independent reviewer")
     if (peer.disposition != "APPROVED" or peer.material_findings or peer.reviewer == implementor
             or proof["review_target"] != peer.target or peer.target not in commits
             or peer.target == anchor or not _is_ancestor(root, peer.target, anchor)):
         refuse("assessment requires the applicable independent APPROVED/0 round on an earlier target")
     heading = peer.utc + " — " + peer.reviewer
-    parents = _git(root, ["show", "-s", "--format=%P", anchor]).stdout.split()
-    if parents and _git(root, ["log", "--full-history", "-m", "-1", "--format=%H",
-                               "-S" + heading, *parents, "--", issue]).stdout.strip():
-        refuse("review anchor skips an earlier version of the dated round")
+    _require_original_heading(root, issue, anchor, heading)
     _verify_assessor(root, path, proof, source, implementor, peer.reviewer, peer.utc)
 
     authority = proof["authority"]
@@ -1588,6 +1594,8 @@ def _verify_requirement_effects(root: Path, entry: Mapping[str, Any], target: st
             headings = list(DECISION_HEADING_RE.finditer(narrative))
             if len(headings) != 1:
                 refuse("missing unique original owner decision")
+            if revision == owner_anchor:
+                _require_original_heading(root, issue, owner_anchor, headings[0].group(0))
             body = _decision_prose_body(narrative, headings[0]).strip().split("\n\n")[0]
             _verify_decision_effect(body, issue, "original ordinary decision")
             if (body != owner["paragraph"] or not (meta.get("Owner") or "").startswith("human:")
@@ -1644,6 +1652,22 @@ def _verify_requirement_effects(root: Path, entry: Mapping[str, Any], target: st
     for identifier, revisions in uses.items():
         grant = grants[identifier]
         start = grant["anchor"]
+        # The grant anchor must introduce the cited text in this accepted
+        # clause. A later note or restoration cannot shorten the audit window.
+        parents = _git(root, ["show", "-s", "--format=%P", start]).stdout.split()
+        if parents:
+            older = _git(root, ["log", "--full-history", "-m", "--no-renames", "--format=%H",
+                                "-S" + grant["quote"], *parents, "--", "PROJECT_SPEC.md"]).stdout.split()
+            for prior in set(parents + older):
+                previous = _git(root, ["show", prior + ":PROJECT_SPEC.md"], check=False)
+                if previous.returncode or grant["quote"] not in previous.stdout:
+                    continue
+                try:
+                    clause = _requirement_clause(previous.stdout, grant["requirement"], path)
+                except PipelineError:
+                    continue
+                if grant["quote"] in clause:
+                    refuse("requirement anchor skips an earlier version of the accepted grant")
         snapshots = {start}
         for c in revisions:
             if not _is_ancestor(root, start, c):
@@ -2212,7 +2236,7 @@ def _parse_latest_review(text: str, path: str) -> ReviewRound:
     body = section[heading.end():]
 
     def field(name: str) -> str:
-        pattern = re.compile(r"^- \*\*" + re.escape(name) + r":\*\*\s+`?(?P<value>[^`\n]+)`?\s*$", re.MULTILINE)
+        pattern = re.compile(r"^- \*\*" + re.escape(name) + r":\*\*[ \t]+(?P<value>[^\n]+?)[ \t]*$", re.MULTILINE)
         matches = list(pattern.finditer(body))
         if len(matches) != 1:
             raise PipelineError("AEP-PIPE-REVIEW", path, "latest review must contain exactly one {!r} field".format(name), 2)
