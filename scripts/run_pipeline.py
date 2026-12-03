@@ -1386,8 +1386,8 @@ def _verify_intervening_entry(
             raise PipelineError("AEP-PIPE-SCOPE", issue, "the review record's anchor predates its reviewed target")
         if not _is_ancestor(context.root, review_anchor, tip):
             raise PipelineError("AEP-PIPE-SCOPE", issue, "the review record's anchor is not an ancestor of the registered range tip")
-        _verify_record_history(context.root, issue, review_anchor, target, review_block, "review", review_class)
         review = _verify_review_prose(text, issue, review_block)
+        _verify_record_history(context.root, issue, review_anchor, target, review_block, "review", review_class)
         if not _is_ancestor(context.root, base, review.target) or not _is_ancestor(context.root, review.target, tip):
             raise PipelineError("AEP-PIPE-SCOPE", issue, "reviewed target is not within the intervening range")
         for commit in _git(context.root, ["rev-list", "{}..{}".format(review.target, tip)]).stdout.splitlines():
