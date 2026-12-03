@@ -743,6 +743,18 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Disposition:** `CHANGES_REQUIRED`
 
 
+### 2026-12-03T11:08:32Z — agent:Codex-discovery-maple
+
+- **Reviewed target:** `0572a238b1fb12de87881eeeb1a8fa925035d248`
+- **Open material findings:** `2`
+- **Independence and scope.** Fresh participant independent of implementation, submission and all earlier rounds. Reviewed attempt 15 at native event 48, its base and submission drift, four-layer discovery authority and all six accepted criteria. [Signed review and six independent controls](../EVIDENCE/EVIDENCE-20261203T110832Z-discovery-review-round-15.md)
+- **Checks.** The detached target passed 235 tests and structural validation. All 152 pre-run manifests, replay results and prior control receipts reproduced. Fifty final sessions have distinct IDs. Both genuine named command witnesses and the fourteenth-round corrections stand.
+- **Verification attribution, HIGH.** Fenced self-comparison of bytes passes as an exact comparison to REQ-001, including on provisional bytes. An explicit shasum claim in a real archive table format passes with zero shasum invocations in a complete trace. Bind all designated check claims in these formats to effective, attributable verification of the final artifact.
+- **Terminal closure, HIGH.** A CLOSED issue and terminal handoff get PASS while three required self-review fields remain PENDING and its checklist item is unchecked. A separate case gets PASS with a current unresolved verification blocker and designated human unblock owner. Reconcile the delivered self-review and current blocker fields before crediting completion.
+- **Limits.** The new executions use local fixtures. The historical host profiles remain bounded. All 12 passing archived completions have completed self-review fields and checklists and clear operative blockers. No live probe was launched.
+- **Disposition:** `CHANGES_REQUIRED`
+
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.

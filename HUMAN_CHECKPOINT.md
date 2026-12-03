@@ -1,6 +1,6 @@
 # Human checkpoint
 
-Updated 2026-12-03T11:01:07Z by agent:Codex-discovery-r2-attempt4. The [fourteenth independent review](EVIDENCE/EVIDENCE-20261203T105114Z-discovery-review-round-14.md) returned R2. Discovery attempt 15 submitted `0572a238b1fb12de87881eeeb1a8fa925035d248` for fresh independent review after checking the reported verification against its own actual output on the final artifact version. The [attempt 15 replay](EVIDENCE/discovery-attempt-15/README.md) covers the two bounded historical profiles, including manual run 10. Codex root has two standard successes plus collision run 4. The applicable matrix has 24 PASS, 5 FAIL, 19 UNVERIFIED and 2 OBSERVE. Additional live sessions and spend are zero. The scope amendment remains accepted. Order 6 has not started. [Operational handoff](HANDOFF.md).
+Updated 2026-12-03T11:08:32Z by agent:Codex-discovery-maple. The [fifteenth independent review](EVIDENCE/EVIDENCE-20261203T110832Z-discovery-review-round-15.md) signed CHANGES_REQUIRED with two material findings on discovery target `0572a23`. The deterministic suite passed 235 tests. The historical host observations remain bounded to their recorded profiles. Both findings can be addressed within the existing milestone. Order 6 remains at attempt 0. [Operational handoff](HANDOFF.md).
 
 ## Owner decisions
 
