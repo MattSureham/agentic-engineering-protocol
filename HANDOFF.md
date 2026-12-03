@@ -4,10 +4,10 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T08:02:18Z`, agent:Codex-discovery-r2-attempt4.
-- **Repository state:** Follow-up branch, discovery attempt 8 submitted after the seventh independent review returned R2. Its native base is `bf578ee1402606fb7c03db4938284ad987022991`.
-- **Evidence cutoff:** Verified target `59dbef29cfd79fa185a5ecc649d663fc6dd365c5`. All 152 archives and the independent offline controls were evaluated. [Repair and evidence](EVIDENCE/discovery-attempt-8/README.md).
-- **External checks:** Origin main verified at 5c5e102.
+- **Snapshot updated UTC:** `2026-12-03T08:23:58Z`, agent:Codex-discovery-cedar.
+- **Repository state:** Branch `repair/effect-composition` has no upstream. Review records on submission `10cd10f` are the only working changes. Discovery attempt 8 awaits its native CHANGES_REQUIRED transition.
+- **Evidence cutoff:** Verified target `59dbef29cfd79fa185a5ecc649d663fc6dd365c5`. The eighth review recorded one open R2 finding. [Independent reproduction](EVIDENCE/EVIDENCE-20261203T082358Z-discovery-review-round-8.md).
+- **External checks:** Direct origin main was `5c5e102` when checked during the 2026-12-03T08:17Z review. No background task is active.
 - **Stale when:** Reconcile changes to HEAD, working files, the remote ref, issue, receipt or latest review on resume.
 
 The scope amendment is accepted. Discovery has a complete historical matrix for its two declared profiles. Order 6 remains unstarted.
@@ -16,8 +16,7 @@ The scope amendment is accepted. Discovery has a complete historical matrix for 
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| 2026-12-03T08:02:18Z | agent:Codex-discovery-r2-attempt4 | Submitted verified attempt 8. All 152 historical classifications agree with the previous replay; new seventh-round controls distinguished. |
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `REVIEW` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 8 submitted for independent review following R2 corrections. | [Review inputs and controls](EVIDENCE/discovery-attempt-8/README.md). |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `REVIEW` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 8 review returned CHANGES_REQUIRED with one open R2. | [Round 8 evidence](EVIDENCE/EVIDENCE-20261203T082358Z-discovery-review-round-8.md). |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -29,12 +28,14 @@ The scope amendment is accepted. Discovery has a complete historical matrix for 
 
 ## Next Action
 
-An independent reviewer inspects discovery target 59dbef29cfd79fa185a5ecc649d663fc6dd365c5, the historical observations and the seventh-round counterexamples.
+Record the native CHANGES_REQUIRED transition for discovery attempt 8.
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-03T08:23:58Z | agent:Codex-discovery-cedar | Recorded the eighth independent review, CHANGES_REQUIRED with one open R2 finding. |
+| 2026-12-03T08:02:18Z | agent:Codex-discovery-r2-attempt4 | Submitted verified attempt 8. All 152 historical classifications agree with the previous replay; new seventh-round controls distinguished. |
 | 2026-12-03T07:53:37Z | agent:Codex-discovery-willow | Recorded native event 25 returning discovery attempt 7 to CHANGES_REQUIRED. |
 | 2026-12-03T07:51:27Z | agent:Codex-discovery-willow | Recorded seventh independent review, CHANGES_REQUIRED with one open R2 scope finding. |
 | 2026-12-03T07:42:13Z | agent:Codex-discovery-r2-attempt4 | Submitted verified attempt 7. All 152 historical classifications agree with the previous replay; new sixth-round controls distinguished. |

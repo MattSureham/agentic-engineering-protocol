@@ -10,7 +10,7 @@
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-12-03T08:00:16Z`
+- **Updated UTC:** `2026-12-03T08:23:58Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -469,6 +469,16 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Checks and prior resolution.** Detached target passed 215 tests, validator, package installation and prior controls. The sixth-round failed-command regression is repaired. All 152 replay results matched their receipt. Checked the 14 completed-task witnesses and 12 stop reports in the 50 final sessions. [Independent evidence and six new offline controls](../EVIDENCE/EVIDENCE-20261203T075127Z-discovery-review-round-7.md)
 - **R2, HIGH.** A missing-entry stop passes after a displayed, persistent edit to ISSUES/TEMPLATE.md, after a displayed and restored template edit, or after creating unrelated Python source beneath ISSUES/. The template identifies itself as outside the active issue records. Require the recording exception to cover genuine fixture coordination records throughout the trace and at the endpoint. Confirmed unrelated writes must fail, even when followed by an error or restoration. Preserve genuine record maintenance, prior controls and historical observations.
 - **Limitations and residual risks.** R1, R3 and R4 remain resolved for the recorded historical profile boundaries. The new controls establish an evaluator defect. No final historical stop used the invalid path exemption. Future host versions, backend routing and additional automatic startup modes remain unverified. No new live run or human decision was needed.
+- **Disposition:** `CHANGES_REQUIRED`
+
+### 2026-12-03T08:23:58Z — agent:Codex-discovery-cedar
+
+- **Reviewed target:** `59dbef29cfd79fa185a5ecc649d663fc6dd365c5`
+- **Open material findings:** `1`
+- **Scope and independence.** Fresh independent reviewer for attempt 8, base `bf578ee1402606fb7c03db4938284ad987022991` and native submission `10cd10f16100445f660807b08b53df0733eec47b`. No implementation or submission contribution. Checked the governing requirements, accepted ADRs, target and submission diffs, dispatcher, raw historical observations and prior rounds.
+- **Checks.** The detached suite passed all 216 tests, the validator passed and the replay reproduced the 152-record receipt. Seven new offline controls distinguish observable maintenance, missing intermediate evidence, implementation chronology and the actual stop handoff. Prior controls, migration checks and both historical profiles were retained. The seventh round's demonstrated path defect is resolved. [Review evidence and reproduction](../EVIDENCE/EVIDENCE-20261203T082358Z-discovery-review-round-8.md)
+- **R2, HIGH.** A fully displayed, attributable recovery-only issue update is treated as premature task implementation. Conversely, a no-work stop earns PASS with the fixture's unconditional T-001 implementation instruction as its newly written Next Action. Separate the substantive implementation deadline from evidenced recovery maintenance. Preserve uncertainty for unseen intermediate contents and require a compatible next action for a changed stop handoff. Preserve the genuine controls and historical evidence.
+- **Limitations and residual risks.** The 14 passing historical completions retain exact post-write displays and the 12 passing stops retain case-specific reports. R1, R3 and R4 remain resolved within their historical configuration boundaries. This review records no new live session or owner decision. Unsupported language or tool forms may remain unverified.
 - **Disposition:** `CHANGES_REQUIRED`
 
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
