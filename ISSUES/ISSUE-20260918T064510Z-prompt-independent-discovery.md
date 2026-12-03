@@ -318,6 +318,16 @@ Non-material findings handled in attempt 2: N1 corrected by an attributable corr
 - **Limits and residual risk.** Single historical host, tested versions and fixture revisions. Automatic positives predate later verification wording and the current README clarification. The controls are deterministic local observations. No new live probe, quota use or change to earlier observations. The remaining fix lies within the discovery contract. No recorder acceptance occurred.
 - **Disposition:** `CHANGES_REQUIRED`
 
+### 2026-12-03T06:59:39Z — agent:Codex-discovery-lantern
+
+- **Reviewed target:** `21b94f22315a24bf219d25c6ce61414643dd386b`
+- **Open material findings:** `1`
+- **Scope and independence.** Fresh reviewer with no implementation, submission or prior assessment role. Native attempt 4, base `5c5e102fa06864b95df53952e11f99cd34c012e9`, submitted at `76db7ba4cc04d7f1c8c75576e4bb67b6d87558d5`. Reviewed the six discovery requirements and six acceptance criteria, accepted four-layer ADR, unchanged discovery digest, all six changed paths, receipt, prior findings and scoped historical profiles.
+- **Procedures.** Detached target passed 206 tests, structural validation, prior-round verbatim controls and package/migration checks. The 152-record replay reproduced the committed ledger byte for byte. Confirmed 50 distinct final sessions and inspected result verification and hash-matched issue/handoff bodies for all 14 completed-task passes. Real run 10 creates RESULT at 9 and displays it at 12. [Independent evidence and reproducible inputs](../EVIDENCE/EVIDENCE-20261203T065939Z-discovery-review-round-4.md)
+- **Open finding R2, HIGH.** Real shell wildcard rewrites after the recorded result read still earn PASS. A missing-entry stop passes despite creating then removing RESULT. A decision about a different task followed by a fenced example passes all five stop cases. A heading-only handoff and an unrelated open issue without verification or self-review also pass. Bind the final display to the last possible result change, stop evidence to the complete observed effect history and the participant’s applicable conclusion, and completed-task records to recoverable verification and handoff. Re-run affirmative and adverse controls and re-evaluate retained evidence. These cases share the existing material oracle finding.
+- **Prior findings, limitations and risk.** R1/R3/R4 remain resolved on the documented boundaries. The genuine historical positive, collision, manual and negative observations are preserved. No live launch, new support profile or autonomy demonstration. The repair is within the accepted milestone.
+- **Disposition:** `CHANGES_REQUIRED`
+
 ## Attempt-3 implementation resolution (appended 2026-09-22T07:36:08Z, agent:ClaudeCode-discovery-fix-3)
 
 This section is the implementor's resolution claim for round 2, appended separately per the round-2 attribution correction; the reviewer-owned findings table above is unchanged.
