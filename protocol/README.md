@@ -46,6 +46,8 @@ The exact operational rules and truth hierarchy live in [`BOOTSTRAP.md`](BOOTSTR
 
 ## Quick start
 
+For an already adopted project, enter through the installed BOOTSTRAP start-or-resume procedure. Recover the accepted requirement, decision, issue state and exact next action. Continue dependency-satisfied implementation within the approved bounds under your own participant label. Installation applies to a new adoption. A DRAFT specification, a proposed scope expansion or a separately gated action still requires its owning decision.
+
 1. Inventory existing specifications, architecture records, agent instructions, handoff history, issues, evidence, and application documentation. Do not migrate concurrently with another writer.
 2. Resolve the complete destination manifest before writing anything:
 

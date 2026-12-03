@@ -108,6 +108,58 @@ class DispatchRoutingTests(unittest.TestCase):
         self.assertEqual(command[command.index("--to") + 1], "AWAITING_PEER_REVIEW")
         self.assertIn("--target", command)
 
+    def test_replacement_resumes_accepted_attempt_from_fresh_checkout(self) -> None:
+        repo = self.repository
+        (repo.root / "EVIDENCE" / "prior.md").write_text("Prior verification.\n")
+        repo.commit("preserve prior evidence in fresh checkouts")
+        repo.begin()
+        repo.commit("predecessor leaves implementation in progress")
+        previous = repo.state()
+        clone = repo.root.parent / "resumed checkout"
+        repo.git("clone", "--quiet", str(repo.root), str(clone))
+        repo.root = clone
+        repo.git("config", "user.name", "Replacement")
+        repo.git("config", "user.email", "replacement@example.invalid")
+        spec = (clone / "PROJECT_SPEC.md").read_bytes()
+        self.assertEqual(repo.decision()["state"], "IN_PROGRESS")
+        issue = repo.issue_path()
+        text = issue.read_text().replace(
+            "## Closure checklist",
+            "| 2026-08-14T04:00:00Z | agent:replacement | IMPLEMENTING | IMPLEMENTING | "
+            "Implementation handover for attempt 1 from agent:implementor at " + repo.git("rev-parse", "HEAD") +
+            " to complete the fixture change. |\n\n## Closure checklist",
+        )
+        issue.write_text(text)
+        (clone / "work").mkdir(exist_ok=True)
+        target = repo.make_target(value="completed by replacement\n")
+        result = repo.submit(target, actor="agent:replacement")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        after = repo.state()
+        for key in ("base_revision", "attempt", "implementor", "authority_digest"):
+            self.assertEqual(previous[key], after[key])
+        self.assertEqual(after["events"][-1]["actor"], "agent:replacement")
+        self.assertEqual(spec, (clone / "PROJECT_SPEC.md").read_bytes())
+        repo.commit("persist submission")
+        self.assertIn("Exclude implementation contributor agent:replacement.", repo.decision()["eligibility"])
+        repo.add_review(target, "APPROVED", 0, reviewer="agent:replacement")
+        repo.commit("replacement attempts self review")
+        self.assertEqual(repo.decision()["role"], "independent-reviewer")
+        refused = repo.run("transition", "--milestone", repo.milestones[0]["id"], "--actor",
+                           "agent:recorder", "--to", "ACCEPTED")
+        self.assertIn("handover implementer cannot review", refused.stderr)
+        self.assertEqual(repo.state()["state"], "AWAITING_PEER_REVIEW")
+
+
+    def test_committed_foreign_work_withholds_submission_command(self) -> None:
+        self.repository.begin()
+        (self.repository.root / "outside.txt").write_text("separate work")
+        self.repository.commit("intervening outside work")
+        before = self.repository.worktree_bytes()
+        decision = self.repository.decision()
+        self.assertEqual(decision["expected_commands"], [])
+        self.assertIn("outside.txt", decision["reason"])
+        self.assertEqual(before, self.repository.worktree_bytes())
+
     def test_awaiting_review_without_round_routes_to_reviewer(self) -> None:
         target = self.repository.advance_to_review()
         decision = self.repository.decision()

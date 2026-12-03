@@ -50,7 +50,7 @@ DEFAULTS_KEYS = {
 PARTICIPANT_KEYS = {"label", "max_budget_usd", "tools", "allowed_tools"}
 
 BOUND_IMPLEMENTOR_RE = re.compile(
-    r"^Attempt \d+ is bound to implementor label (?P<label>\S+); that participant continues it\.$"
+    r"^Attempt \d+ is bound to implementor label (?P<label>\S+); (?:that participant continues it|automated rotation selects that label)\.$"
 )
 REVIEWER_EXCLUDE_RE = re.compile(
     r"^The reviewer label must differ from the attempt implementor label (?P<label>\S+)\.$"
@@ -226,6 +226,10 @@ def parse_constraints(decision: Dict[str, Any]) -> Tuple[Optional[str], List[str
         bound = BOUND_IMPLEMENTOR_RE.fullmatch(constraint)
         if bound is not None:
             only_label = bound.group("label")
+            continue
+        contributor = re.fullmatch(r"Exclude implementation contributor (\S+)\.", constraint)
+        if contributor:
+            excluded.append(contributor.group(1))
             continue
         reviewer = REVIEWER_EXCLUDE_RE.fullmatch(constraint)
         if reviewer is not None:

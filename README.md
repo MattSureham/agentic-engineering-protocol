@@ -34,7 +34,7 @@ The bounded participant-rotation runner is invoked with `python3 scripts/run_rot
 
 ## Running the authorized autonomy demonstration (live)
 
-The authorized demonstration is `MILESTONE-20260817T021218Z-autonomy-demonstration-v1`, now order 6. **The runner is not pinned to that milestone:** it always follows the current dispatcher decision. The owner-approved [discovery milestone](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) has priority at order 5 and is currently `AUTHORIZED`; no discovery adapter or automatic-activation support has yet been established. Check `python3 scripts/run_dispatch.py --json` and HANDOFF before any live invocation. The owner/specification phase does not start the runner; the next implementation participant follows the discovery decision and existing role contract.
+The demonstration is order 6. Discovery is order 5, in progress on attempt 3. Its run-10 evidence is recorded. Submission awaits independent acceptance of the [scope-attribution amendment](ISSUES/ISSUE-20260929T020157Z-pipeline-scope-intervening-authority.md). For current work, read the amendment and [HANDOFF](HANDOFF.md), then inspect `python3 scripts/run_dispatch.py --json`. The live runner follows the selected milestone and consumes execution budget.
 
 When the dispatcher selects the demonstration, its canonical operator command remains:
 

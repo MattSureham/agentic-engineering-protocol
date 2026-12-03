@@ -23,6 +23,9 @@ from run_pipeline import (
     Milestone,
     PipelineError,
     ReviewRound,
+    _head,
+    _handover_contributors,
+    _verify_target_scope,
     _load_context,
     _parse_latest_review,
     _selected,
@@ -105,7 +108,7 @@ def _implementer(milestone: Milestone, state: Dict[str, Any]) -> Dict[str, Any]:
             "implementer",
             "Attempt {} is in progress under implementor label {}; the implementer finishes the allowed-paths work and submits a verified immutable target.".format(state["attempt"], state["implementor"]),
             [
-                "Attempt {} is bound to implementor label {}; that participant continues it.".format(state["attempt"], state["implementor"]),
+                "Attempt {} is bound to implementor label {}; automated rotation selects that label.".format(state["attempt"], state["implementor"]),
                 "The implementer may not review or record acceptance of the same attempt.",
             ],
             [
@@ -147,12 +150,14 @@ def _reviewer_round_work(milestone: Milestone, state: Dict[str, Any], reason: st
     )
 
 
-def _awaiting_review(milestone: Milestone, issue_text: str, state: Dict[str, Any]) -> Dict[str, Any]:
+def _awaiting_review(milestone: Milestone, issue_text: str, state: Dict[str, Any], contributors: Sequence[str]) -> Dict[str, Any]:
     milestone_id = milestone.milestone_id
     try:
         latest: Optional[ReviewRound] = _parse_latest_review(issue_text, milestone.issue)
     except PipelineError:
         latest = None
+    if latest is not None and latest.reviewer in contributors:
+        return _reviewer_round_work(milestone, state, "A handover implementer authored the latest round; obtain independent review.")
     if latest is None:
         return _reviewer_round_work(
             milestone, state,
@@ -230,9 +235,26 @@ def decide(context: Context) -> Dict[str, Any]:
     state = context.states[selected]
     status = state["state"]
     if status in IMPLEMENTER_STATES:
-        return _implementer(milestone, state)
+        decision = _implementer(milestone, state)
+        if status == "IN_PROGRESS":
+            try:
+                _verify_target_scope(context, milestone, state, _head(context.root))
+            except PipelineError as error:
+                decision["reason"] = "Current HEAD cannot be submitted. " + error.render()
+                decision["expected_commands"] = []
+                decision["expected_records"] = [
+                    "Reconcile the scope refusal with the owning issues and HANDOFF Next Action. "
+                    "If an ordinary amendment is outstanding, follow its recorded unblock condition "
+                    "before resuming this submission."
+                ]
+        return decision
     if status == "AWAITING_PEER_REVIEW":
-        return _awaiting_review(milestone, context.issue_texts[selected], state)
+        contributors = _handover_contributors(context.root, milestone, state)
+        decision = _awaiting_review(milestone, context.issue_texts[selected], state, contributors)
+        if decision["role"] in {"independent-reviewer", "recorder"}:
+            for label in contributors:
+                decision["eligibility"].append("Exclude implementation contributor {}.".format(label))
+        return decision
     return _decision(
         "human-escalation",
         "The selected milestone is blocked on human authority; the linked blocker issue defines the unblock condition.",

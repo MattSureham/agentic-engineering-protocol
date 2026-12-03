@@ -2124,6 +2124,23 @@ def _blocked_entry_blocker(state: Dict[str, Any], path: str) -> str:
     return match.group("blocker")
 
 
+def _handover_contributors(root: Path, milestone: Milestone, state: Mapping[str, Any]) -> List[str]:
+    """Read attributed handovers from the immutable target being reviewed."""
+    snapshot = _git(root, ["show", state["target_revision"] + ":" + milestone.issue]).stdout
+    heading = "## Activity history"
+    section = _strip_fenced_blocks(snapshot).partition("\n" + heading + "\n")[2].split("\n## ", 1)[0]
+    prefix = "Implementation handover for attempt {} from ".format(state["attempt"])
+    labels = set()
+    for line in section.splitlines():
+        fields = [part.strip() for part in line.strip("|").split("|", 4)]
+        if len(fields) == 5 and fields[4].startswith(prefix):
+            label = fields[1].strip("`")
+            if ACTOR_RE.fullmatch(label) is None:
+                raise PipelineError("AEP-PIPE-REVIEW", milestone.issue, "handover has an invalid participant label")
+            labels.add(label)
+    return sorted(labels)
+
+
 def _find_milestone(context: Context, milestone_id: str) -> Milestone:
     matches = [item for item in context.milestones if item.milestone_id == milestone_id]
     if not matches:
@@ -2216,6 +2233,9 @@ def _transition(context: Context, arguments: argparse.Namespace) -> str:
     elif target_state in {"CHANGES_REQUIRED", "ACCEPTED"}:
         _require_clean(context.root)
         review = _parse_latest_review(context.issue_texts[milestone.milestone_id], milestone.issue)
+        contributors = _handover_contributors(context.root, milestone, state)
+        if review.reviewer in contributors or (target_state == "ACCEPTED" and actor in contributors):
+            raise PipelineError("AEP-PIPE-REVIEW", milestone.issue, "handover implementer cannot review or accept the target")
         if review.reviewer == state["implementor"]:
             raise PipelineError("AEP-PIPE-REVIEW", milestone.issue, "reviewer label equals implementor label")
         if review.target != state["target_revision"]:

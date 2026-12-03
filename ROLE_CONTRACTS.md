@@ -12,6 +12,9 @@ This artifact codifies the durable expectations for the three participant roles 
 
 ## Implementer
 
+For a manual handover when the original implementor is unavailable, recover the accepted scope, attempt, base and decisions from the owning records. Add a five-column row to the owning issue’s Activity history. Use your own label in the participant column. Begin the action column with `Implementation handover for attempt N from PREDECESSOR at SHA.` using the actual attempt number, predecessor label and starting revision. Include UTC, reason and work taken over. This row in the verified target identifies a contributor for reviewer and recorder exclusion. Preserve the original attempt metadata. Attribute subsequent commits and transition events to the participant doing the work. At review and acceptance, inspect this log and Git contributions and exclude everyone who implemented the target. Automated rotation still uses its recorded eligibility constraint; a manual handover does not authorize a live launch.
+
+
 **Purpose:** Advance the selected milestone's authorized scope from durable authorization to a verified immutable target ready for independent review.
 
 **Required inputs:**
