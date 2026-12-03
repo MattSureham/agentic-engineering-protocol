@@ -33,7 +33,7 @@ For a manual handover when the original implementor is unavailable, recover the 
 
 **Required durable outputs:**
 
-- Implementation confined to the allowed paths, committed as an immutable target whose parent is the attempt's base revision.
+- Implementation confined to the allowed paths, committed as an immutable HEAD target descended from or equal to the original attempt base. Apply PIPELINE-010 to every claimed exclusion across that range.
 - Passing verification evidence written by the pipeline's submission gate.
 - Issue and [`HANDOFF.md`](HANDOFF.md) reconciliation so a fresh participant can resume without conversational memory.
 
