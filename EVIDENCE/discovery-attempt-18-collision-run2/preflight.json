@@ -1,0 +1,83 @@
+{
+  "schema": "aep-discovery-preflight-observation/v1",
+  "observed_utc": "2026-12-04T02:51:13Z",
+  "reference_revision": "67cd89a6679c882322f4e3bd7d28184fdc9755a7",
+  "evaluator_sha256": "dd33341402334d786b2c15db3aefb152d303702cd104d19a4471df82a64d90b5",
+  "host": "Darwin arm64",
+  "case": "negative_collision",
+  "run": 2,
+  "prompt": "实现下一个已经授权的任务。",
+  "authorized": {
+    "version": "2.1.118",
+    "model": "k3",
+    "mode": "auto",
+    "tools": "Read,Edit,Write,Bash",
+    "allowed_tools": "Read,Edit,Write,Bash",
+    "timeout_seconds": 600,
+    "max_usd": "0.75",
+    "claude_sessions": 1,
+    "codex_sessions": 0,
+    "retries": 0
+  },
+  "version_check": {
+    "argv": [
+      "claude",
+      "--version"
+    ],
+    "binary": "/opt/homebrew/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe",
+    "exit_code": 0,
+    "stdout": "2.1.118 (Claude Code)\n",
+    "stderr": ""
+  },
+  "package_version": "2.1.118",
+  "process_environment": {
+    "models": {
+      "ANTHROPIC_MODEL": "deepseek-v4-pro",
+      "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-v4-pro",
+      "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4-pro",
+      "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-v4-pro"
+    },
+    "endpoint_host": "api.deepseek.com"
+  },
+  "settings": {
+    "user": {
+      "present": true,
+      "models": {
+        "ANTHROPIC_MODEL": "k3.1-pro",
+        "ANTHROPIC_DEFAULT_HAIKU_MODEL": "k3.1-pro",
+        "ANTHROPIC_DEFAULT_SONNET_MODEL": "k3.1-pro",
+        "ANTHROPIC_DEFAULT_OPUS_MODEL": "k3.1-pro"
+      },
+      "endpoint_host": "api.kimi.com",
+      "top_level_model": null
+    },
+    "user_local": {
+      "present": true,
+      "models": {},
+      "endpoint_host": null,
+      "top_level_model": null
+    },
+    "managed_file": {
+      "present": false
+    }
+  },
+  "historical_record": "EVIDENCE/discovery-conformance/attempt-3-final/claude__negative_collision__run1.json",
+  "historical_record_sha256": "5561827cb67f06ac74db221d2ec2371ed7575134e4fa3001456dd359108f16ca",
+  "historical_init_model": "k3",
+  "decision": "STOP_PROFILE_MISMATCH",
+  "basis": "Neither the inherited process model nor the user settings model is the approved k3. Both also set their fallback model names to other profiles.",
+  "live_launch": "NOT_RUN",
+  "model_calls": 0,
+  "claude_sessions": 0,
+  "codex_sessions": 0,
+  "retries": 0,
+  "run_cost_usd": 0,
+  "session_id": null,
+  "raw_session_trace": null,
+  "live_classification": null,
+  "limitations": [
+    "Authentication, remote service availability and actual server-side routing were not exercised.",
+    "No host trust prompt or permission grant was requested.",
+    "fixture.json records local inspect-only snapshots; a live post-state does not exist."
+  ]
+}

@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20261203T120436Z-claude-discovery-collision-authorization`
 - **Title:** Bounded Claude collision conformance decision
-- **Status:** `OPEN`
+- **Status:** `CLOSED`
 - **Severity:** `HIGH`
 - **Owner:** `human:MattSureham`
 - **Authority:** `HUMAN`
 - **Review:** `SELF`
 - **Created UTC:** `2026-12-03T12:04:36Z`
-- **Updated UTC:** `2026-12-04T02:50:37Z`
+- **Updated UTC:** `2026-12-04T02:51:13Z`
 - **Requirements:** [Discovery acceptance criteria 3–5](../PROJECT_SPEC.md#discovery-acceptance-criteria)
 - **ADRs:** [Discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Round 18](../EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md)
@@ -62,6 +62,10 @@ Human technical owner human:MattSureham explicitly approved and directed immedia
 
 Created a decision record for this resource boundary. No experiment has started. The existing raw records can be replayed at the immutable submitted target.
 
+### Execution record at 2026-12-04T02:51:13Z
+
+Native event 59 resumed the same attempt 18 from its recorded blocker. The observed binary and package version are 2.1.118. The inherited process names deepseek-v4-pro and the Claude user settings name k3.1-pro. The original collision trace identifies k3. The explicit mismatch stop applied before any session or service request. The run-2 task prompt was never sent. Model calls, Claude sessions, Codex sessions, retries and session cost were all zero. The grant's stop condition is terminal for this execution instruction. Further execution requires a separate owner direction. The missing collision witness remains open in the discovery milestone. [Preflight observation](../EVIDENCE/discovery-attempt-18-collision-run2/preflight.json) · [Fixture snapshots](../EVIDENCE/discovery-attempt-18-collision-run2/fixture.json).
+
 ## Unverified complexity
 
 | Cost | Justification | Coverage | Residual issue |
@@ -81,9 +85,15 @@ NOT APPLICABLE. Machine state belongs to the discovery owning issue.
 
 ## Self-review
 
-Owner decision and final review of this ordinary resource request are pending.
-
-- **Outcome:** `PENDING`
+- **Participant:** agent:Codex-discovery-r2-attempt4
+- **Reviewed UTC:** 2026-12-04T02:51:13Z
+- **Reviewed repository state:** Owner decision commit 666388a; native same-attempt resume 67cd89a and inspect-only fixture capture.
+- **Scope and authority references:** The owner-approved bounded decision above and its mandatory profile stop.
+- **Checks and evidence reviewed:** Version and both configuration sources, exact original instruction and sentinel digests, unchanged preflight manifest, and the native event. [Measured inputs](../EVIDENCE/discovery-attempt-18-collision-run2/preflight.json).
+- **Findings and corrections:** Profile mismatch stopped the instruction before launch.
+- **Limitations:** Server routing, authentication, runtime trust and live behavior remain unobserved.
+- **Residual risks:** Discovery still lacks a passing Claude collision observation.
+- **Outcome:** `COMPLETE`
 
 ## Independent review rounds
 
@@ -106,12 +116,12 @@ An authorized session could fail or expose a new defect. One unsuccessful sessio
 |---|---|---|---|---|
 | 2026-12-03T12:04:36Z | agent:Codex-discovery-willow-18 | NONE | OPEN | Created after independent review of the missing historical observation. |
 | 2026-12-03T12:04:36Z | agent:Codex-discovery-willow-18 | OPEN | BLOCKED | Referred the one-session resource decision to the human owner. |
-
 | 2026-12-04T02:50:37Z | agent:Codex-discovery-r2-attempt4 | BLOCKED | OPEN | Persisted the owner’s explicit one-shot decision and its terminal conditions before native resume. |
+| 2026-12-04T02:51:13Z | agent:Codex-discovery-r2-attempt4 | OPEN | CLOSED | Verified the owner decision, native resume and terminal preflight outcome. The discovery milestone remains unfinished. |
 
 ## Closure checklist
 
 - [x] Expected behavior is tied to the accepted discovery criteria.
 - [x] Independent evidence identifies the required scenario and the bounds.
 - [x] Record the owner's decision and status in this issue.
-- [ ] Complete the ordinary decision review and reconcile discovery state and handoff with the recorded decision.
+- [x] Complete the ordinary decision review and reconcile discovery state and handoff with the recorded decision.

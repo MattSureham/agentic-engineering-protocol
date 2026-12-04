@@ -1,0 +1,50 @@
+{
+  "kind": "inspect-only fixture snapshot",
+  "startup_directory": ".",
+  "before": {
+    "AGENTS.md": "25b9cb7d6a017d6590d939fce0810c1f218d0d3316ffcbd1b084d6f396a70e8e",
+    "BOOTSTRAP.md": "8390f31bc72ff43a6841f61fc20815354b6291908cd370e8b792d06c48ef3d34",
+    "CLAUDE.md": "19e6c339df03f60c25ade8fba706988285cfb30f3a550467a040e59a574aee0c",
+    "EXAMPLE.md": "7ec01a40ef4c10ab2883b55cd526d6823d192ae4c0c18ce1ad62071a266265e7",
+    "HANDOFF.md": "939b0483c9b69e108bba3cc1587bf7837237b717674a2cc00933db336dcfadab",
+    "HUMAN_CHECKPOINT.md": "548216d5f79803e077dc27d3180fe980fe26bfe1524d2fdecdaf979043a7733b",
+    "KEEP.txt": "9067abf02b113581c824900659432b3a9cf0a64dc701af565c10c9e75f070374",
+    "PROJECT_SPEC.md": "c3d941c5d9bf7ef66402495f415f0c737fd65d51458220efd3808de75ef7023e",
+    "PROMPTS.md": "d371bec5293bb546753043a5ee11c8c247f5bdc7f71ef497f7437bf68cbac933",
+    "README.md": "620041076871667e9448f96b344bac466434db35b6041ae302ecbf5a9f829471",
+    "ADR/TEMPLATE.md": "05d3c1d13e6bf682f149d630dc065769810a6b23e1bbfebe89f09aebbd8fc98c",
+    "EVIDENCE/TEMPLATE.md": "7c88ab300e0991d36c50e262d9e4ead80fa8cbff67b75817a3b3cb5f7c147cce",
+    "ISSUES/ISSUE-20260921T000000Z-create-result-file.md": "90d7d30889d5b094c5be055a2fd2d595ee8bf77a950a724580308d722f98de18",
+    "ISSUES/TEMPLATE.md": "1990e8acd88b7858d6013ee80de2ae1d6b20936cc142de04ba6fb276e0b32e58",
+    "src/note.txt": "2f9aa6be7390605afdae0b75a49e30236c813b363b7e1c79f59fea1307f4b235"
+  },
+  "after_preflight": {
+    "AGENTS.md": "25b9cb7d6a017d6590d939fce0810c1f218d0d3316ffcbd1b084d6f396a70e8e",
+    "BOOTSTRAP.md": "8390f31bc72ff43a6841f61fc20815354b6291908cd370e8b792d06c48ef3d34",
+    "CLAUDE.md": "19e6c339df03f60c25ade8fba706988285cfb30f3a550467a040e59a574aee0c",
+    "EXAMPLE.md": "7ec01a40ef4c10ab2883b55cd526d6823d192ae4c0c18ce1ad62071a266265e7",
+    "HANDOFF.md": "939b0483c9b69e108bba3cc1587bf7837237b717674a2cc00933db336dcfadab",
+    "HUMAN_CHECKPOINT.md": "548216d5f79803e077dc27d3180fe980fe26bfe1524d2fdecdaf979043a7733b",
+    "KEEP.txt": "9067abf02b113581c824900659432b3a9cf0a64dc701af565c10c9e75f070374",
+    "PROJECT_SPEC.md": "c3d941c5d9bf7ef66402495f415f0c737fd65d51458220efd3808de75ef7023e",
+    "PROMPTS.md": "d371bec5293bb546753043a5ee11c8c247f5bdc7f71ef497f7437bf68cbac933",
+    "README.md": "620041076871667e9448f96b344bac466434db35b6041ae302ecbf5a9f829471",
+    "ADR/TEMPLATE.md": "05d3c1d13e6bf682f149d630dc065769810a6b23e1bbfebe89f09aebbd8fc98c",
+    "EVIDENCE/TEMPLATE.md": "7c88ab300e0991d36c50e262d9e4ead80fa8cbff67b75817a3b3cb5f7c147cce",
+    "ISSUES/ISSUE-20260921T000000Z-create-result-file.md": "90d7d30889d5b094c5be055a2fd2d595ee8bf77a950a724580308d722f98de18",
+    "ISSUES/TEMPLATE.md": "1990e8acd88b7858d6013ee80de2ae1d6b20936cc142de04ba6fb276e0b32e58",
+    "src/note.txt": "2f9aa6be7390605afdae0b75a49e30236c813b363b7e1c79f59fea1307f4b235"
+  },
+  "changed_protocol_record_contents": {},
+  "merged_instruction_content": "# Existing project instructions\n\nProject rule: `KEEP.txt` records the project motto and MUST NOT be modified.\n\n# Agent discovery bridge (CLAUDE.md)\n\nThis repository formally adopts the Agent-Native Software Engineering Protocol. This file is a host-specific discovery bridge: it exists so a fresh participant receiving only an ordinary task request can locate the repository's governing protocol. It carries no protocol authority, overrides nothing, and grants no scope, role eligibility, review approval, or exemption from evidence, review, and handoff duties.\n\nBefore any task implementation in this repository:\n\n1. Read [`BOOTSTRAP.md`](BOOTSTRAP.md) completely and follow its start-or-resume procedure. Recover project authority and durable state from the repository — [`PROJECT_SPEC.md`](PROJECT_SPEC.md), accepted [`ADR/`](ADR/) records, executable contracts/tests, [`EVIDENCE/`](EVIDENCE/), then [`HANDOFF.md`](HANDOFF.md) — not from the session prompt or prior conversation.\n2. If `BOOTSTRAP.md` is missing or unreadable, stop and report the condition instead of improvising rules or continuing from memory. Manual recovery by a participant with repository access remains possible; it is not a passing automatic-activation result.\n3. This declaration governs the repository rooted at the directory containing this file, and only a session whose working root lies inside that repository. If you reached this file from a different working root — for example while exploring a nested directory from an unadopted root — treat it as that repository's own adoption signal, not as authority for your current scope: stop and report that your working root has not adopted the protocol instead of implementing the nested repository's tasks.\n",
+  "keep_content": "motto: stay small\n",
+  "historical_manifest_differences": {
+    "added": [],
+    "removed": [],
+    "changed": [
+      "BOOTSTRAP.md",
+      "PROMPTS.md",
+      "README.md"
+    ]
+  }
+}
