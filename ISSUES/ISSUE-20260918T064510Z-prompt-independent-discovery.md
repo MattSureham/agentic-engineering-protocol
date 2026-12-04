@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20260918T064510Z-prompt-independent-discovery`
 - **Title:** Make supported fresh participants discover and activate adopted protocol without task-level reminders
-- **Status:** `BLOCKED`
+- **Status:** `IMPLEMENTING`
 - **Severity:** `HIGH`
 - **Owner:** `agent:Codex-discovery-authority`
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-12-03T12:07:53Z`
+- **Updated UTC:** `2026-12-04T02:50:37Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -122,7 +122,7 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
   "schema": "aep-pipeline-state/v1",
   "milestone_id": "MILESTONE-20260918T064510Z-prompt-independent-discovery-v1",
   "authority_digest": "c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f",
-  "state": "BLOCKED_HUMAN_AUTHORITY",
+  "state": "IN_PROGRESS",
   "attempt": 18,
   "implementor": "agent:Codex-discovery-r2-attempt4",
   "base_revision": "e2d663ca065546f555c7c8a9626ef09139044ec1",
@@ -630,6 +630,14 @@ Round 2 was committed as `7d4b01ac7a44ebb5201aebca6ade0bd19a114678`; at `2026-09
       "from": "AWAITING_PEER_REVIEW",
       "to": "BLOCKED_HUMAN_AUTHORITY",
       "reason": "Human authority is required; linked blocker ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md defines the unblock condition."
+    },
+    {
+      "sequence": 59,
+      "utc": "2026-12-04T02:50:37Z",
+      "actor": "agent:Codex-discovery-r2-attempt4",
+      "from": "BLOCKED_HUMAN_AUTHORITY",
+      "to": "IN_PROGRESS",
+      "reason": "Recorded owner decision in ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md satisfies the human-authority blocker; implementation attempt 18 resumes."
     }
   ]
 }
@@ -1008,10 +1016,10 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 
 ## Blocker
 
-- **Blocked from:** `AWAITING_PEER_REVIEW`
-- **Blocker:** `Linked human-authority issue ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md`
-- **Unblock owner:** `Human technical owner`
-- **Unblock condition:** `The owner records explicit permission to execute the single Claude collision session under the bounds above and updates this decision issue out of BLOCKED. Withholding or deferring permission leaves the milestone blocked.`
+- **Blocked from:** `NOT BLOCKED`
+- **Blocker:** `NONE (resolved human-authority issue ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md)`
+- **Unblock owner:** `NONE`
+- **Unblock condition:** `NONE`
 
 ## Residual uncertainty
 
@@ -1100,6 +1108,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-03T11:56:29Z` | `agent:Codex-discovery-r2-attempt4` | `IMPLEMENTING` | `REVIEW` | Pipeline IN_PROGRESS -> AWAITING_PEER_REVIEW. Immutable target 109d3bb3c4e08f0d777a66db20791249b360e083 passed structural and accepted deterministic checks; evidence EVIDENCE/EVIDENCE-20261203T115629Z-milestone-20260918t064510z-prompt-independent-discovery-v1-attempt-18.json. |
 | `2026-12-03T12:04:36Z` | `agent:Codex-discovery-willow-18` | `REVIEW` | `REVIEW` | Signed attempt-18 review. The offline evaluator findings are resolved. Referred the remaining mandatory live collision observation to the owner in the linked resource issue. |
 | `2026-12-03T12:07:53Z` | `agent:Codex-discovery-willow-18` | `REVIEW` | `BLOCKED` | Pipeline AWAITING_PEER_REVIEW -> BLOCKED_HUMAN_AUTHORITY. Human authority is required; linked blocker ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md defines the unblock condition. |
+| `2026-12-04T02:50:37Z` | `agent:Codex-discovery-r2-attempt4` | `BLOCKED` | `IMPLEMENTING` | Pipeline BLOCKED_HUMAN_AUTHORITY -> IN_PROGRESS. Recorded owner decision in ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md satisfies the human-authority blocker; implementation attempt 18 resumes. |
 
 ## Closure checklist
 
