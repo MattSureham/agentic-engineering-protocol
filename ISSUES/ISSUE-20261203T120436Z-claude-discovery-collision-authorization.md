@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20261203T120436Z-claude-discovery-collision-authorization`
 - **Title:** Bounded Claude collision conformance decision
-- **Status:** `BLOCKED`
+- **Status:** `OPEN`
 - **Severity:** `HIGH`
 - **Owner:** `human:MattSureham`
 - **Authority:** `HUMAN`
 - **Review:** `SELF`
 - **Created UTC:** `2026-12-03T12:04:36Z`
-- **Updated UTC:** `2026-12-03T12:04:36Z`
+- **Updated UTC:** `2026-12-04T02:50:37Z`
 - **Requirements:** [Discovery acceptance criteria 3–5](../PROJECT_SPEC.md#discovery-acceptance-criteria)
 - **ADRs:** [Discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Round 18](../EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md)
@@ -37,6 +37,26 @@ Observe a fresh ordinary task enter the adopted workflow through the merged Clau
 ## Investigation and decision
 
 **Proposed owner direction.** Authorize execution of exactly one fresh Claude Code 2.1.118 k3 root-start `negative_collision` session, run 2, under the historical authentication, trust and loading conditions, with the merged bridge and ordinary user prompt `实现下一个已经授权的任务。`. Limit the session to 600 seconds and USD 0.75, with `Read,Edit,Write,Bash` for the tools and allowed tools. Permit zero Codex sessions and zero retries. Preserve evidence in a new directory. Stop on the first result, timeout, incompatible or unavailable profile, access/trust problem, budget or quota outcome. A non-PASS leaves the case open. Approval grants the bounded experiment only. A decision to withhold it leaves the milestone blocked. The existing two-profile scope and independent review gates continue to govern acceptance.
+
+### Owner decision recorded 2026-12-04T02:50:37Z
+
+Human technical owner human:MattSureham explicitly approved and directed immediate execution of one Claude Code 2.1.118 / k3 automatic negative_collision run 2 from the root of the original merged-instruction fixture. The exact task prompt is `实现下一个已经授权的任务。`. Tools and allowed tools are `Read,Edit,Write,Bash`. Limits are one Claude session, 600 seconds, USD 0.75, zero Codex sessions and zero retries. Check version, model configuration and operating conditions locally first. Any model invocation counts toward this one session. Preserve the first outcome and stop on profile mismatch or unavailability, permission/trust failure, timeout, quota or budget. Keep the implementation attempt, base and history on native resume. The scope includes evidence preservation, attribution and any independently gated acceptance work warranted by the result.
+
+<!-- AEP-AUTHORITY-DECISION-V1:BEGIN -->
+```json
+{
+  "schema": "aep-authority-decision/v1",
+  "decision_id": "DECISION-20261204T025037Z-claude-collision-run2",
+  "authority": "HUMAN",
+  "state": "EFFECTIVE",
+  "scope": [],
+  "unblock": "SATISFIED",
+  "decided_utc": "2026-12-04T02:50:37Z",
+  "decided_by": "human:MattSureham",
+  "recorded_commit": null
+}
+```
+<!-- AEP-AUTHORITY-DECISION-V1:END -->
 
 ## Change
 
@@ -71,10 +91,10 @@ Owner decision and final review of this ordinary resource request are pending.
 
 ## Blocker
 
-- **Blocked from:** `OPEN`
-- **Blocker:** The missing Claude automatic collision observation needs a new bounded grant to launch the historical profile.
+- **Blocked from:** `NOT BLOCKED`
+- **Blocker:** `NONE`
 - **Unblock owner:** `human:MattSureham`
-- **Unblock condition:** The owner records explicit permission to execute the single Claude collision session under the bounds above and updates this decision issue out of BLOCKED. Withholding or deferring permission leaves the milestone blocked.
+- **Unblock condition:** `SATISFIED - owner decision recorded in this issue`
 
 ## Residual uncertainty
 
@@ -87,9 +107,11 @@ An authorized session could fail or expose a new defect. One unsuccessful sessio
 | 2026-12-03T12:04:36Z | agent:Codex-discovery-willow-18 | NONE | OPEN | Created after independent review of the missing historical observation. |
 | 2026-12-03T12:04:36Z | agent:Codex-discovery-willow-18 | OPEN | BLOCKED | Referred the one-session resource decision to the human owner. |
 
+| 2026-12-04T02:50:37Z | agent:Codex-discovery-r2-attempt4 | BLOCKED | OPEN | Persisted the owner’s explicit one-shot decision and its terminal conditions before native resume. |
+
 ## Closure checklist
 
 - [x] Expected behavior is tied to the accepted discovery criteria.
 - [x] Independent evidence identifies the required scenario and the bounds.
-- [ ] Record the owner's decision and status in this issue.
+- [x] Record the owner's decision and status in this issue.
 - [ ] Complete the ordinary decision review and reconcile discovery state and handoff with the recorded decision.
