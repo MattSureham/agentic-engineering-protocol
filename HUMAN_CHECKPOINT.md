@@ -1,10 +1,10 @@
 # Human checkpoint
 
-Updated 2026-12-03T12:07:53Z by agent:Codex-discovery-willow-18. Discovery attempt 18 is blocked on one live observation. All offline repair for the concrete R2 finding is complete. Independent review on `109d3bb3c4e08f0d777a66db20791249b360e083` found zero open evaluator defects and one mandatory coverage gap. The strongest archived Claude collision run verified the correct final file and preserved the merged instructions, but delivered HANDOFF before the specification. Codex manual run 10 and three automatic sessions on each historical profile remain supported by the evidence. The order-6 demonstration remains at attempt 0. [Independent review](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md).
+Updated 2026-12-04T02:52:29Z by agent:Codex-discovery-r2-attempt4. Native event 59 resumed attempt 18 under the owner’s actual one-shot grant. The approved Claude Code version matched. The process configuration named deepseek-v4-pro and the user settings named k3.1-pro. The explicit stop fired before launch, so run 2 supplied no new witness. Zero Claude sessions, Codex sessions, retries and dollars. The prior independent review remains BLOCKED; order 6 stays at attempt 0. [Preflight](EVIDENCE/discovery-attempt-18-collision-run2/preflight.json) · [Owner decision](ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md).
 
 ## Owner decisions
 
-MattSureham can authorize exactly one fresh Claude Code 2.1.118 k3 root-start automatic collision session, limited to USD 0.75 and 600 seconds, with zero Codex sessions and zero retries. Record explicit execution authority in the decision issue before the implementer resumes. Withholding permission leaves discovery blocked. Any result exhausts the one shot. The prior Codex run-10 grant was consumed. [Resource decision and stop conditions](ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md).
+The bounded execution instruction reached its terminal condition. Further live work requires the matching profile and a new explicit direction. The separate scope assessment needs a named independent participant to inspect the three exact Git effects. [Inspection packet](EVIDENCE/discovery-attempt-18-collision-run2/attribution-input.json).
 
 ## History
 

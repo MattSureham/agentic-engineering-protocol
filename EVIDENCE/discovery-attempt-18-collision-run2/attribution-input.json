@@ -1,0 +1,50 @@
+{
+  "state": "AWAITING_INDEPENDENT_ASSESSMENT",
+  "source": "e6c5cef03f330bf1966e23c781fd5abf24b3fe64",
+  "issue": "ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md",
+  "decision_anchor": "666388a2b7cda1f19d2f4b5a696dabb0f15c0a9d",
+  "decision_id": "DECISION-20261204T025037Z-claude-collision-run2",
+  "contributors": [
+    "agent:Codex-discovery-willow-18",
+    "agent:Codex-discovery-r2-attempt4"
+  ],
+  "effects": [
+    {
+      "parent": "9f2c152bcce73f5096100a91cb1649ea67399f5d",
+      "commit": "5f47c2b819954185c7a0c4d9c92dd3bd2d319b59",
+      "path": "ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "6e91a883d2de8b9d9e54abcd2bc27da6013b4ee8",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "change": "A"
+    },
+    {
+      "parent": "6be393892f69dda0c2f7a71592ab2a7a119ac27d",
+      "commit": "666388a2b7cda1f19d2f4b5a696dabb0f15c0a9d",
+      "path": "ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md",
+      "old_blob": "6e91a883d2de8b9d9e54abcd2bc27da6013b4ee8",
+      "new_blob": "10f96bc132b13cb1d4243a165efe264d6e1f4d2c",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M"
+    },
+    {
+      "parent": "67cd89a6679c882322f4e3bd7d28184fdc9755a7",
+      "commit": "e6c5cef03f330bf1966e23c781fd5abf24b3fe64",
+      "path": "ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md",
+      "old_blob": "10f96bc132b13cb1d4243a165efe264d6e1f4d2c",
+      "new_blob": "f759d03fbebc16a7833a892b3a10a245cd271f29",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M"
+    }
+  ],
+  "inspection": [
+    "The first parent edge introduces the pending escalation under the pre-existing owner instruction and ROLE_CONTRACTS human escalation duties. The live grant postdates this edge.",
+    "The second edge persists the owner’s actual decision, constraints and satisfied authorization condition.",
+    "The third records the terminal local preflight and closes the decision issue. No live outcome is asserted."
+  ],
+  "procedure": "Read git diff PARENT COMMIT -- ISSUE for each row. Compare the original pending review, dated decision, native resume, preflight evidence and closure history before attributing each effect.",
+  "required_proof_path": "EVIDENCE/ISSUE-20261203T120436Z-claude-discovery-collision-authorization-attribution.json"
+}

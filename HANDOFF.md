@@ -4,20 +4,19 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-03T12:07:53Z` by agent:Codex-discovery-willow-18.
-- **Repository state:** Local branch `repair/effect-composition`, no upstream. Native event 58 was recorded from the clean review commit `5f47c2b819954185c7a0c4d9c92dd3bd2d319b59`. This record-only reconciliation covers the owning issue, signed evidence, handoff and owner checkpoint.
-- **Evidence cutoff:** Detached target `109d3bb3c4e08f0d777a66db20791249b360e083`, review round 18 and native event 58. [Signed observations](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md).
-- **External checks:** At the 11:58 UTC submission the recorded direct origin main was `5c5e102fa06864b95df53952e11f99cd34c012e9`. This offline review did not refresh remote state.
-- **Stale when:** Branch, files, remote, linked evidence, owner decision, host profile or milestone state changes.
+- **Snapshot updated UTC:** `2026-12-04T02:52:29Z` by agent:Codex-discovery-r2-attempt4.
+- **Repository state:** Local repair/effect-composition, native attempt 18 resumed by event 59. Source commit `e6c5cef03f330bf1966e23c781fd5abf24b3fe64` contains the terminal preflight and decision closure.
+- **Evidence cutoff:** [Actual version, model configuration and zero-launch outcome](EVIDENCE/discovery-attempt-18-collision-run2/preflight.json).
+- **External checks:** Direct origin main measured as 6be393892f69dda0c2f7a71592ab2a7a119ac27d on December 4 before recording the grant.
+- **Stale when:** Branch, files, model configuration, owner direction, attribution proof, remote or pipeline changes.
 
-Discovery attempt 18 is BLOCKED_HUMAN_AUTHORITY. Offline R2 repair is complete. The one open acceptance gap is a qualifying Claude automatic collision trace. Both profiles have three qualifying automatic sessions and manual fallback evidence. No background or live session is running for this review. The order-6 demonstration is authorized at attempt 0.
+The owner granted one k3 session and required a stop on profile mismatch. The version matched, both model configurations differed, and the prompt was never sent. No session, model probe, retry or scheduled job exists for the instruction. The discovery software and historical live matrix are unchanged. The required conclusive Claude collision observation is still missing; order 6 remains at attempt 0.
 
 ## Active Issues
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `BLOCKED` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Attempt 18 is blocked on live Claude collision evidence. Offline R2 is resolved. | [Round 18](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md). |
-| [`ISSUE-20261203T120436Z-claude-discovery-collision-authorization`](ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md) | `BLOCKED` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | One-shot Claude collision resource decision. | Owner records the bounded grant in this issue or leaves discovery blocked. |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Native attempt 18 resumed; run 2 stopped before launch on observed profile mismatch. | [Evidence](EVIDENCE/discovery-attempt-18-collision-run2/preflight.json) and [decision](ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md). |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -29,12 +28,13 @@ Discovery attempt 18 is BLOCKED_HUMAN_AUTHORITY. Offline R2 repair is complete. 
 
 ## Next Action
 
-Human owner MattSureham records whether to authorize one bounded Claude collision session in the [decision issue](ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md).
+An independent assessor inspects the three [authorization-issue effects](EVIDENCE/discovery-attempt-18-collision-run2/attribution-input.json) to complete the pending registry proof. The k3 run remains stopped.
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-04T02:52:29Z | agent:Codex-discovery-r2-attempt4 | Recorded the bounded grant, resumed native attempt 18 and preserved the profile-mismatch stop before any session. |
 | 2026-12-03T12:07:53Z | agent:Codex-discovery-willow-18 | Recorded round 18 and native event 58. Dispatcher selects human escalation for the one missing live observation. |
 | 2026-12-03T11:58:19Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 18 after checking 160 controls and all 152 archived records. |
 | 2026-12-03T11:49:14Z | agent:Codex-discovery-elm | Persisted the signed seventeenth review and recorded native event 55. The dispatcher selects an implementer for attempt 18. |

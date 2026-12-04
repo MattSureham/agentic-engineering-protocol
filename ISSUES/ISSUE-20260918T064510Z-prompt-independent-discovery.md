@@ -1008,6 +1008,14 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
       "recorded_by": "agent:Codex-history-peer-20261203",
       "from": "f1dfe216104744afcb0ddf51aa3b299602a3fd24",
       "to": "fa9a54af729f3ea12b37225f78ac9f69a4802708"
+    },
+    {
+      "issue": "ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md",
+      "from": "9f2c152bcce73f5096100a91cb1649ea67399f5d",
+      "to": "e6c5cef03f330bf1966e23c781fd5abf24b3fe64",
+      "paths": [],
+      "recorded_utc": "2026-12-04T02:52:29Z",
+      "recorded_by": "agent:Codex-discovery-r2-attempt4"
     }
   ]
 }
@@ -1179,3 +1187,7 @@ Event 53 opened a native retry after independent round 16. Every affirmative mea
 ## Attempt 18 offline repair and remaining coverage
 
 Native retry event 56 opened the repair of the round-17 authority ordering and stop process receipt findings. The archived Claude automatic collision observation lacks ordered recovery evidence. Three independent Claude sessions still cover its two supported starting directories. The remaining owner decision concerns one Claude collision session, zero Codex sessions, at most USD 0.75 and 600 seconds, with no automatic retry. No session was launched. [Offline verification, historical replay and exact stop conditions](../EVIDENCE/discovery-attempt-18/README.md)
+
+## Attempt 18 owner-directed collision preflight
+
+On 2026-12-04T02:52:29Z, the one-shot run-2 instruction stopped at the local profile check. Event 59 restored IN_PROGRESS with the original base and all earlier events. The historical k3 session has no new live witness. The immutable target recorded at the last review remains historical. No submission or acceptance follows this stop. The new SELF entry declares zero substantive paths and binds only its own authorization issue over the three observed changes. Its semantic proof awaits independent inspection. [Preflight observation](../EVIDENCE/discovery-attempt-18-collision-run2/preflight.json) · [Exact Git evidence for attribution](../EVIDENCE/discovery-attempt-18-collision-run2/attribution-input.json).
