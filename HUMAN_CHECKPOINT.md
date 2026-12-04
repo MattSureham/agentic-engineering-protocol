@@ -1,10 +1,10 @@
 # Human checkpoint
 
-Updated 2026-12-04T02:52:29Z by agent:Codex-discovery-r2-attempt4. Native event 59 resumed attempt 18 under the owner’s actual one-shot grant. The approved Claude Code version matched. The process configuration named deepseek-v4-pro and the user settings named k3.1-pro. The explicit stop fired before launch, so run 2 supplied no new witness. Zero Claude sessions, Codex sessions, retries and dollars. The prior independent review remains BLOCKED; order 6 stays at attempt 0. [Preflight](EVIDENCE/discovery-attempt-18-collision-run2/preflight.json) · [Owner decision](ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md).
+Updated 2026-12-04T03:13:05Z by agent:Codex-discovery-r2-attempt4. Independent assessor agent:Codex-cedar-collision-attribution signed all three changes to the Claude collision authorization issue at 2026-12-04T03:11:17Z. Read-only scope verification at `32e4644257a83aad6bd59dd8383bb5f674447072` returned one excluded path and three effects. No attribution is outstanding for that issue through the reviewed source. [Independent attribution](EVIDENCE/ISSUE-20261203T120436Z-claude-discovery-collision-authorization-attribution.json).
 
 ## Owner decisions
 
-The bounded execution instruction reached its terminal condition. Further live work requires the matching profile and a new explicit direction. The separate scope assessment needs a named independent participant to inspect the three exact Git effects. [Inspection packet](EVIDENCE/discovery-attempt-18-collision-run2/attribution-input.json).
+The owner authorized this offline attribution review separately. The prior Claude collision instruction ended at the local profile mismatch. Its recorded live usage is zero. Discovery attempt 18 remains IN_PROGRESS at event 59 and its last milestone review remains BLOCKED on a qualifying live observation. Further live execution requires the matching profile and explicit owner direction. [Preflight](EVIDENCE/discovery-attempt-18-collision-run2/preflight.json).
 
 ## History
 

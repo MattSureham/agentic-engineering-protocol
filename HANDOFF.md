@@ -4,9 +4,9 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-04T02:52:29Z` by agent:Codex-discovery-r2-attempt4.
-- **Repository state:** Local repair/effect-composition, native attempt 18 resumed by event 59. Source commit `e6c5cef03f330bf1966e23c781fd5abf24b3fe64` contains the terminal preflight and decision closure.
-- **Evidence cutoff:** [Actual version, model configuration and zero-launch outcome](EVIDENCE/discovery-attempt-18-collision-run2/preflight.json).
+- **Snapshot updated UTC:** `2026-12-04T03:13:05Z` by agent:Codex-discovery-r2-attempt4.
+- **Repository state:** Local repair/effect-composition. Discovery attempt 18 is IN_PROGRESS at native event 59. Independent review of the three authorization-issue edits is recorded at `32e4644257a83aad6bd59dd8383bb5f674447072`.
+- **Evidence cutoff:** [Independent attribution](EVIDENCE/ISSUE-20261203T120436Z-claude-discovery-collision-authorization-attribution.json) and the [terminal preflight](EVIDENCE/discovery-attempt-18-collision-run2/preflight.json).
 - **External checks:** Direct origin main measured as 6be393892f69dda0c2f7a71592ab2a7a119ac27d on December 4 before recording the grant.
 - **Stale when:** Branch, files, model configuration, owner direction, attribution proof, remote or pipeline changes.
 
@@ -28,12 +28,13 @@ The owner granted one k3 session and required a stop on profile mismatch. The ve
 
 ## Next Action
 
-An independent assessor inspects the three [authorization-issue effects](EVIDENCE/discovery-attempt-18-collision-run2/attribution-input.json) to complete the pending registry proof. The k3 run remains stopped.
+Wait for explicit owner direction on the missing Claude collision observation. The historical k3 profile would need to be available for any matching live run.
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-04T03:13:05Z | agent:Codex-discovery-r2-attempt4 | Verified the separately authorized independent attribution of the three decision-issue changes. The scope check at 32e4644 returned one excluded path and three effects. [Independent attribution](EVIDENCE/ISSUE-20261203T120436Z-claude-discovery-collision-authorization-attribution.json). |
 | 2026-12-04T02:52:29Z | agent:Codex-discovery-r2-attempt4 | Recorded the bounded grant, resumed native attempt 18 and preserved the profile-mismatch stop before any session. |
 | 2026-12-03T12:07:53Z | agent:Codex-discovery-willow-18 | Recorded round 18 and native event 58. Dispatcher selects human escalation for the one missing live observation. |
 | 2026-12-03T11:58:19Z | agent:Codex-discovery-r2-attempt4 | Submitted attempt 18 after checking 160 controls and all 152 archived records. |
