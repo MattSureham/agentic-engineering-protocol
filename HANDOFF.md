@@ -7,7 +7,7 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 - **Snapshot updated UTC:** `2026-12-07T06:10:59Z` by `agent:Codex-deepseek-batch-01`.
 - **Repository state:** On `repair/effect-composition`, discovery attempt 18 is `IN_PROGRESS` at event 59, base `e2d663ca065546f555c7c8a9626ef09139044ec1`. The [latest milestone review](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md) remains `BLOCKED`. Order 6 is at attempt 0.
 - **Evidence cutoff:** [DeepSeek owner decision](ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md) and [frozen inputs](EVIDENCE/discovery-deepseek-batch-01/freeze.json) at `c2ce5694c02df656d3ff6b2362bb00845d1a7118`; [independent attribution](EVIDENCE/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization-attribution.json) at `7789e02bb9098aa7106c51e05189c927ab2b4e47`. The prior k3 decision retains its three independently attributed edits.
-- **External check:** GitHub main read directly at `05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1` before this batch.
+- **External checks:** GitHub main read directly at `05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1` before this batch.
 - **Stale when:** A batch session starts or stops, any owner decision changes, or a newer scope verification, review, revision or remote observation exists.
 
 The owner approved one serial DeepSeek batch with the recorded limits and first-stop conditions. At this registration no tested session had started. The designated on-host ledger is `aep-claude-preparation-05d6671/deepseek/evidence/deepseek-v4-pro-batch-01/batch.json` under the Projects directory. Preserve its exclusive directory through closeout.
