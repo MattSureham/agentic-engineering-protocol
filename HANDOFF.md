@@ -4,10 +4,10 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-07T09:53:34Z` by `agent:Codex-deepseek-batch-01`.
+- **Snapshot updated UTC:** `2026-12-07T10:10:16Z` by `agent:Codex-deepseek-batch-01`.
 - **Repository state:** On `repair/effect-composition`, the offline profile preparation started from clean published `284a5c8d7adf55cc7fe2990a0dcdcc8cb542caa3`. Discovery attempt 18 is `IN_PROGRESS` at event 59. Base `e2d663ca065546f555c7c8a9626ef09139044ec1`, previous submitted target `109d3bb3c4e08f0d777a66db20791249b360e083`. [Last formal milestone review](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md) remains `BLOCKED` with one missing live observation. Order 6 remains `AUTHORIZED` at attempt 0.
-- **Evidence cutoff:** [New project/local Claude profile and offline controls](EVIDENCE/discovery-deepseek-batch-02/README.md), ten NOT_RUN. [Stopped DeepSeek batch](EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome) at `56587819dbc5418a9e6ecb2fde4d7c58152102e0`. [Independent outcome review](EVIDENCE/discovery-deepseek-batch-01/outcome-review.md) APPROVED the stop evidence with zero material findings, integrated at `6c3cca135c149f2bbfb018d1af6d98e828b5f69d`. [Native scope check](EVIDENCE/discovery-deepseek-batch-01/terminal-scope.json) covers three historical k3 and two DeepSeek issue changes. Both resource attributions are APPROVED with zero pending effects.
-- **External checks:** GitHub main read directly at `284a5c8d7adf55cc7fe2990a0dcdcc8cb542caa3` before preparing the new profile.
+- **Evidence cutoff:** [Isolated profile](EVIDENCE/discovery-deepseek-batch-02/README.md) at `691d020cea24722bad78595b1b77ef3d67380619`, [offline preparation review APPROVED / 0](EVIDENCE/discovery-deepseek-batch-02/review-round-3.md). All ten cases are NOT_RUN. [Batch 01](EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome) retains its original UNVERIFIED result. The two previously approved resource attributions have zero pending effects.
+- **External checks:** GitHub main read directly at `284a5c8d7adf55cc7fe2990a0dcdcc8cb542caa3` before the isolated profile update and again during closeout.
 - **Stale when:** The isolated profile, fixture or evaluator changes, the owner issues a fresh live grant, or later evidence changes the discovery result.
 
 The consumed batch started one Claude process on negative_collision. Frozen v18 returned UNVERIFIED after the SessionStart hook error and memoryd init failure. All other cases were NOT_RUN, including the automatic adapter-removed observation. Actual supplier usage and charges are unknown. The [original grant](ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md) is CLOSED. Historical Codex and k3 evidence keep their existing classifications. The owner placed memoryd outside AEP discovery. The new profile isolates its MCP server, personal hooks and user instructions while retaining native repository discovery. Host repair and MCP connectivity belong to the separate memory project.
@@ -34,6 +34,7 @@ Obtain the owner’s decision on the [prepared serial batch using the isolated C
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-07T10:10:16Z | agent:Codex-deepseek-batch-01 | Recorded independent APPROVED / 0 for the offline profile after the failure-path and permissions corrections. Actual tested sessions remain zero. [Review](EVIDENCE/discovery-deepseek-batch-02/review-round-3.md) · [Verification](EVIDENCE/discovery-deepseek-batch-02/verification.json). |
 | 2026-12-07T09:53:34Z | agent:Codex-deepseek-batch-01 | Recorded the owner’s scope clarification and prepared the isolated DeepSeek profile. Verified native CLI source selection and all ten frozen fixtures offline. Zero tested sessions. [Checks](EVIDENCE/discovery-deepseek-batch-02/offline-checks.json). |
 | 2026-12-07T06:28:23Z | agent:Codex-deepseek-batch-01 | Recorded one Claude init, nine unstarted cases, independent outcome and attribution reviews, and unchanged native history. [Terminal batch evidence](EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome). |
 | 2026-12-07T06:10:59Z | agent:Codex-deepseek-batch-01 | Registered the first independently attributed DeepSeek decision effect; froze the ten cases before launch. |

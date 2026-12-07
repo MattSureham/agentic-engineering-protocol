@@ -10,7 +10,7 @@
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-12-07T09:45:35Z`
+- **Updated UTC:** `2026-12-07T10:10:16Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -1130,6 +1130,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-07T06:23:38Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Extended the existing DeepSeek resource entry through its independently attributed closure at 56587819. Two signed parent-relative effects, zero outstanding. The discovery scope and machine state retain their accepted values. [Attribution](../EVIDENCE/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization-attribution.json) · [Offline verification](../EVIDENCE/discovery-deepseek-batch-01/offline-validation.json). |
 | `2026-12-07T09:45:35Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Owner clarified the discovery boundary. Prepare a separate Claude 2.1.118 / DeepSeek profile offline with private per-process settings, excluding memoryd MCP, its hooks and personal memory instructions. Preserve project discovery, permissions, fixtures, prompts and v18. The prior host-repair next action is superseded. This direction authorizes offline preparation only. |
 | `2026-12-07T10:03:20Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | The [independent offline profile review](../EVIDENCE/discovery-deepseek-batch-02/review-round-1.md) found three material preparation defects. Added durable child-start counting, terminating-signal group cleanup and a check against dropping existing non-memory restrictions. Local-only regressions exercised these paths. No lifecycle transition or tested session. |
+| `2026-12-07T10:10:16Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Reconciled both [round-2 findings](../EVIDENCE/discovery-deepseek-batch-02/review-round-2.md). The [independent third review](../EVIDENCE/discovery-deepseek-batch-02/review-round-3.md) returned APPROVED / 0 for the offline profile at 691d020cea24722bad78595b1b77ef3d67380619. Zero new tested sessions. The formal round-18 live gap is still open. |
 
 ## Closure checklist
 
