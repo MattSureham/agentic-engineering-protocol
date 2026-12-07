@@ -46,8 +46,11 @@ def capture(argv, child, work, output, receipt, *, save, now, stop_type, seconds
                 process = subprocess.Popen(argv, cwd=work, env=child, stdin=subprocess.DEVNULL,
                                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
                 files = {process.stdout: raw, process.stderr: errors}
-                save(output / "process-start.json", {"pid": process.pid, "session_id": receipt.session, "utc": now()})
-                on_started()
+                start = {"pid": process.pid, "session_id": receipt.session, "utc": now()}
+                try:
+                    save(output / "process-start.json", start)
+                finally:
+                    on_started(start)
             with selectors.DefaultSelector() as watcher:
                 for stream in files:
                     watcher.register(stream, selectors.EVENT_READ)
@@ -88,11 +91,11 @@ def capture(argv, child, work, output, receipt, *, save, now, stop_type, seconds
             stop = str(exc) if isinstance(exc, stop_type) else stop_reason(exc)
         finally:
             if process is not None:
-                if stop or process.poll() is None:
-                    try:
-                        os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
+                # The leader can exit 0 while another member of this case's group continues mutating the fixture.
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
                 process.wait()
                 for stream, destination in files.items():
                     try:

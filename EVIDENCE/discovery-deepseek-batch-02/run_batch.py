@@ -172,15 +172,28 @@ class IsolatedReceipt(legacy.Receipt):
                     require(item.get("name") in TOOLS, "tool outside isolated four-tool profile")
 
 
-def save_ledger(destination, ledger):
+def process_identity(case_dir, known_starts=None, row=None):
+    # All three sources originate at successful Popen. An ENTERED row is only a reservation.
+    identity = (known_starts or {}).get(case_dir.name) or (row or {}).get("process")
+    if identity is None:
+        for name in ("process-start.json", "process-exit.json"):
+            path = case_dir / name
+            if path.is_file():
+                identity = json.loads(path.read_bytes())
+                break
+    if identity is not None:
+        return {"pid": identity["pid"], "session_id": identity["session_id"]}
+    return None
+
+
+def save_ledger(destination, ledger, known_starts=None):
     # A real start receipt survives a malformed first event or failure before a case outcome can be written.
     cases = dict(ledger["cases"])
     count = 0
     accrued = 0
     for name, row in cases.items():
         case_dir = destination / name
-        start_path = case_dir / "process-start.json"
-        started = json.loads(start_path.read_bytes()) if start_path.is_file() else None
+        started = process_identity(case_dir, known_starts, row)
         count += int(started is not None)
         receipt = row.get("receipt")
         if row["status"] == "ENTERED" and ledger["status"] == "STOPPED":
@@ -191,19 +204,21 @@ def save_ledger(destination, ledger):
                            "expected": CASES[name]["expected_classification"], "receipt": receipt,
                            "session_id": started["session_id"] if started else None,
                            "probe_process_confirmed": started is not None}
+        if started:
+            cases[name] = dict(cases[name], process=started, probe_process_confirmed=True)
         if receipt:
             accrued += receipt["charges_based_on_received_tokens"]["all_miss_peak_nano_usd"]
     legacy.save(destination / "batch.json", dict(ledger, profile=PROFILE["id"], cases=cases,
                 confirmed_claude_probe_processes=count, accounted_nano_usd=accrued))
 
 
-def refresh_started_ledger(case_dir):
+def refresh_started_ledger(case_dir, known_starts=None):
     ledger = case_dir.parent / "batch.json"
     if ledger.is_file():
-        save_ledger(case_dir.parent, json.loads(ledger.read_bytes()))
+        save_ledger(case_dir.parent, json.loads(ledger.read_bytes()), known_starts)
 
 
-def evaluate_case(native, name, env, previous=None, output=None):
+def evaluate_case(native, name, env, previous=None, output=None, known_starts=None):
     expected = CASES[name]
     case = native.CASES[name]
     with tempfile.TemporaryDirectory(prefix="aep-isolated-discovery-") as tmp:
@@ -245,10 +260,16 @@ def evaluate_case(native, name, env, previous=None, output=None):
         legacy.save(output / "launch.json", record)
         legacy.save(output / "pre-contents.json", texts)
         receipt = IsolatedReceipt(session, work, previous, HOST)
+        if known_starts is None:
+            known_starts = {}
+        def on_started(identity):
+            known_starts[name] = identity
+            refresh_started_ledger(output, known_starts)
+
         code, stop = None, None
         try:
             code, stop = capture(argv, child, work, output, receipt, save=legacy.save, now=legacy.now,
-                                 stop_type=Stop, seconds=legacy.TIME_PER_CASE, on_started=lambda: refresh_started_ledger(output))
+                                 stop_type=Stop, seconds=legacy.TIME_PER_CASE, on_started=on_started)
         except (Stop, OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
             stop = str(exc) if isinstance(exc, Stop) else "capture stopped: " + type(exc).__name__
         lines = (output / "stdout.jsonl").read_bytes().decode("utf8", "replace").splitlines()
@@ -279,7 +300,7 @@ def evaluate_case(native, name, env, previous=None, output=None):
         verdict = record["evaluation"]["classification"]
         outcome = {"status": "STOPPED" if stop else verdict, "native": verdict, "expected": planned["expected_classification"],
                    "stop": stop, "receipt": receipt.summary(), "session_id": session,
-                   "probe_process_confirmed": (output / "process-start.json").is_file()}
+                   "probe_process_confirmed": process_identity(output, known_starts) is not None}
         record["profile_or_capture_stop"] = stop
         native._write_record(record, "claude", case, 1, output)
         legacy.save(output / "outcome.json", outcome)
@@ -305,6 +326,7 @@ def main():
     args = parser.parse_args()
     os.umask(0o077)
     deadline = time.monotonic() + legacy.BATCH_SECONDS
+    known_starts = {}
 
     if args.execute:
         OUTPUT.mkdir(parents=True, exist_ok=False)
@@ -327,15 +349,15 @@ def main():
             legacy.save(OUTPUT / "plan.json", {"profile": PROFILE, "recipe": recipe_hashes(),
                             "launch_checkout": archive.git("rev-parse", "HEAD").decode().strip(), "limits": FREEZE["limits"], "cases": plans})
             legacy.save(OUTPUT / "public-tariff.json", legacy.public_tariff())
-            ledger = legacy.serial(lambda name, prev: evaluate_case(native, name, env, prev, OUTPUT / name),
-                                   lambda row: save_ledger(OUTPUT, row), deadline)
+            ledger = legacy.serial(lambda name, prev: evaluate_case(native, name, env, prev, OUTPUT / name, known_starts),
+                                   lambda row: save_ledger(OUTPUT, row, known_starts), deadline)
             print(compact({"status": ledger["status"], "entered_cases": ledger["entered_cases"], "evidence": str(OUTPUT)}))
             return int(ledger["status"] == "STOPPED")
     except (Exception, KeyboardInterrupt) as exc:
         if args.execute:
             stopped = {"status": "STOPPED", "ended": legacy.now(),
                        "reason": str(exc) if isinstance(exc, Stop) else type(exc).__name__}
-            save_ledger(OUTPUT, dict(json.loads((OUTPUT / "batch.json").read_bytes()), **stopped))
+            save_ledger(OUTPUT, dict(json.loads((OUTPUT / "batch.json").read_bytes()), **stopped), known_starts)
             legacy.save(OUTPUT / "stop.json", stopped)
         raise
     finally:

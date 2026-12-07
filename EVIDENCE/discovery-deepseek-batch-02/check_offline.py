@@ -181,22 +181,30 @@ def resource_controls(stage):
         raise ValueError("an independent personal policy would have been silently dropped")
 
     # Real local subprocess, synthetic output. No model CLI or provider configuration enters these processes.
-    def exercise(label, argv, fail_after=False):
+    def exercise(label, argv, fail_after=False, lost_receipts=()):
         destination = stage / label
         destination.mkdir()
+        known_starts = {}
+        def save(path, data):
+            if path.name in lost_receipts:
+                raise OSError("synthetic receipt write failure")
+            batch.legacy.save(path, data)
         def run(name, previous):
             output = destination / name
             output.mkdir()
             receipt = batch.IsolatedReceipt("offline-child", stage, previous, batch.HOST)
+            def acknowledge(start):
+                known_starts[name] = start
+                batch.refresh_started_ledger(output, known_starts)
             code, reason = batch.capture(argv, {"PATH": "/usr/bin:/bin"}, stage, output, receipt,
-                                         save=batch.legacy.save, now=batch.legacy.now, stop_type=batch.Stop, seconds=5,
-                                         on_started=lambda: batch.refresh_started_ledger(output))
+                                         save=save, now=batch.legacy.now, stop_type=batch.Stop, seconds=5,
+                                         on_started=acknowledge)
             assert code is not None and reason
             if fail_after:
                 raise ValueError("offline post-processing failure")
             return {"status": "STOPPED", "native": "UNVERIFIED", "stop": reason, "receipt": receipt.summary(),
-                    "session_id": receipt.session, "probe_process_confirmed": (output / "process-start.json").is_file()}
-        batch.legacy.serial(run, lambda row: batch.save_ledger(destination, row), time.monotonic() + 10)
+                    "session_id": receipt.session, "probe_process_confirmed": batch.process_identity(output, known_starts) is not None}
+        batch.legacy.serial(run, lambda row: batch.save_ledger(destination, row, known_starts), time.monotonic() + 10)
         result = json.loads((destination / "batch.json").read_bytes())
         first = result["cases"]["negative_collision"]
         check(label, result["entered_cases"] == 1 and result["status"] == first["status"] == "STOPPED"
@@ -213,6 +221,13 @@ def resource_controls(stage):
           and (case / "process-exit.json").is_file())
     count, first, case = exercise("missing-executable", [str(stage / "nonexistent")])
     check("uncreated process counted", count == 0 and not first["probe_process_confirmed"] and not (case / "process-start.json").exists())
+    for label, missing in (("lost-start", ("process-start.json",)), ("lost-start-and-exit", ("process-start.json", "process-exit.json"))):
+        count, first, case = exercise(label, program, fail_after=True, lost_receipts=missing)
+        check("lost durable receipt lost actual launch", count == 1 and first["probe_process_confirmed"]
+              and first["process"]["pid"] > 0 and all(not (case / n).exists() for n in missing))
+        if len(missing) == 1:
+            # Reconstruct again after discarding both in-memory confirmation and the enriched case row.
+            check("exit receipt alone failed to attest spawn", batch.process_identity(case) == first["process"])
     signals = (signal.SIGTERM, signal.SIGHUP, signal.SIGINT, signal.SIGALRM)
     previous_handlers = {sig: signal.getsignal(sig) for sig in signals}
     try:
@@ -228,8 +243,54 @@ def resource_controls(stage):
         for sig, handler in previous_handlers.items():
             signal.signal(sig, handler)
     return {"malformed_first_event": 1, "postprocessing_error": 1, "Popen_failed": 0,
+            "single_start_write_failure": 1, "start_and_exit_write_failure_with_in_memory_ack": 1,
             "SIGTERM_and_SIGHUP": "both children killed and reaped, exit -9 and terminal ledger recorded",
             "remaining_NOT_RUN_per_control": 9, "tested_model_sessions": 0}
+
+
+def normal_exit_group_control(stage):
+    # An exited group leader has a valid terminal message. Its child closes the pipes and would mutate later.
+    directory = stage / "normal-exit-group"
+    directory.mkdir()
+    child_info = directory / "child-group.json"
+    leaked = directory / "late-write"
+    program = """
+import json, os, sys, time
+from pathlib import Path
+r, w = os.pipe()
+if os.fork() == 0:
+    os.close(r)
+    null = os.open(os.devnull, os.O_RDWR)
+    for fd in (0, 1, 2):
+        os.dup2(null, fd)
+    Path(sys.argv[1]).write_text(json.dumps({"pid": os.getpid(), "pgid": os.getpgrp()}))
+    os.write(w, b"x")
+    os.close(w)
+    time.sleep(0.4)
+    Path(sys.argv[2]).touch()
+    os._exit(0)
+os.close(w)
+if os.read(r, 1) != b"x":
+    sys.exit(1)
+print("synthetic terminal", flush=True)
+"""
+    class LocalReceipt:
+        session = "local-group"
+        terminal = False
+        def observe(self, line):
+            check("synthetic terminal bytes", line == b"synthetic terminal")
+            self.terminal = True
+        def summary(self):
+            return {"terminal_result_seen": self.terminal}
+    code, reason = batch.capture([sys.executable, "-I", "-c", program, str(child_info), str(leaked)],
+                                 {"PATH": "/usr/bin:/bin"}, stage, directory, LocalReceipt(),
+                                 save=batch.legacy.save, now=batch.legacy.now, stop_type=batch.Stop,
+                                 seconds=5, on_started=lambda start: None)
+    leader = json.loads((directory / "process-start.json").read_bytes())["pid"]
+    child = json.loads(child_info.read_bytes())
+    time.sleep(0.55)
+    check("same-group child survived direct exit", code == 0 and reason is None and child["pgid"] == leader
+          and child["pid"] != leader and not leaked.exists())
 
 
 def main():
@@ -249,6 +310,8 @@ def main():
         native_paths = compiled_source_checks()
         controls = receipt_controls()
         accounting = resource_controls(stage)
+        normal_exit_group_control(stage)
+        accounting["normal_leader_exit"] = "same-group descendant stopped before subsequent fixture evaluation"
         fixtures, collision_argv = fixture_checks(stage, env)
     check("global config/instructions changed", before == personal_snapshot())
     check("batch output reservation changed", output_before == batch.OUTPUT.exists())
