@@ -10,7 +10,7 @@
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-12-07T06:23:38Z`
+- **Updated UTC:** `2026-12-07T09:45:35Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -1128,6 +1128,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-07T06:07:21Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Implementation handover for attempt 18 from agent:Codex-discovery-r2-attempt4 at 05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1. The owner assigned this bounded DeepSeek batch to the current coordinator. Recovered event 59, original base and previous target. Taking over evidence and publication with a distinct contributor identity. [Resource decision](ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md) and [fixed inputs](../EVIDENCE/discovery-deepseek-batch-01/freeze.json). |
 | `2026-12-07T06:19:23Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | DeepSeek batch stopped at first-case init with memoryd failed. Native v18 UNVERIFIED, one Claude process and nine NOT_RUN. Event 59 and the previous submitted target are preserved. [Ledger, receipts and offline replay](../EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome). |
 | `2026-12-07T06:23:38Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Extended the existing DeepSeek resource entry through its independently attributed closure at 56587819. Two signed parent-relative effects, zero outstanding. The discovery scope and machine state retain their accepted values. [Attribution](../EVIDENCE/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization-attribution.json) · [Offline verification](../EVIDENCE/discovery-deepseek-batch-01/offline-validation.json). |
+| `2026-12-07T09:45:35Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Owner clarified the discovery boundary. Prepare a separate Claude 2.1.118 / DeepSeek profile offline with private per-process settings, excluding memoryd MCP, its hooks and personal memory instructions. Preserve project discovery, permissions, fixtures, prompts and v18. The prior host-repair next action is superseded. This direction authorizes offline preparation only. |
 
 ## Closure checklist
 
@@ -1202,3 +1203,7 @@ Native retry event 56 opened the repair of the round-17 authority ordering and s
 ## Attempt 18 owner-directed collision preflight
 
 On 2026-12-04T02:52:29Z, the one-shot run-2 instruction stopped at the local profile check. Event 59 restored IN_PROGRESS with the original base and all earlier events. The historical k3 session has no new live witness. The immutable target recorded at the last review remains historical. No submission or acceptance follows this stop. The new SELF entry declares zero substantive paths and binds only its own authorization issue over the three observed changes. Its semantic proof awaits independent inspection. [Preflight observation](../EVIDENCE/discovery-attempt-18-collision-run2/preflight.json) · [Exact Git evidence for attribution](../EVIDENCE/discovery-attempt-18-collision-run2/attribution-input.json).
+
+## Attempt 18 offline isolation of personal memory
+
+The owner confirmed that memoryd and long-term-mem are separate, unfinished work outside discovery acceptance. This supersedes the prior handoff recommendation to repair the host. Under the accepted discovery ADR, the new proposed Claude 2.1.118 / DeepSeek profile uses project/local loading, a fresh per-case configuration directory and explicit empty MCP. All ten transformed inputs match the prior freeze. The default permissions, four tools, ordinary and manual prompts, v18 evaluator and acceptance criteria remain in force. The owner requested offline preparation. All ten cases remain NOT_RUN pending a fresh resource decision. Batch 01 retains its original inputs and UNVERIFIED stop. [New profile and offline evidence](../EVIDENCE/discovery-deepseek-batch-02/README.md) · [Historical stop](../EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome)

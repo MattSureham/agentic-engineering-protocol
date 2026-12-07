@@ -4,19 +4,19 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-07T06:28:23Z` by `agent:Codex-deepseek-batch-01`.
-- **Repository state:** Discovery attempt 18 is `IN_PROGRESS` at event 59. Base `e2d663ca065546f555c7c8a9626ef09139044ec1`, previous submitted target `109d3bb3c4e08f0d777a66db20791249b360e083`. [Last formal milestone review](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md) remains `BLOCKED` with one missing live observation. Order 6 remains `AUTHORIZED` at attempt 0.
-- **Evidence cutoff:** [Stopped DeepSeek batch](EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome) at `56587819dbc5418a9e6ecb2fde4d7c58152102e0`. [Independent outcome review](EVIDENCE/discovery-deepseek-batch-01/outcome-review.md) APPROVED the stop evidence with zero material findings, integrated at `6c3cca135c149f2bbfb018d1af6d98e828b5f69d`. [Native scope check](EVIDENCE/discovery-deepseek-batch-01/terminal-scope.json) covers three historical k3 and two DeepSeek issue changes. Both resource attributions are APPROVED with zero pending effects.
-- **External checks:** GitHub main read directly at `3ed17a7d05f571a2991765958b9bd492735a5b01` before the live batch and again before final closeout.
-- **Stale when:** A later change supersedes these receipts, the host dependency is repaired, or the owner issues another resource decision.
+- **Snapshot updated UTC:** `2026-12-07T09:53:34Z` by `agent:Codex-deepseek-batch-01`.
+- **Repository state:** On `repair/effect-composition`, the offline profile preparation started from clean published `284a5c8d7adf55cc7fe2990a0dcdcc8cb542caa3`. Discovery attempt 18 is `IN_PROGRESS` at event 59. Base `e2d663ca065546f555c7c8a9626ef09139044ec1`, previous submitted target `109d3bb3c4e08f0d777a66db20791249b360e083`. [Last formal milestone review](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md) remains `BLOCKED` with one missing live observation. Order 6 remains `AUTHORIZED` at attempt 0.
+- **Evidence cutoff:** [New project/local Claude profile and offline controls](EVIDENCE/discovery-deepseek-batch-02/README.md), ten NOT_RUN. [Stopped DeepSeek batch](EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome) at `56587819dbc5418a9e6ecb2fde4d7c58152102e0`. [Independent outcome review](EVIDENCE/discovery-deepseek-batch-01/outcome-review.md) APPROVED the stop evidence with zero material findings, integrated at `6c3cca135c149f2bbfb018d1af6d98e828b5f69d`. [Native scope check](EVIDENCE/discovery-deepseek-batch-01/terminal-scope.json) covers three historical k3 and two DeepSeek issue changes. Both resource attributions are APPROVED with zero pending effects.
+- **External checks:** GitHub main read directly at `284a5c8d7adf55cc7fe2990a0dcdcc8cb542caa3` before preparing the new profile.
+- **Stale when:** The isolated profile, fixture or evaluator changes, the owner issues a fresh live grant, or later evidence changes the discovery result.
 
-The consumed batch started one Claude process on negative_collision. Frozen v18 returned UNVERIFIED after the SessionStart hook error and memoryd init failure. All other cases were NOT_RUN, including the automatic adapter-removed observation. Actual supplier usage and charges are unknown. The [original grant](ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md) is CLOSED. Historical Codex and k3 evidence keep their existing classifications.
+The consumed batch started one Claude process on negative_collision. Frozen v18 returned UNVERIFIED after the SessionStart hook error and memoryd init failure. All other cases were NOT_RUN, including the automatic adapter-removed observation. Actual supplier usage and charges are unknown. The [original grant](ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md) is CLOSED. Historical Codex and k3 evidence keep their existing classifications. The owner placed memoryd outside AEP discovery. The new profile isolates its MCP server, personal hooks and user instructions while retaining native repository discovery. Host repair and MCP connectivity belong to the separate memory project.
 
 ## Active Issues
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Qualified Claude collision observation still missing. One DeepSeek process stopped at initialization. | [Raw receipts and verification](EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome) · [host dependency](EVIDENCE/discovery-deepseek-batch-01/host-linkage.json) |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Qualified Claude collision observation still missing. The isolated profile is prepared offline. | [Batch 01 receipts](EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome) · [Batch 02 commands and bounds](EVIDENCE/discovery-deepseek-batch-02/README.md#commands-and-bounds) |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -28,12 +28,13 @@ The consumed batch started one Claude process on negative_collision. Frozen v18 
 
 ## Next Action
 
-Restore the local Node/simdjson dependency and verify the SessionStart hook and memoryd MCP handshake offline. A further live batch requires a fresh decision from the human owner.
+Obtain the owner’s decision on the [prepared serial batch using the isolated Claude profile](EVIDENCE/discovery-deepseek-batch-02/README.md#commands-and-bounds).
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-07T09:53:34Z | agent:Codex-deepseek-batch-01 | Recorded the owner’s scope clarification and prepared the isolated DeepSeek profile. Verified native CLI source selection and all ten frozen fixtures offline. Zero tested sessions. [Checks](EVIDENCE/discovery-deepseek-batch-02/offline-checks.json). |
 | 2026-12-07T06:28:23Z | agent:Codex-deepseek-batch-01 | Recorded one Claude init, nine unstarted cases, independent outcome and attribution reviews, and unchanged native history. [Terminal batch evidence](EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome). |
 | 2026-12-07T06:10:59Z | agent:Codex-deepseek-batch-01 | Registered the first independently attributed DeepSeek decision effect; froze the ten cases before launch. |
 | 2026-12-04T03:26:11Z | agent:Codex-discovery-r2-attempt4 | Reconciled the independent attribution and the discovery milestone review for publication. |

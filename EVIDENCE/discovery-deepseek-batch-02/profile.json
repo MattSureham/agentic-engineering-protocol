@@ -1,0 +1,25 @@
+{
+  "id": "claude-2.1.118-deepseek-v4-pro-project-local",
+  "cli": "/opt/homebrew/bin/claude",
+  "binary_sha256": "54e5d3f65109b89c6046f47440944d52906c662d1e51748f620a430d26ad3665",
+  "model": "deepseek-v4-pro",
+  "endpoint": "https://api.deepseek.com/anthropic",
+  "input_revision": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
+  "setting_sources": ["project", "local"],
+  "mcp_config": {"mcpServers": {}},
+  "permission_mode": "default",
+  "flag_settings": {
+    "effortLevel": "max",
+    "attribution": {"commit": "", "pr": ""},
+    "includeCoAuthoredBy": false,
+    "autoMemoryEnabled": false,
+    "skipDangerousModePermissionPrompt": true,
+    "env": {
+      "ENABLE_TOOL_SEARCH": "true",
+      "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+      "CLAUDE_CODE_MAX_RETRIES": "0"
+    }
+  },
+  "excluded_personal_skills": ["memory-recall", "memory-remember", "memory-forget"],
+  "one_shot_evidence_directory_under_user_home": "Projects/aep-claude-preparation-05d6671/deepseek/evidence/deepseek-v4-pro-batch-02"
+}
