@@ -1,0 +1,27 @@
+{
+  "observed_utc": "2026-12-07T06:19:23Z",
+  "method": "Read executable symlink targets and shebangs, inspect Mach-O dependencies with otool -L, and list the actual library directory. No clients started.",
+  "clients": {
+    "memoryctl": {
+      "resolved": "/Users/matthew/Projects/long-term-mem/dist/cli.js",
+      "shebang": "#!/usr/bin/env node"
+    },
+    "memory-mcp": {
+      "resolved": "/Users/matthew/Projects/long-term-mem/dist/mcp/server.js",
+      "shebang": "#!/usr/bin/env node"
+    }
+  },
+  "node": "/opt/homebrew/Cellar/node@22/22.22.0_1/bin/node",
+  "linked_simdjson": [
+    "/opt/homebrew/opt/simdjson/lib/libsimdjson.30.dylib (compatibility version 30.0.0, current version 30.0.0)"
+  ],
+  "required_library": "/opt/homebrew/opt/simdjson/lib/libsimdjson.30.dylib",
+  "required_library_exists": false,
+  "installed_simdjson_dylibs": [
+    "libsimdjson.38.0.0.dylib",
+    "libsimdjson.38.dylib",
+    "libsimdjson.dylib"
+  ],
+  "direct_observation": "SessionStart hook error names this Node and missing library. Claude init reports memoryd failed.",
+  "inference": "Both clients use the same unavailable Node dependency. The raw stream contains no separate memory-mcp stderr."
+}

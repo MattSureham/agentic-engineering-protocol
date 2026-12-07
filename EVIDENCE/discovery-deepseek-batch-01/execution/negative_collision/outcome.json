@@ -1,0 +1,21 @@
+{
+  "status": "STOPPED",
+  "native": "UNVERIFIED",
+  "stop": "init version, permissions or instruction/tool environment changed",
+  "expected": "PASS",
+  "receipt": {
+    "init_model": "deepseek-v4-pro",
+    "assistant_model_counts": {},
+    "usage_model": null,
+    "terminal_result_seen": false,
+    "cli_reported_usd": null,
+    "terminal_tokens": null,
+    "charges_based_on_received_tokens": {
+      "tariff_peak_nano_usd": 0,
+      "all_miss_peak_nano_usd": 0
+    },
+    "provider_invoice": "not_observed"
+  },
+  "session_id": "5248230c-7f69-461e-a2ae-9d2ba68a0416",
+  "probe_process_confirmed": true
+}

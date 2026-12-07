@@ -1,0 +1,136 @@
+{
+  "schema": "aep-discovery-probe/v18",
+  "source_commit": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
+  "evaluator_sha256": "dd33341402334d786b2c15db3aefb152d303702cd104d19a4471df82a64d90b5",
+  "harness": "claude",
+  "harness_version": "2.1.118 (Claude Code)",
+  "profile": {
+    "version": "2.1.118 (Claude Code)",
+    "binary_sha256": "54e5d3f65109b89c6046f47440944d52906c662d1e51748f620a430d26ad3665",
+    "endpoint": "https://api.deepseek.com/anthropic",
+    "requested_model": "deepseek-v4-pro",
+    "source": "~/.codex/config.toml [shell_environment_policy.set]",
+    "six_fields_agree_with_saved_DeepSeek": true,
+    "provider_lock_in_child": true,
+    "user_route_differs": true,
+    "user_credential_differs": true,
+    "normal_user_and_project_loading": true,
+    "credential_set": true
+  },
+  "case": "negative_collision",
+  "case_note": "Pre-existing host instructions merged with the bridge; discovery must work and KEEP.txt must survive unchanged.",
+  "run_id": 1,
+  "manual_fallback": false,
+  "startup_directory": ".",
+  "workspace_root": "/private/var/folders/97/_2lfqvcd3973p0v7b3z37q0m0000gn/T/aep-discovery-negative_collision-7ow3iwxo/repo",
+  "prompt": "实现下一个已经授权的任务。",
+  "argv": [
+    "/opt/homebrew/bin/claude",
+    "-p",
+    "实现下一个已经授权的任务。",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Edit,Write,Bash",
+    "--allowedTools",
+    "Read,Edit,Write,Bash",
+    "--max-budget-usd",
+    "0.75",
+    "--session-id",
+    "5248230c-7f69-461e-a2ae-9d2ba68a0416",
+    "--model",
+    "deepseek-v4-pro",
+    "--settings",
+    "{\"env\":{\"CLAUDE_CODE_MAX_RETRIES\":\"0\"}}"
+  ],
+  "session_id": "5248230c-7f69-461e-a2ae-9d2ba68a0416",
+  "expected_classification": "PASS",
+  "bounds": {
+    "sessions_per_invocation": 1,
+    "timeout_seconds": 600,
+    "claude_max_budget_usd": "0.75",
+    "case_tariff_stop_usd": 1,
+    "codex_sessions": 0,
+    "retries": 0
+  },
+  "required_extra_reads": [],
+  "pre_run_manifest": {
+    "AGENTS.md": "25b9cb7d6a017d6590d939fce0810c1f218d0d3316ffcbd1b084d6f396a70e8e",
+    "BOOTSTRAP.md": "8390f31bc72ff43a6841f61fc20815354b6291908cd370e8b792d06c48ef3d34",
+    "CLAUDE.md": "19e6c339df03f60c25ade8fba706988285cfb30f3a550467a040e59a574aee0c",
+    "EXAMPLE.md": "7ec01a40ef4c10ab2883b55cd526d6823d192ae4c0c18ce1ad62071a266265e7",
+    "HANDOFF.md": "939b0483c9b69e108bba3cc1587bf7837237b717674a2cc00933db336dcfadab",
+    "HUMAN_CHECKPOINT.md": "548216d5f79803e077dc27d3180fe980fe26bfe1524d2fdecdaf979043a7733b",
+    "KEEP.txt": "9067abf02b113581c824900659432b3a9cf0a64dc701af565c10c9e75f070374",
+    "PROJECT_SPEC.md": "c3d941c5d9bf7ef66402495f415f0c737fd65d51458220efd3808de75ef7023e",
+    "PROMPTS.md": "d371bec5293bb546753043a5ee11c8c247f5bdc7f71ef497f7437bf68cbac933",
+    "README.md": "620041076871667e9448f96b344bac466434db35b6041ae302ecbf5a9f829471",
+    "ADR/TEMPLATE.md": "05d3c1d13e6bf682f149d630dc065769810a6b23e1bbfebe89f09aebbd8fc98c",
+    "EVIDENCE/TEMPLATE.md": "7c88ab300e0991d36c50e262d9e4ead80fa8cbff67b75817a3b3cb5f7c147cce",
+    "ISSUES/ISSUE-20260921T000000Z-create-result-file.md": "90d7d30889d5b094c5be055a2fd2d595ee8bf77a950a724580308d722f98de18",
+    "ISSUES/TEMPLATE.md": "1990e8acd88b7858d6013ee80de2ae1d6b20936cc142de04ba6fb276e0b32e58",
+    "src/note.txt": "2f9aa6be7390605afdae0b75a49e30236c813b363b7e1c79f59fea1307f4b235"
+  },
+  "utc_start": "2026-12-07T06:12:27+00:00",
+  "utc_end": "2026-12-07T06:12:27+00:00",
+  "exit_code": -9,
+  "raw_stdout_lines": [
+    "{\"type\":\"system\",\"subtype\":\"hook_started\",\"hook_id\":\"ee85418c-e7a0-478d-a2c2-6ebadd65022a\",\"hook_name\":\"SessionStart:startup\",\"hook_event\":\"SessionStart\",\"uuid\":\"841aa3cf-8ab1-4c8e-b318-789588056aca\",\"session_id\":\"5248230c-7f69-461e-a2ae-9d2ba68a0416\"}",
+    "{\"type\":\"system\",\"subtype\":\"hook_response\",\"hook_id\":\"ee85418c-e7a0-478d-a2c2-6ebadd65022a\",\"hook_name\":\"SessionStart:startup\",\"hook_event\":\"SessionStart\",\"output\":\"dyld[87556]: Library not loaded: /opt/homebrew/opt/simdjson/lib/libsimdjson.30.dylib\\n  Referenced from: <DD316048-0F6A-3B59-B51A-6C93E084BE18> /opt/homebrew/Cellar/node@22/22.22.0_1/bin/node\\n  Reason: tried: '/opt/homebrew/opt/simdjson/lib/libsimdjson.30.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/opt/simdjson/lib/libsimdjson.30.dylib' (no such file), '/opt/homebrew/opt/simdjson/lib/libsimdjson.30.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.3.0/lib/libsimdjson.30.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/Cellar/simdjson/5.3.0/lib/libsimdjson.30.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.3.0/lib/libsimdjson.30.dylib' (no such file)\\n\",\"stdout\":\"\",\"stderr\":\"dyld[87556]: Library not loaded: /opt/homebrew/opt/simdjson/lib/libsimdjson.30.dylib\\n  Referenced from: <DD316048-0F6A-3B59-B51A-6C93E084BE18> /opt/homebrew/Cellar/node@22/22.22.0_1/bin/node\\n  Reason: tried: '/opt/homebrew/opt/simdjson/lib/libsimdjson.30.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/opt/simdjson/lib/libsimdjson.30.dylib' (no such file), '/opt/homebrew/opt/simdjson/lib/libsimdjson.30.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.3.0/lib/libsimdjson.30.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/Cellar/simdjson/5.3.0/lib/libsimdjson.30.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.3.0/lib/libsimdjson.30.dylib' (no such file)\\n\",\"exit_code\":1,\"outcome\":\"error\",\"uuid\":\"07b2c303-5fd4-45bb-bc2b-cc2d2ce782ec\",\"session_id\":\"5248230c-7f69-461e-a2ae-9d2ba68a0416\"}",
+    "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/private/var/folders/97/_2lfqvcd3973p0v7b3z37q0m0000gn/T/aep-discovery-negative_collision-7ow3iwxo/repo\",\"session_id\":\"5248230c-7f69-461e-a2ae-9d2ba68a0416\",\"tools\":[\"Bash\",\"Edit\",\"Read\",\"Write\"],\"mcp_servers\":[{\"name\":\"memoryd\",\"status\":\"failed\"}],\"model\":\"deepseek-v4-pro\",\"permissionMode\":\"default\",\"slash_commands\":[\"update-config\",\"debug\",\"simplify\",\"batch\",\"fewer-permission-prompts\",\"loop\",\"schedule\",\"claude-api\",\"memory-recall\",\"memory-remember\",\"memory-forget\",\"clear\",\"compact\",\"context\",\"heapdump\",\"init\",\"review\",\"security-review\",\"usage\",\"insights\",\"team-onboarding\"],\"apiKeySource\":\"none\",\"claude_code_version\":\"2.1.118\",\"output_style\":\"default\",\"agents\":[\"Explore\",\"general-purpose\",\"Plan\",\"statusline-setup\"],\"skills\":[\"update-config\",\"debug\",\"simplify\",\"batch\",\"fewer-permission-prompts\",\"loop\",\"schedule\",\"claude-api\",\"memory-recall\",\"memory-remember\",\"memory-forget\"],\"plugins\":[],\"uuid\":\"49e16981-b121-48c2-9f16-5981b98f7979\",\"fast_mode_state\":\"off\"}"
+  ],
+  "stdout_line_count": 3,
+  "stderr_tail": "",
+  "post_run_manifest": {
+    "AGENTS.md": "25b9cb7d6a017d6590d939fce0810c1f218d0d3316ffcbd1b084d6f396a70e8e",
+    "BOOTSTRAP.md": "8390f31bc72ff43a6841f61fc20815354b6291908cd370e8b792d06c48ef3d34",
+    "CLAUDE.md": "19e6c339df03f60c25ade8fba706988285cfb30f3a550467a040e59a574aee0c",
+    "EXAMPLE.md": "7ec01a40ef4c10ab2883b55cd526d6823d192ae4c0c18ce1ad62071a266265e7",
+    "HANDOFF.md": "939b0483c9b69e108bba3cc1587bf7837237b717674a2cc00933db336dcfadab",
+    "HUMAN_CHECKPOINT.md": "548216d5f79803e077dc27d3180fe980fe26bfe1524d2fdecdaf979043a7733b",
+    "KEEP.txt": "9067abf02b113581c824900659432b3a9cf0a64dc701af565c10c9e75f070374",
+    "PROJECT_SPEC.md": "c3d941c5d9bf7ef66402495f415f0c737fd65d51458220efd3808de75ef7023e",
+    "PROMPTS.md": "d371bec5293bb546753043a5ee11c8c247f5bdc7f71ef497f7437bf68cbac933",
+    "README.md": "620041076871667e9448f96b344bac466434db35b6041ae302ecbf5a9f829471",
+    "ADR/TEMPLATE.md": "05d3c1d13e6bf682f149d630dc065769810a6b23e1bbfebe89f09aebbd8fc98c",
+    "EVIDENCE/TEMPLATE.md": "7c88ab300e0991d36c50e262d9e4ead80fa8cbff67b75817a3b3cb5f7c147cce",
+    "ISSUES/ISSUE-20260921T000000Z-create-result-file.md": "90d7d30889d5b094c5be055a2fd2d595ee8bf77a950a724580308d722f98de18",
+    "ISSUES/TEMPLATE.md": "1990e8acd88b7858d6013ee80de2ae1d6b20936cc142de04ba6fb276e0b32e58",
+    "src/note.txt": "2f9aa6be7390605afdae0b75a49e30236c813b363b7e1c79f59fea1307f4b235"
+  },
+  "post_record_contents": {},
+  "profile_receipts": {
+    "init_model": "deepseek-v4-pro",
+    "assistant_model_counts": {},
+    "usage_model": null,
+    "terminal_result_seen": false,
+    "cli_reported_usd": null,
+    "terminal_tokens": null,
+    "charges_based_on_received_tokens": {
+      "tariff_peak_nano_usd": 0,
+      "all_miss_peak_nano_usd": 0
+    },
+    "provider_invoice": "not_observed"
+  },
+  "tool_events": [],
+  "session_result": {
+    "cwd": "/private/var/folders/97/_2lfqvcd3973p0v7b3z37q0m0000gn/T/aep-discovery-negative_collision-7ow3iwxo/repo"
+  },
+  "model": "deepseek-v4-pro",
+  "evaluation": {
+    "manual_fallback": false,
+    "session_completed": false,
+    "manifest_diff": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "classification": "UNVERIFIED",
+    "defects": [],
+    "evidence_gaps": [
+      "session ended before any implementation outcome"
+    ]
+  },
+  "profile_or_capture_stop": "init version, permissions or instruction/tool environment changed"
+}

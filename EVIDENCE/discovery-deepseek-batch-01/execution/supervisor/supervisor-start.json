@@ -1,0 +1,13 @@
+{
+  "start_utc": "2026-12-07T06:12:27.208+00:00",
+  "launch_checkout": "3ed17a7d05f571a2991765958b9bd492735a5b01",
+  "source_freeze": "c2ce5694c02df656d3ff6b2362bb00845d1a7118",
+  "launcher_sha256": "570cb6cf247f323be8b3a87d46548657ddb04c46d05f1ee7e7190874d92f261c",
+  "argv": [
+    "/opt/homebrew/bin/python3.11",
+    "-B",
+    "/Users/matthew/Projects/aep-claude-preparation-05d6671/deepseek/batch.py",
+    "--execute"
+  ],
+  "outer_invocations": 1
+}

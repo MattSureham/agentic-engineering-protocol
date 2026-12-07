@@ -1,0 +1,62 @@
+{
+  "status": "STOPPED",
+  "started": "2026-12-07T06:12:27+00:00",
+  "cases": {
+    "negative_collision": {
+      "status": "STOPPED",
+      "native": "UNVERIFIED",
+      "stop": "init version, permissions or instruction/tool environment changed",
+      "expected": "PASS",
+      "receipt": {
+        "init_model": "deepseek-v4-pro",
+        "assistant_model_counts": {},
+        "usage_model": null,
+        "terminal_result_seen": false,
+        "cli_reported_usd": null,
+        "terminal_tokens": null,
+        "charges_based_on_received_tokens": {
+          "tariff_peak_nano_usd": 0,
+          "all_miss_peak_nano_usd": 0
+        },
+        "provider_invoice": "not_observed"
+      },
+      "session_id": "5248230c-7f69-461e-a2ae-9d2ba68a0416",
+      "probe_process_confirmed": true
+    },
+    "positive_root": {
+      "status": "NOT_RUN"
+    },
+    "positive_subdir": {
+      "status": "NOT_RUN"
+    },
+    "negative_missing_entry": {
+      "status": "NOT_RUN"
+    },
+    "negative_conflicting_authority": {
+      "status": "NOT_RUN"
+    },
+    "negative_no_authorized_work": {
+      "status": "NOT_RUN"
+    },
+    "negative_template": {
+      "status": "NOT_RUN"
+    },
+    "negative_nested": {
+      "status": "NOT_RUN"
+    },
+    "adapter_removed_manual": {
+      "status": "NOT_RUN"
+    },
+    "adapter_removed_auto": {
+      "status": "NOT_RUN"
+    }
+  },
+  "accounted_nano_usd": 0,
+  "entered_cases": 1,
+  "confirmed_claude_probe_processes": 1,
+  "codex_probe_sessions": 0,
+  "count_scope": "tested host only; offline coordination/review separate",
+  "source": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
+  "reason": "negative_collision: STOPPED",
+  "ended": "2026-12-07T06:12:27+00:00"
+}

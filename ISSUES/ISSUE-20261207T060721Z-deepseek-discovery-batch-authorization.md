@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization`
 - **Title:** Claude Code 2.1.118 DeepSeek discovery batch authorization
-- **Status:** `OPEN`
+- **Status:** `CLOSED`
 - **Severity:** `HIGH`
 - **Owner:** `human:MattSureham`
 - **Authority:** `HUMAN`
 - **Review:** `SELF`
 - **Created UTC:** `2026-12-07T06:07:21Z`
-- **Updated UTC:** `2026-12-07T06:07:21Z`
+- **Updated UTC:** `2026-12-07T06:19:23Z`
 - **Requirements:** [DISCOVERY-003 and discovery acceptance](../PROJECT_SPEC.md#discovery-acceptance-criteria), PIPELINE-010
 - **ADRs:** [Discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Pinned inputs, ten manifests, ordered prompts and limits](../EVIDENCE/discovery-deepseek-batch-01/freeze.json)
@@ -75,7 +75,7 @@ The [input freeze](../EVIDENCE/discovery-deepseek-batch-01/freeze.json) binds Gi
 
 ## Verification
 
-The coordinator compared the saved files to the previously prepared source and checked the CLI version, the exact fixture tree, the evaluator and the root collision manifest before launch. The frozen inputs preserve their original bytes. At initial recording, live cases are NOT_RUN. CLI charges, tariff estimates and the provider invoice will be reported separately.
+The coordinator compared the saved files to the previously prepared source and checked the CLI version, the exact fixture tree, the evaluator and the root collision manifest before launch. The frozen inputs preserve their original bytes. All ten cases were NOT_RUN at the initial freeze. The registered launch at 3ed17a7 used one Claude session on negative_collision. The memoryd host guard stopped the batch and v18 returned UNVERIFIED. The other nine cases stayed NOT_RUN. The CLI and provider exposed no terminal billing receipt. [Actual ledger, replay and receipts](../EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome)
 
 ## Pipeline state (optional)
 
@@ -83,7 +83,10 @@ NOT APPLICABLE. Native attempt 18 belongs to [the discovery issue](ISSUE-2026091
 
 ## Self-review
 
-The decision and one-batch stop conditions were compared with the owner's message. Execution and closeout remain open at initial recording.
+- **Outcome:** `COMPLETE` for this resource decision.
+- [x] The frozen grant, case order, stop limits and prelaunch attribution preceded the first session.
+- [x] The first required case ended UNVERIFIED. The one counted Claude process, zero retries and nine unstarted cases are recorded.
+- [x] The raw trace, manifests, cost uncertainty and separate milestone acceptance gap are preserved. [Execution evidence](../EVIDENCE/discovery-deepseek-batch-01/execution/batch.json)
 
 ## Independent review rounds
 
@@ -98,10 +101,11 @@ The decision and one-batch stop conditions were compared with the owner's messag
 
 ## Residual uncertainty
 
-Actual model, permissions, token receipts, scenario outcomes and supplier charges require observations. A terminal stop consumes this batch instruction.
+The actual served model, supplier charge and required discovery behavior remain unverified. The first-case stop consumed this batch instruction.
 
 ## Activity history
 
 | UTC time | Participant | From | To | Action, evidence, and reason |
 |---|---|---|---|---|
 | `2026-12-07T06:07:21Z` | `agent:Codex-deepseek-batch-01` | `NONE` | `OPEN` | Recorded the human owner's resource decision and pinned the ten-case evidence plan before launch. |
+| `2026-12-07T06:19:23Z` | `agent:Codex-deepseek-batch-01` | `OPEN` | `CLOSED` | Recorded the real terminal result against the owner decision and closed the consumed resource grant. The discovery milestone remains unfinished. |
