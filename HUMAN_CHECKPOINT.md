@@ -1,10 +1,12 @@
 # Human checkpoint
 
-Updated 2026-12-07T06:10:59Z by agent:Codex-deepseek-batch-01. Attempt 18 is IN_PROGRESS at event 59. Its last milestone review remains BLOCKED. The published historical k3 preflight stopped before a session; its three issue effects remain independently attributed.
+Updated 2026-12-07T06:28:23Z by agent:Codex-deepseek-batch-01. Discovery attempt 18 is IN_PROGRESS at event 59 with its original base. The [last formal milestone review](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md) remains BLOCKED. A qualifying Claude collision observation is still missing.
 
 ## Owner decisions
 
-Human technical owner MattSureham approved the new ten-case, serial Claude 2.1.118 / DeepSeek batch. The [decision](ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md), [exact inputs](EVIDENCE/discovery-deepseek-batch-01/freeze.json) and [independent issue attribution](EVIDENCE/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization-attribution.json) are recorded. At this checkpoint all ten cases are NOT_RUN. The owner authorized zero retries and publication of the first terminal batch outcome. Acceptance still requires independent review and all native gates.
+The owner's [one-batch DeepSeek grant](ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md) ended on the first required case. One Claude 2.1.118 process initialized with deepseek-v4-pro selected and memoryd failed. Frozen v18 classified negative_collision UNVERIFIED. Nine subsequent cases stayed NOT_RUN. The independent reviewer approved the stop evidence with zero material findings. Zero retries and zero tested Codex sessions. No terminal model, token or CLI cost receipt arrived. Actual provider billing is unknown. [Raw evidence and case ledger](EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome) · [Independent batch outcome review](EVIDENCE/discovery-deepseek-batch-01/outcome-review.md)
+
+The two DeepSeek authorization-issue effects and the three previous k3 effects are independently attributed with zero awaiting signature. The native scope check preserved attempt 18 and every original event. The local hook and MCP client depend on a Node binary with a missing simdjson library. Verify both offline after host repair. Any further live execution needs new human authorization. [Native scope](EVIDENCE/discovery-deepseek-batch-01/terminal-scope.json) · [Local dependency inspection](EVIDENCE/discovery-deepseek-batch-01/host-linkage.json)
 
 ## History
 

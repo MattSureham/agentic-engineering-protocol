@@ -1,0 +1,126 @@
+{
+  "checked_utc": "2026-12-07T06:23:59+00:00",
+  "result": "PASS",
+  "check": "Clean HEAD; native _verify_target_scope plus equality of the entire native attempt state against the published pre-batch revision.",
+  "head": "444425a1cd6d2afb97a6d92046b44fb5490e01f1",
+  "original_published_state": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
+  "milestone": "MILESTONE-20260918T064510Z-prompt-independent-discovery-v1",
+  "attempt": 18,
+  "state": "IN_PROGRESS",
+  "last_event": 59,
+  "unchanged_base": "e2d663ca065546f555c7c8a9626ef09139044ec1",
+  "unchanged_previous_target": "109d3bb3c4e08f0d777a66db20791249b360e083",
+  "authority_digest": "c2e02b5ba533a65cc362481a89744d4574bb27601cba7170f7e31bc5a5c4c96f",
+  "allowed_paths": [
+    "BOOTSTRAP.md",
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "protocol/BOOTSTRAP.md",
+    "protocol/README.md",
+    "protocol/PROMPTS.md",
+    "protocol/EXAMPLE.md",
+    "tests/test_discovery.py",
+    "tests/probe_discovery.py",
+    "tests/fixtures/discovery/",
+    "ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md",
+    "EVIDENCE/",
+    "ROTATION_LOG.jsonl",
+    "HANDOFF.md",
+    "HUMAN_CHECKPOINT.md"
+  ],
+  "next_milestone_state": "AUTHORIZED",
+  "next_milestone_attempt": 0,
+  "excluded": [
+    {
+      "path": "ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md",
+      "touching_commits": [
+        "5f47c2b819954185c7a0c4d9c92dd3bd2d319b59",
+        "666388a2b7cda1f19d2f4b5a696dabb0f15c0a9d",
+        "e6c5cef03f330bf1966e23c781fd5abf24b3fe64"
+      ],
+      "covering": [
+        {
+          "issue": "ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md",
+          "from": "9f2c152bcce73f5096100a91cb1649ea67399f5d",
+          "to": "e6c5cef03f330bf1966e23c781fd5abf24b3fe64",
+          "review": "SELF"
+        }
+      ],
+      "effects": [
+        {
+          "parent": "67cd89a6679c882322f4e3bd7d28184fdc9755a7",
+          "commit": "e6c5cef03f330bf1966e23c781fd5abf24b3fe64",
+          "path": "ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md",
+          "old_blob": "10f96bc132b13cb1d4243a165efe264d6e1f4d2c",
+          "new_blob": "f759d03fbebc16a7833a892b3a10a245cd271f29",
+          "old_mode": "100644",
+          "new_mode": "100644",
+          "change": "M",
+          "covering_index": 0
+        },
+        {
+          "parent": "6be393892f69dda0c2f7a71592ab2a7a119ac27d",
+          "commit": "666388a2b7cda1f19d2f4b5a696dabb0f15c0a9d",
+          "path": "ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md",
+          "old_blob": "6e91a883d2de8b9d9e54abcd2bc27da6013b4ee8",
+          "new_blob": "10f96bc132b13cb1d4243a165efe264d6e1f4d2c",
+          "old_mode": "100644",
+          "new_mode": "100644",
+          "change": "M",
+          "covering_index": 0
+        },
+        {
+          "parent": "9f2c152bcce73f5096100a91cb1649ea67399f5d",
+          "commit": "5f47c2b819954185c7a0c4d9c92dd3bd2d319b59",
+          "path": "ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md",
+          "old_blob": "0000000000000000000000000000000000000000",
+          "new_blob": "6e91a883d2de8b9d9e54abcd2bc27da6013b4ee8",
+          "old_mode": "000000",
+          "new_mode": "100644",
+          "change": "A",
+          "covering_index": 0
+        }
+      ]
+    },
+    {
+      "path": "ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md",
+      "touching_commits": [
+        "56587819dbc5418a9e6ecb2fde4d7c58152102e0",
+        "c2ce5694c02df656d3ff6b2362bb00845d1a7118"
+      ],
+      "covering": [
+        {
+          "issue": "ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md",
+          "from": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
+          "to": "56587819dbc5418a9e6ecb2fde4d7c58152102e0",
+          "review": "SELF"
+        }
+      ],
+      "effects": [
+        {
+          "parent": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
+          "commit": "c2ce5694c02df656d3ff6b2362bb00845d1a7118",
+          "path": "ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md",
+          "old_blob": "0000000000000000000000000000000000000000",
+          "new_blob": "2b3a619a82d0bd26fd7420f41b4f6163c071a922",
+          "old_mode": "000000",
+          "new_mode": "100644",
+          "change": "A",
+          "covering_index": 0
+        },
+        {
+          "parent": "3ed17a7d05f571a2991765958b9bd492735a5b01",
+          "commit": "56587819dbc5418a9e6ecb2fde4d7c58152102e0",
+          "path": "ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md",
+          "old_blob": "2b3a619a82d0bd26fd7420f41b4f6163c071a922",
+          "new_blob": "e2e879baa46715d0be118fed29dad4bb13cf63b3",
+          "old_mode": "100644",
+          "new_mode": "100644",
+          "change": "M",
+          "covering_index": 0
+        }
+      ]
+    }
+  ]
+}

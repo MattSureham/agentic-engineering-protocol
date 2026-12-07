@@ -50,3 +50,5 @@ The following command rebuilds the fixture from immutable Git objects, verifies 
 ```sh
 python3 -B EVIDENCE/discovery-deepseek-batch-01/replay.py
 ```
+
+The separate [independent outcome review](outcome-review.md) covers the stopped result at `56587819dbc5418a9e6ecb2fde4d7c58152102e0`. [Offline verification](offline-validation.json) records 110 discovery tests and 246 full-suite tests at that same revision. [Historical scope verification](terminal-scope.json) covers the two signed DeepSeek effects and the prior three k3 effects.
