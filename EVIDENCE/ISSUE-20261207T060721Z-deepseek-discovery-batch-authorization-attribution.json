@@ -1,15 +1,15 @@
 {
   "schema": "aep-change-attribution/v1",
   "issue": "ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md",
-  "source": "c2ce5694c02df656d3ff6b2362bb00845d1a7118",
+  "source": "56587819dbc5418a9e6ecb2fde4d7c58152102e0",
   "decision_id": "DECISION-20261207T060721Z-deepseek-discovery-batch",
   "decision_anchor": "c2ce5694c02df656d3ff6b2362bb00845d1a7118",
   "reviewer": "agent:Codex-maple-deepseek-attribution",
   "contributors": [
     "agent:Codex-deepseek-batch-01"
   ],
-  "recorded_utc": "2026-12-07T06:09:55Z",
-  "basis": "APPROVED. This independent assessment covers the original authority-record addition on the indicated parent edge. I am a fresh instance and did not prepare the batch, its decision, evidence freeze, registry entry or the implementation being attributed. At the only introduction commit I found one current positive decision from human:MattSureham, the native HUMAN/EFFECTIVE block with empty substantive scope, and a satisfied permission condition. The dated source states that 06:07:21Z is the coordinator's time of recording. The unconsumed grant and OPEN status apply to an upcoming run. The parent has no file at this path, this source has one parent, and reachable file history through this source contains only this addition. The old stopped k3 permission remains separate. I checked Git's parent-relative raw records, SHA-256 and Git object IDs for the six frozen sibling files, the evaluator and templates, the fixture tree, and all ten ordered transformed fixture manifests and prompts. Eight evidence additions and the one discovery issue handover row are in the discovery contract's own allowed paths. Those nine sibling edits need no exclusion under this record. This finding supplies semantic attribution for the listed edge only. Future issue edits need renewed inspection. It provides no observation, billing measurement, milestone review or acceptance.",
+  "recorded_utc": "2026-12-07T06:22:41Z",
+  "basis": "APPROVED for the two listed changes to this resource issue. I performed the original independent assessment in 7789e02bb9098aa7106c51e05189c927ab2b4e47. My participation in this batch consists of these attribution reviews. The activity history names agent:Codex-deepseek-batch-01 for both changes, corroborated by the creation commit trailer and the discovery issue handover and closing activity. I compared the original owner instruction to the verbatim quote, the complete opening and closing issue texts and their exact Git diffs. I checked the issue blob at every one of the 232 commits reachable from the source against every parent. The only changes were the single-parent addition and modification below. Both versions carry the same human:MattSureham HUMAN/EFFECTIVE decision, empty substantive scope and satisfied permission condition. The owner expressly granted both execution within the stop conditions and recording of the outcome even when the batch stopped early. The stop exhausted execution permission. The specified closeout continued to apply. Git placed all 9 siblings of the opening effect and all 18 siblings of the closing effect within existing discovery allowed_paths. This assessment attributes only the two resource-issue effects. Discovery conformance and milestone acceptance retain their own gates.",
   "effects": [
     {
       "parent": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
@@ -21,6 +21,17 @@
       "new_mode": "100644",
       "change": "A",
       "basis": "The positive basis for creating this record is the owner's direct instruction to persist this grant, the profile, batch and fixed launcher, fixture and evaluator before execution. I read the entire added issue and compared its transcribed Chinese instruction to the owner message available to me. Both authorize the same ten-case maximum and collision-first order, fixed DeepSeek profile, 600 seconds per session, 6,000 seconds in total, zero retries and zero tested Codex sessions. They require stopping at the first unmet required case, profile, metering, access, quota, time or spending boundary. They distinguish CLI USD 0.75, the estimated single and cumulative USD 1.00/5.00 with full next-case reserve, and the supplier invoice. The final adapter-removed observation, Kimi exclusion for this batch, separate offline coordination, conditional independent review and eligible recorder gates remain intact. The creation records this decision and links its evidence. The activity row and commit trailer identify agent:Codex-deepseek-batch-01 as recorder. The one issue-file effect above is the full change attributed here."
+    },
+    {
+      "parent": "3ed17a7d05f571a2991765958b9bd492735a5b01",
+      "commit": "56587819dbc5418a9e6ecb2fde4d7c58152102e0",
+      "path": "ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md",
+      "old_blob": "2b3a619a82d0bd26fd7420f41b4f6163c071a922",
+      "new_blob": "e2e879baa46715d0be118fed29dad4bb13cf63b3",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "basis": "The owner expressly required preserving the receipts, failure and stop reason regardless of how many cases ran. I compared the header and activity transition from OPEN to CLOSED, the verification summary, self-review and residual uncertainty to the original outcome. All 13 archived launcher and supervisor files matched the host originals byte-for-byte. The registered checkout preceded one collision launch at 06:12:27Z. The genuine three-event stdout (SHA-256 e3ce73ce0d492964f74ba5b4a234c79fb76af031df06854f119764c551125f77) has a single session ID, a failed SessionStart hook and an init with memoryd failed. The frozen host guard stopped the process. The original evaluator replayed UNVERIFIED with all 15 fixture files unchanged. Nine cases remained NOT_RUN, with zero retries and zero tested Codex sessions. The stream ended before an assistant response, terminal usage or CLI cost. Supplier billing and the served model remain unverified. The closure at 06:19:23Z documents that consumed grant and the remaining evidence gap. The owner decision, historical authority and discovery acceptance conditions are intact."
     }
   ]
 }
