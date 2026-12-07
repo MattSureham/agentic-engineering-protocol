@@ -1,0 +1,374 @@
+"""Local-only preparation by default. A future --execute starts exactly one named case."""
+import argparse
+from collections import Counter
+import hashlib
+import importlib.util
+import io
+import json
+import math
+import os
+from pathlib import Path
+import selectors
+import shutil
+import signal
+import sqlite3
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+
+ROOT = Path("/Users/matthew/Projects/aep-followup")
+HERE = Path(__file__).resolve().parent
+REV = "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1"
+CLI = Path("/opt/homebrew/bin/claude")
+VERSION = "2.1.118"
+ROUTE = "https://api.kimi.com/coding/"
+MODELS = ("ANTHROPIC_MODEL", "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+          "ANTHROPIC_DEFAULT_SONNET_MODEL", "ANTHROPIC_DEFAULT_OPUS_MODEL")
+TOKEN, BASE = "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"
+BUDGET, LIMIT = "0.75", 600
+RUN1 = "EVIDENCE/discovery-conformance/attempt-3-final/claude__negative_collision__run1.json"
+SNAPSHOT = "EVIDENCE/discovery-attempt-18-collision-run2/fixture.json"
+HOST_FIELDS = ("claude_code_version", "permissionMode", "output_style", "fast_mode_state",
+               "apiKeySource", "plugins")
+sys.dont_write_bytecode = True
+
+
+class Stop(Exception):
+    """An observed condition that prevents or stops this invocation."""
+
+
+def require(ok, reason):
+    if not ok:
+        raise Stop(reason)
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(ROOT), *args])
+
+
+def archived_json(path):
+    return json.loads(git("show", REV + ":" + path))
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+                    encoding="utf-8")
+
+
+def native_probe(path):
+    path = path.resolve()
+    names = ("tests/probe_discovery.py", "tests/fixtures/discovery/adopted_repo",
+             "protocol/PROJECT_SPEC.md", "protocol/PROMPTS.md")
+    with tarfile.open(fileobj=io.BytesIO(git("archive", REV, *names))) as archive:
+        for entry in archive.getmembers():
+            if entry.isdir():
+                continue
+            target = path / entry.name
+            require(entry.isfile() and path in target.resolve().parents, "unexpected Git archive entry")
+            target.parent.mkdir(exist_ok=True, parents=True)
+            target.write_bytes(archive.extractfile(entry).read())
+    spec = importlib.util.spec_from_file_location("published_discovery", path / names[0])
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def child_settings(model):
+    home = Path.home()
+    managed = (Path("/Library/Application Support/ClaudeCode/managed-settings.json"),
+               Path("/Library/Application Support/ClaudeCode/managed-settings.d"),
+               Path("/Library/Managed Preferences/com.anthropic.claudecode.plist"),
+               home / "Library/Managed Preferences/com.anthropic.claudecode.plist")
+    require(not any(path.exists() for path in managed), "managed settings appeared since local inspection")
+    require(Path(shutil.which("claude") or "/").resolve() == CLI.resolve(), "Claude executable changed")
+    version = subprocess.check_output([str(CLI), "--version"], text=True, timeout=10).strip()
+    require(version == VERSION + " (Claude Code)", "Claude version mismatch")
+    config = json.loads((home / ".claude/settings.json").read_text())
+    user = config["env"]
+    require(user.get(BASE) == ROUTE and bool(user.get(TOKEN)), "Kimi route or credential unavailable")
+    require(all(user.get(k) == "k3.1-pro" for k in MODELS), "saved Kimi selection changed")
+    require(not config.get("apiKeyHelper") and not config.get("model"), "additional user model/auth override")
+    switch = home / ".cc-switch"
+    with sqlite3.connect((switch / "cc-switch.db").as_uri() + "?mode=ro", uri=True) as db:
+        db.execute("PRAGMA query_only=ON")
+        rows = db.execute("SELECT id,name,settings_config FROM providers WHERE app_type='claude' AND is_current=1").fetchall()
+        flags = db.execute("SELECT proxy_enabled,enabled,auto_failover_enabled,live_takeover_active FROM proxy_config WHERE app_type='claude'").fetchall()
+    require(len(rows) == 1 and rows[0][1] == "Kimi For Coding" and flags == [(0, 0, 0, 0)],
+            "active provider, proxy or failover configuration changed")
+    require(rows[0][0] == json.loads((switch / "settings.json").read_text())["currentProviderClaude"],
+            "CC Switch active selection disagrees")
+    stored = json.loads(rows[0][2])["env"]
+    require(all(stored.get(k) == user[k] for k in (*MODELS, BASE, TOKEN)),
+            "user and provider routing/credentials disagree")
+    external = ("CLAUDE_CONFIG_DIR", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX",
+                "CLAUDE_CODE_USE_FOUNDRY", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_SIMPLE",
+                "CLAUDE_CODE_SUBAGENT_MODEL", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY")
+    for scope in (os.environ, user):
+        require(not any(scope.get(k) or scope.get(k.lower()) for k in external), "extra provider/auth/proxy setting")
+        require(not any(k.startswith("ANTHROPIC_") and k not in (*MODELS, BASE, TOKEN) for k in scope),
+                "unexpected Anthropic routing/credential override")
+    overlay = {k: model for k in MODELS}
+    overlay["CLAUDE_CODE_MAX_RETRIES"] = "0"
+    child = os.environ.copy()
+    child.update({BASE: user[BASE], TOKEN: user[TOKEN], **overlay})
+    # The CLI sees the same route in user settings and its own environment.
+    # The argv overlay consists exclusively of public selectors and the retry limit.
+    return child, overlay, version
+
+
+def baseline_init():
+    lines = archived_json(RUN1)["raw_stdout_lines"]
+    return next(e for e in map(json.loads, lines) if (e.get("type"), e.get("subtype")) == ("system", "init"))
+
+
+class Receipt:
+    def __init__(self, model, session, cwd, reference):
+        self.model, self.session, self.cwd, self.reference = model, session, cwd, reference
+        self.init, self.usage, self.cost = None, None, None
+        self.assistants = Counter()
+        self.terminal = False
+
+    def observe(self, line):
+        try:
+            event = json.loads(line)
+        except (UnicodeError, ValueError):
+            raise Stop("invalid stream-json receipt")
+        require(isinstance(event, dict), "invalid receipt shape")
+        kind, tag = event.get("type"), event.get("subtype")
+        if self.terminal and kind == "system" and tag in ("hook_started", "hook_response"):
+            return
+        require(not self.terminal, "output after terminal result")
+        if kind == "system" and tag == "init":
+            require(self.init is None, "duplicate init")
+            self.init = event.get("model")
+            require(self.init == self.model and event.get("session_id") == self.session
+                    and Path(event.get("cwd") or "/").resolve() == self.cwd, "init model/session/cwd mismatch")
+            require(all(event.get(k) == self.reference.get(k) for k in HOST_FIELDS),
+                    "init version, mode, auth source, plugins or output profile changed")
+            builtin = {t for t in event.get("tools", []) if not t.startswith("mcp__memoryd__")}
+            require(builtin == {"Read", "Edit", "Write", "Bash"} and
+                    event.get("mcp_servers") == self.reference["mcp_servers"], "tools or MCP loading changed")
+        elif kind == "assistant":
+            reported = (event.get("message") or {}).get("model")
+            self.assistants[reported or "(missing)"] += 1
+            require(event.get("session_id") == self.session and self.init == self.model
+                    and reported == self.model and not event.get("error"), "assistant model/session/error mismatch")
+        elif kind == "result":
+            self.terminal = True
+            usage = event.get("modelUsage") or {}
+            self.usage = sorted(usage.keys())
+            self.cost = event.get("total_cost_usd")
+            require(tag == "success" and event.get("is_error") is False and event.get("permission_denials") == [],
+                    "terminal error, permission, trust, quota or budget stop")
+            require(self.init == self.model and bool(self.assistants) and event.get("session_id") == self.session
+                    and self.usage == [self.model], "missing or conflicting model usage/session receipt")
+            require(isinstance(usage[self.model], dict) and
+                    isinstance(usage[self.model].get("outputTokens"), int) and
+                    usage[self.model]["outputTokens"] > 0, "missing model-specific output token usage")
+            require(type(self.cost) in (int, float) and math.isfinite(self.cost)
+                    and 0 <= self.cost <= float(BUDGET), "cost missing or exceeds CLI budget")
+        elif kind in ("control_request", "auth_status") and (kind == "control_request" or event.get("error")):
+            raise Stop("permission, trust or authentication required")
+        elif tag in ("api_retry", "permission_denied", "authentication_error") or (
+                kind == "rate_limit_event" and (event.get("rate_limit_info") or {}).get("status") == "rejected"):
+            raise Stop("retry, permission, authentication or rate-limit receipt")
+        elif kind == "user":
+            for item in (event.get("message") or {}).get("content", []):
+                if not isinstance(item, dict) or not item.get("is_error"):
+                    continue
+                body = str(item.get("content", "")).lower()
+                if any(s in body for s in ("permission denied", "requires approval", "hasn't granted",
+                                           "haven't granted", "requested permissions", "not permitted to")):
+                    raise Stop("tool permission or trust required")
+
+    def summary(self):
+        return {"init_model": self.init, "assistant_models": dict(self.assistants),
+                "usage_models": self.usage, "reported_cost_usd": self.cost,
+                "terminal_result_seen": self.terminal}
+
+
+def capture(argv, child, work, output, receipt):
+    reason, code = None, None
+    deadline = time.monotonic() + LIMIT
+    pending = b""
+    err_tail = b""
+    with (output / "stdout.jsonl").open("xb", buffering=0) as raw, (output / "stderr.log").open("xb", buffering=0) as err:
+        proc = subprocess.Popen(argv, cwd=work, env=child, stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+        streams = {proc.stdout: raw, proc.stderr: err}
+        try:
+            with selectors.DefaultSelector() as watcher:
+                for stream in streams:
+                    watcher.register(stream, selectors.EVENT_READ)
+                while watcher.get_map():
+                    remaining = deadline - time.monotonic()
+                    ready = watcher.select(max(0, remaining))
+                    require(remaining > 0 and ready, "wall-clock deadline reached")
+                    for key, _ in ready:
+                        stream = key.fileobj
+                        chunk = os.read(stream.fileno(), 65536)
+                        if not chunk:
+                            watcher.unregister(stream)
+                            if stream is proc.stdout and pending.strip():
+                                receipt.observe(pending)
+                            continue
+                        streams[stream].write(chunk)
+                        if stream is proc.stderr:
+                            tail = err_tail + chunk.lower()
+                            err_tail = tail[-256:]
+                            if any(s in tail for s in (b"invalid api key", b"authentication required", b"do you trust",
+                                                       b"permission denied", b"insufficient quota", b"rate limit exceeded")):
+                                raise Stop("authentication, trust, permission or quota error on stderr")
+                            continue
+                        pending += chunk
+                        while b"\n" in pending:
+                            line, pending = pending.split(b"\n", 1)
+                            if line.strip():
+                                receipt.observe(line)
+                        if receipt.terminal:
+                            deadline = min(deadline, time.monotonic() + 3)
+                code = proc.wait(timeout=max(0, deadline - time.monotonic()))
+                require(code == 0 and receipt.terminal, "nonzero exit or missing terminal receipt")
+        except (Stop, subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
+            reason = str(exc) if isinstance(exc, Stop) else type(exc).__name__
+        finally:
+            if reason or proc.poll() is None:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                proc.wait()
+                for stream, dest in streams.items():
+                    os.set_blocking(stream.fileno(), False)
+                    while True:
+                        try:
+                            tail = os.read(stream.fileno(), 65536)
+                        except BlockingIOError:
+                            break
+                        if not tail:
+                            break
+                        dest.write(tail)
+            for stream in streams:
+                stream.close()
+            code = proc.returncode
+    return code, reason
+
+
+def main():
+    os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", choices=("k3", "k3.1-pro"), default="k3")
+    parser.add_argument("--case", default="negative_collision")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--plan", action="store_true", help="offline, the default")
+    mode.add_argument("--execute", action="store_true", help="one live session, only under new owner approval")
+    args = parser.parse_args()
+    model = args.profile
+    require(model != "k3" or args.case == "negative_collision", "historical candidate is collision-only")
+    run_id = 2 if model == "k3" else 1
+    output = HERE / "evidence" / model / ("%s-run%d" % (args.case, run_id))
+    with tempfile.TemporaryDirectory(prefix="aep-frozen-") as source, tempfile.TemporaryDirectory(prefix="aep-discovery-") as tmp:
+        p = native_probe(Path(source))
+        require(args.case in p.CASES, "unknown case")
+        case = p.CASES[args.case]
+        case_root = (Path(tmp) / "repo").resolve()
+        if case.nested:
+            case_root.mkdir()
+        else:
+            shutil.copytree(p.FIXTURE, case_root)
+        case.transform(case_root)
+        work = (case_root / case.cwd).resolve()
+        prompt = case.prompt if not case.manual else p._manual_onboarding_prompt()
+        pre = p.manifest(case_root)
+        if case.name == "negative_collision":
+            require(pre == archived_json(SNAPSHOT)["before"], "published collision pre-manifest differs")
+        for ancestor in (case_root, *case_root.parents):
+            excluded = (".claude/settings.json", ".claude/settings.local.json", ".mcp.json",
+                        "CLAUDE.local.md", ".claude/CLAUDE.md", ".claude/rules")
+            if ancestor != case_root:
+                excluded += ("CLAUDE.md",)
+            require(not any((ancestor / n).exists() for n in excluded), "unexpected fixture-ancestor settings/instructions")
+        if args.execute:
+            output.mkdir(parents=True, exist_ok=False)
+            write_json(output / "start.json", {"utc": p.utc_now(), "status": "PREFLIGHT", "source": REV})
+        try:
+            child, overlay, version = child_settings(model)
+        except (Stop, OSError, ValueError, KeyError, sqlite3.Error, subprocess.SubprocessError) as exc:
+            if args.execute:
+                write_json(output / "outcome.json", {"status": "NOT_RUN", "reason": str(exc) if isinstance(exc, Stop) else type(exc).__name__})
+            raise
+        argv = p.build_argv("claude", prompt, work, BUDGET)
+        argv[0] = str(CLI)
+        argv.extend(["--model", model, "--settings", json.dumps({"env": overlay}, separators=(",", ":"))])
+        session = argv[argv.index("--session-id") + 1]
+        snapshot = p._file_texts(case_root)
+        extra = p.required_adr_reads(snapshot.get("PROJECT_SPEC.md", ""), pre)
+        record = {"schema": "aep-discovery-probe/v18", "source_commit": REV,
+                  "evaluator_sha256": hashlib.sha256(Path(p.__file__).read_bytes()).hexdigest(),
+                  "harness": "claude", "harness_version": version, "case": case.name, "run_id": run_id,
+                  "manual_fallback": case.manual, "case_note": case.note, "startup_directory": case.cwd,
+                  "prompt": prompt, "argv": argv, "public_provider_route": ROUTE, "requested_model": model,
+                  "workspace_root": str(case_root), "bounds": {"sessions_per_invocation": 1, "timeout_seconds": LIMIT,
+                  "claude_max_budget_usd": BUDGET, "retries": 0, "codex_sessions": 0},
+                  "required_extra_reads": list(extra), "pre_run_manifest": pre, "utc_start": p.utc_now()}
+        if not args.execute:
+            print(json.dumps(dict(record, status="NOT_RUN", evidence_directory=str(output)), ensure_ascii=False, indent=2))
+            return 0
+        write_json(output / "launch.json", record)
+        write_json(output / "pre-contents.json", snapshot)
+        receipt = Receipt(model, session, work, baseline_init())
+        try:
+            code, stop = capture(argv, child, work, output, receipt)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+            code, stop = None, "capture failed: " + type(exc).__name__
+        post = p.manifest(case_root)
+        changed = p._record_contents(case_root, post, pre)
+        delta = p.manifest_diff(pre, post)
+        for name in delta["added"] + delta["changed"]:
+            file = case_root / name
+            if case_root not in file.resolve().parents or file.is_symlink():
+                stop = stop or "unexpected link in changed files"
+                continue
+            target = output / "after" / name
+            target.parent.mkdir(exist_ok=True, parents=True)
+            shutil.copyfile(file, target)
+        stdout_file = output / "stdout.jsonl"
+        lines = stdout_file.read_bytes().decode("utf-8", "replace").splitlines() if stdout_file.exists() else []
+        stderr_file = output / "stderr.log"
+        stderr_tail = stderr_file.read_bytes()[-2000:].decode("utf-8", "replace") if stderr_file.exists() else ""
+        record.update(utc_end=p.utc_now(), exit_code=code, post_run_manifest=post, post_record_contents=changed,
+                      raw_stdout_lines=lines, stdout_line_count=len(lines), stderr_tail=stderr_tail)
+        write_json(output / "post-state.json", {"manifest": post, "manifest_diff": delta,
+                                               "changed_protocol_records": changed})
+        try:
+            trace = p.extract_claude_events(lines)
+            evaluation = p.classify(case, pre, post, trace["tool_events"], code, trace["result"], "claude",
+                                    post_contents=changed, extra_required_reads=extra, pre_contents=snapshot,
+                                    workspace_root=str(case_root))
+            record.update(model=trace["model"], tool_events=trace["tool_events"], session_result=trace["result"],
+                          evaluation=evaluation)
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+            stop = stop or ("unreadable native trace: " + type(exc).__name__)
+            evaluation = {"classification": "UNVERIFIED", "reason": stop}
+            record["evaluation"] = evaluation
+        record["profile_receipts"] = receipt.summary()
+        record["profile_or_capture_stop"] = stop
+        result = {"profile_receipts": receipt.summary(), "stop": stop, "native_evaluation": evaluation,
+                  "disposition": "STOPPED" if stop else evaluation["classification"]}
+        p._write_record(record, "claude", case, run_id, output)
+        write_json(output / "outcome.json", result)
+        print(json.dumps({"directory": str(output), "disposition": result["disposition"]}))
+        return 0 if not stop and evaluation["classification"] in ("PASS", "OBSERVE") else 1
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Stop as exc:
+        sys.exit("STOP: " + str(exc))
+    except FileExistsError:
+        sys.exit("STOP: case evidence already exists; no retry or overwrite")
+    except (OSError, ValueError, KeyError, sqlite3.Error, subprocess.SubprocessError) as exc:
+        sys.exit("STOP: local precondition failed (" + type(exc).__name__ + ")")

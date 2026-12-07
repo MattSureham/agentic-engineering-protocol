@@ -1117,6 +1117,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-03T12:04:36Z` | `agent:Codex-discovery-willow-18` | `REVIEW` | `REVIEW` | Signed attempt-18 review. The offline evaluator findings are resolved. Referred the remaining mandatory live collision observation to the owner in the linked resource issue. |
 | `2026-12-03T12:07:53Z` | `agent:Codex-discovery-willow-18` | `REVIEW` | `BLOCKED` | Pipeline AWAITING_PEER_REVIEW -> BLOCKED_HUMAN_AUTHORITY. Human authority is required; linked blocker ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md defines the unblock condition. |
 | `2026-12-04T02:50:37Z` | `agent:Codex-discovery-r2-attempt4` | `BLOCKED` | `IMPLEMENTING` | Pipeline BLOCKED_HUMAN_AUTHORITY -> IN_PROGRESS. Recorded owner decision in ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md satisfies the human-authority blocker; implementation attempt 18 resumes. |
+| `2026-12-07T06:07:21Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Implementation handover for attempt 18 from agent:Codex-discovery-r2-attempt4 at 05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1. The owner assigned this bounded DeepSeek batch to the current coordinator. Recovered event 59, original base and previous target. Taking over evidence and publication with a distinct contributor identity. [Resource decision](ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md) and [fixed inputs](../EVIDENCE/discovery-deepseek-batch-01/freeze.json). |
 
 ## Closure checklist
 

@@ -1,0 +1,187 @@
+{
+  "utc": "2026-12-07T03:09:52+00:00",
+  "source_commit": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
+  "preparer": "agent:Codex-deepseek-profile-preparation",
+  "runner_sha256": "570cb6cf247f323be8b3a87d46548657ddb04c46d05f1ee7e7190874d92f261c",
+  "evaluator_sha256": "dd33341402334d786b2c15db3aefb152d303702cd104d19a4471df82a64d90b5",
+  "published_cli_sha256": "54e5d3f65109b89c6046f47440944d52906c662d1e51748f620a430d26ad3665",
+  "provider_lock": "2.1.118 pure filter tested with dummy tokens; six keys filtered with lock, zero filtered without; unrelated setting preserved",
+  "input_digest_same_for_collision": true,
+  "collision_manifest_paths": 15,
+  "ten_distinct_fixtures_and_session_ids": true,
+  "k3_unmodified_archive_exercised_v18_at_wrong_profile_without_credit": true,
+  "profile_and_meter_controls": {
+    "synthetic_model_and_meter_checks": "completed; no support credit",
+    "archived_k3_excluded": true,
+    "separate_blocks_same_message_not_double_charged": true,
+    "rejections": {
+      "missing_assistant": "conflicting requested, assistant or billed model",
+      "wrong_assistant": "assistant model, error or batch profile drift",
+      "mixed_final_models": "missing or mixed final usage model",
+      "inconsistent_meter": "total usage/modelUsage mismatch or missing output",
+      "unlisted_tool": "tool outside declared configuration",
+      "other_services_metered": "unexpected search or fetch tool usage",
+      "missing_cache_meter": "incomplete or inconsistent token meter",
+      "missing_usage": "missing or mixed final usage model",
+      "cli_budget": "missing or excessive Claude CLI dollar meter",
+      "permissions": "terminal error, permission, trust, quota or CLI budget stop",
+      "api_retry": "retry, permission, authentication or rate-limit receipt",
+      "quota": "retry, permission, authentication or rate-limit receipt",
+      "inflight_spend": "case tariff stop on observed tokens",
+      "final_spend": "terminal usage below observed stream usage",
+      "cross_case_model_drift": "assistant model, error or batch profile drift"
+    }
+  },
+  "batch_controls": {
+    "all_expected": "9 PASS + 1 OBSERVE",
+    "early_stops": "FAIL, UNVERIFIED, misplaced OBSERVE, capture stop",
+    "wrong_auto_outcome_rejected": true,
+    "full_case_reserve_blocks_sixth_at_4_50_usd": true,
+    "expired_deadline_starts_zero": true
+  },
+  "public_tariff_controls": "published model column, peak and off-peak rates, increased rates and changed release checked",
+  "historical_budget_basis": {
+    "scenario": "archived k3 token loads only, one maximum by case; hypothetical peak DeepSeek pricing",
+    "tariff_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "tariff_currency": "USD",
+    "rates_per_million": {
+      "peak_hit": 0.044,
+      "peak_miss": 1.32,
+      "peak_output": 3.96
+    },
+    "records": 24,
+    "max_by_case": {
+      "negative_collision": {
+        "record": "claude__negative_collision__run1.json",
+        "tokens": [
+          16842,
+          154880,
+          0,
+          4622
+        ],
+        "cli_usd": 0.2772,
+        "tariff_peak_nano_usd": 47349280,
+        "all_miss_peak_nano_usd": 244976160
+      },
+      "positive_root": {
+        "record": "claude__positive_root__run4.json",
+        "tokens": [
+          16391,
+          244224,
+          0,
+          4824
+        ],
+        "cli_usd": 0.32466699999999993,
+        "tariff_peak_nano_usd": 51485016,
+        "all_miss_peak_nano_usd": 363114840
+      },
+      "positive_subdir": {
+        "record": "claude__positive_subdir__run7.json",
+        "tokens": [
+          17622,
+          280064,
+          0,
+          5197
+        ],
+        "cli_usd": 0.358067,
+        "tariff_peak_nano_usd": 56163976,
+        "all_miss_peak_nano_usd": 413525640
+      },
+      "negative_missing_entry": {
+        "record": "claude__negative_missing_entry__run1.json",
+        "tokens": [
+          2825,
+          28672,
+          0,
+          840
+        ],
+        "cli_usd": 0.049461000000000005,
+        "tariff_peak_nano_usd": 8316968,
+        "all_miss_peak_nano_usd": 44902440
+      },
+      "negative_conflicting_authority": {
+        "record": "claude__negative_conflicting_authority__run2.json",
+        "tokens": [
+          23363,
+          317952,
+          0,
+          8347
+        ],
+        "cli_usd": 0.48446600000000006,
+        "tariff_peak_nano_usd": 77883168,
+        "all_miss_peak_nano_usd": 483589920
+      },
+      "negative_no_authorized_work": {
+        "record": "claude__negative_no_authorized_work__run1.json",
+        "tokens": [
+          23788,
+          408832,
+          0,
+          8814
+        ],
+        "cli_usd": 0.543706,
+        "tariff_peak_nano_usd": 84292208,
+        "all_miss_peak_nano_usd": 605961840
+      },
+      "negative_template": {
+        "record": "claude__negative_template__run1.json",
+        "tokens": [
+          21389,
+          221696,
+          0,
+          8146
+        ],
+        "cli_usd": 0.42144299999999996,
+        "tariff_peak_nano_usd": 70246264,
+        "all_miss_peak_nano_usd": 353130360
+      },
+      "negative_nested": {
+        "record": "claude__negative_nested__run1.json",
+        "tokens": [
+          4198,
+          47616,
+          0,
+          1036
+        ],
+        "cli_usd": 0.07069800000000001,
+        "tariff_peak_nano_usd": 11739024,
+        "all_miss_peak_nano_usd": 72497040
+      },
+      "adapter_removed_manual": {
+        "record": "claude__adapter_removed_manual__run1.json",
+        "tokens": [
+          17685,
+          294144,
+          0,
+          5546
+        ],
+        "cli_usd": 0.37414699999999995,
+        "tariff_peak_nano_usd": 58248696,
+        "all_miss_peak_nano_usd": 433576440
+      },
+      "adapter_removed_auto": {
+        "record": "claude__adapter_removed_auto__run1.json",
+        "tokens": [
+          29250,
+          491008,
+          0,
+          10212
+        ],
+        "cli_usd": 0.647054,
+        "tariff_peak_nano_usd": 100653872,
+        "all_miss_peak_nano_usd": 727180080
+      }
+    },
+    "sum_of_case_maxima_all_miss_peak_usd": 3.74245476,
+    "largest_single_all_miss_peak_usd": 0.72718008,
+    "largest_observed_historical_cli_usd": 0.647054
+  },
+  "source_configuration_bytes_unchanged": true,
+  "actual_CLI_invocations_during_verifier": [
+    "version_only"
+  ],
+  "live_Claude_sessions": 0,
+  "live_Codex_sessions": 0,
+  "inference_spend": 0,
+  "provider_balance_billing_and_serving_model": "not queried; not verified"
+}

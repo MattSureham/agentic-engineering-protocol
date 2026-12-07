@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-07T03:10:26+00:00",
+  "source": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
+  "interpreter": "3.11.15",
+  "tested_host_sessions": 0,
+  "targeted_discovery": "----------------------------------------------------------------------\nRan 110 tests in 0.261s\n\nOK",
+  "v18_replay": {
+    "records": 152,
+    "counts": {
+      "UNVERIFIED": 81,
+      "OBSERVE": 8,
+      "FAIL": 43,
+      "PASS": 20
+    },
+    "rows_sha256": "391802a60b9c863bea1e5493361b6b59b2d7ef9fab8af8ee1cde1bff76f4951e",
+    "published_receipt_matches_byte_for_byte": true
+  },
+  "controls": {
+    "cases": 160,
+    "mismatches": [],
+    "requirement_met_checked_recursively": true,
+    "target": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1"
+  },
+  "structural_validation": "PASS structural protocol validation (package_files=10 handoffs=2)",
+  "git_diff_check_exit": 0
+}
