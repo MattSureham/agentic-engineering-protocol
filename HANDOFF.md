@@ -4,19 +4,20 @@ Read [`BOOTSTRAP.md`](BOOTSTRAP.md) before using this file. This is an operation
 
 ## Current State
 
-- **Snapshot updated UTC:** `2026-12-04T03:26:11Z` by agent:Codex-discovery-r2-attempt4.
-- **Repository state:** On `repair/effect-composition`, discovery attempt 18 is `IN_PROGRESS` at native event 59. Its [latest milestone review](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md) remains `BLOCKED` on a qualifying live Claude collision observation. Independent attribution of the three authorization-issue edits was `APPROVED` at `32e4644257a83aad6bd59dd8383bb5f674447072`. All three are signed and zero await signature.
-- **Evidence cutoff:** [Independent attribution](EVIDENCE/ISSUE-20261203T120436Z-claude-discovery-collision-authorization-attribution.json) and the [terminal preflight](EVIDENCE/discovery-attempt-18-collision-run2/preflight.json).
-- **External checks:** Direct origin main was `6be393892f69dda0c2f7a71592ab2a7a119ac27d` during the publication check on 2026-12-04.
-- **Stale when:** Branch, files, model configuration, owner direction, attribution proof, remote or pipeline changes.
+- **Snapshot updated UTC:** `2026-12-07T06:10:59Z` by `agent:Codex-deepseek-batch-01`.
+- **Repository state:** On `repair/effect-composition`, discovery attempt 18 is `IN_PROGRESS` at event 59, base `e2d663ca065546f555c7c8a9626ef09139044ec1`. The [latest milestone review](EVIDENCE/EVIDENCE-20261203T120436Z-discovery-review-round-18.md) remains `BLOCKED`. Order 6 is at attempt 0.
+- **Evidence cutoff:** [DeepSeek owner decision](ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md) and [frozen inputs](EVIDENCE/discovery-deepseek-batch-01/freeze.json) at `c2ce5694c02df656d3ff6b2362bb00845d1a7118`; [independent attribution](EVIDENCE/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization-attribution.json) at `7789e02bb9098aa7106c51e05189c927ab2b4e47`. The prior k3 decision retains its three independently attributed edits.
+- **External check:** GitHub main read directly at `05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1` before this batch.
+- **Stale when:** A batch session starts or stops, any owner decision changes, or a newer scope verification, review, revision or remote observation exists.
 
-The owner granted one k3 session and required a stop on profile mismatch. The version matched, both model configurations differed, and the prompt was never sent. No session, model probe, retry or scheduled job exists for the instruction. The discovery software and historical live matrix are unchanged. The required conclusive Claude collision observation is still missing; order 6 remains at attempt 0.
+The owner approved one serial DeepSeek batch with the recorded limits and first-stop conditions. At this registration no tested session had started. The designated on-host ledger is `aep-claude-preparation-05d6671/deepseek/evidence/deepseek-v4-pro-batch-01/batch.json` under the Projects directory. Preserve its exclusive directory through closeout.
 
 ## Active Issues
 
 | Issue | Status | Severity | Owner | Authority | Review | Summary | Evidence or unblock condition |
 |---|---|---|---|---|---|---|---|
-| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | Native attempt 18 resumed; run 2 stopped before launch on observed profile mismatch. | [Evidence](EVIDENCE/discovery-attempt-18-collision-run2/preflight.json) and [decision](ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md). |
+| [`ISSUE-20260918T064510Z-prompt-independent-discovery`](ISSUES/ISSUE-20260918T064510Z-prompt-independent-discovery.md) | `IMPLEMENTING` | `HIGH` | `agent:Codex-discovery-authority` | `HUMAN` | `INDEPENDENT` | DeepSeek batch authorized. Frozen inputs and issue attribution are recorded. | [Evidence](EVIDENCE/discovery-attempt-18-collision-run2/preflight.json) and [decision](ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md). |
+| [`ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization`](ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Bounded DeepSeek batch decision | [Input and resource freeze](EVIDENCE/discovery-deepseek-batch-01/freeze.json) |
 | [`ISSUE-20260922T073608Z-codex-quota-authorization`](ISSUES/ISSUE-20260922T073608Z-codex-quota-authorization.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `SELF` | Recorded bounded batch and subsequent single-session authorizations consumed; later run-10 outcome supersedes the old coverage-gap summary | No further Codex launch without new owner authority; old submission sentence superseded by scope-refusal/machine state |
 | [`ISSUE-20260923T013206Z-pipeline-blocked-exit`](ISSUES/ISSUE-20260923T013206Z-pipeline-blocked-exit.md) | `OPEN` | `HIGH` | `human:MattSureham` | `HUMAN` | `INDEPENDENT` | Blocked-exit amendment approved, implemented (`47a0cb4`), and independent review round 1 APPROVED (0 open material findings); milestone resumed | Ordinary issue closure; [round-1 evidence](EVIDENCE/EVIDENCE-20260924T011904Z-blocked-exit-review-round-1.md) |
 | [`ISSUE-20260817T021218Z-autonomy-demonstration`](ISSUES/ISSUE-20260817T021218Z-autonomy-demonstration.md) | `INVESTIGATING` | `HIGH` | `ClaudeCode/root` | `HUMAN` | `INDEPENDENT` | Unattended demonstration retained, not started | Order 6 after discovery; AUTHORIZED attempt 0, original lifecycle evidence conditions unchanged |
@@ -28,12 +29,13 @@ The owner granted one k3 session and required a stop on profile mismatch. The ve
 
 ## Next Action
 
-Wait for explicit owner direction on the missing Claude collision observation. The historical k3 profile would need to be available for any matching live run.
+Validate registered scope and execute the approved foreground DeepSeek batch exactly once under its frozen stop conditions.
 
 ## Recent Activity
 
 | UTC | Participant | Activity |
 |---|---|---|
+| 2026-12-07T06:10:59Z | agent:Codex-deepseek-batch-01 | Registered the first independently attributed DeepSeek decision effect; froze the ten cases before launch. |
 | 2026-12-04T03:26:11Z | agent:Codex-discovery-r2-attempt4 | Reconciled the independent attribution and the discovery milestone review for publication. |
 | 2026-12-04T03:13:05Z | agent:Codex-discovery-r2-attempt4 | Verified the separately authorized independent attribution of the three decision-issue changes. The scope check at 32e4644 returned one excluded path and three effects. [Independent attribution](EVIDENCE/ISSUE-20261203T120436Z-claude-discovery-collision-authorization-attribution.json). |
 | 2026-12-04T02:52:29Z | agent:Codex-discovery-r2-attempt4 | Recorded the bounded grant, resumed native attempt 18 and preserved the profile-mismatch stop before any session. |

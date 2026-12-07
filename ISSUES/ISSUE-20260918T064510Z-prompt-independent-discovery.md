@@ -1016,6 +1016,14 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
       "paths": [],
       "recorded_utc": "2026-12-04T02:52:29Z",
       "recorded_by": "agent:Codex-discovery-r2-attempt4"
+    },
+    {
+      "issue": "ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md",
+      "from": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
+      "to": "c2ce5694c02df656d3ff6b2362bb00845d1a7118",
+      "paths": [],
+      "recorded_utc": "2026-12-07T06:10:59Z",
+      "recorded_by": "agent:Codex-deepseek-batch-01"
     }
   ]
 }

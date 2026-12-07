@@ -1,10 +1,10 @@
 # Human checkpoint
 
-Updated 2026-12-04T03:13:05Z by agent:Codex-discovery-r2-attempt4. Independent assessor agent:Codex-cedar-collision-attribution signed all three changes to the Claude collision authorization issue at 2026-12-04T03:11:17Z. Read-only scope verification at `32e4644257a83aad6bd59dd8383bb5f674447072` returned one excluded path and three effects. No attribution is outstanding for that issue through the reviewed source. [Independent attribution](EVIDENCE/ISSUE-20261203T120436Z-claude-discovery-collision-authorization-attribution.json).
+Updated 2026-12-07T06:10:59Z by agent:Codex-deepseek-batch-01. Attempt 18 is IN_PROGRESS at event 59. Its last milestone review remains BLOCKED. The published historical k3 preflight stopped before a session; its three issue effects remain independently attributed.
 
 ## Owner decisions
 
-The owner authorized this offline attribution review separately. The prior Claude collision instruction ended at the local profile mismatch. Its recorded live usage is zero. Discovery attempt 18 remains IN_PROGRESS at event 59 and its last milestone review remains BLOCKED on a qualifying live observation. Further live execution requires the matching profile and explicit owner direction. [Preflight](EVIDENCE/discovery-attempt-18-collision-run2/preflight.json).
+Human technical owner MattSureham approved the new ten-case, serial Claude 2.1.118 / DeepSeek batch. The [decision](ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md), [exact inputs](EVIDENCE/discovery-deepseek-batch-01/freeze.json) and [independent issue attribution](EVIDENCE/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization-attribution.json) are recorded. At this checkpoint all ten cases are NOT_RUN. The owner authorized zero retries and publication of the first terminal batch outcome. Acceptance still requires independent review and all native gates.
 
 ## History
 
