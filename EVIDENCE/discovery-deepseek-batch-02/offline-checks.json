@@ -1,9 +1,18 @@
 {
-  "utc": "2026-12-07T09:54:53+00:00",
+  "utc": "2026-12-07T10:02:14+00:00",
   "profile": "claude-2.1.118-deepseek-v4-pro-project-local",
   "cli_sha256": "54e5d3f65109b89c6046f47440944d52906c662d1e51748f620a430d26ad3665",
-  "launcher_sha256": "8008377352b80cb2061dd8ecdfc703b1e340e73cf80daa20afe6e3794eebcb77",
+  "launcher_sha256": "030fd7a3acdaef344dd982a70452a718d54d09321045285413fa11701955a28f",
   "profile_sha256": "746627072446cf44c47ad86a97b323a3766693527a9e469b48bf8e304f80b131",
+  "collector_sha256": "dec9673e03fe199bf4cb221d4f56ec114ba2c08ee46cd54138386f420a6ebdea",
+  "local_child_accounting_controls": {
+    "malformed_first_event": 1,
+    "postprocessing_error": 1,
+    "Popen_failed": 0,
+    "SIGTERM_and_SIGHUP": "both children killed and reaped, exit -9 and terminal ledger recorded",
+    "remaining_NOT_RUN_per_control": 9,
+    "tested_model_sessions": 0
+  },
   "input_revision": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
   "fixture_tree": "52d5208832ab4f7570a4214e04489bf013c3b32b",
   "evaluator": {

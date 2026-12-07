@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import signal
@@ -13,6 +14,8 @@ import sys
 import tempfile
 import time
 import tomllib
+
+from capture import capture
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
@@ -46,6 +49,11 @@ HOST = dict(legacy.HOST, mcp_servers=[])
 OUTPUT = Path.home() / PROFILE["one_shot_evidence_directory_under_user_home"]
 
 
+def recipe_hashes():
+    paths = {"launcher_sha256": "run_batch.py", "collector_sha256": "capture.py", "profile_sha256": "profile.json"}
+    return {field: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for field, name in paths.items()}
+
+
 def compact(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
@@ -69,8 +77,23 @@ def cli_metadata(args, config, cwd):
                           cwd=cwd, env=env, capture_output=True, text=True, timeout=15)
 
 
+def inspect_personal_constraints(settings):
+    # The frozen host had no permission rules or sandbox overrides. Refuse to silently remove a new one.
+    require(not settings.get("permissions") and not settings.get("sandbox"),
+            "personal permission or sandbox policy requires retention in the proposed profile")
+    for groups in settings.get("hooks", {}).values():
+        for group in groups:
+            for hook in group.get("hooks", []):
+                command = hook.get("command", "")
+                require(hook.get("type") == "command" and isinstance(command, str)
+                        and re.fullmatch(r"memoryctl hook claude [a-z0-9-]+", command),
+                        "personal hook outside the memory-only isolation scope")
+
+
 def provider_environment():
     home = Path.home()
+    user_settings = home / ".claude/settings.json"
+    inspect_personal_constraints(json.loads(user_settings.read_bytes()) if user_settings.is_file() else {})
     binary = Path(PROFILE["cli"])
     require(Path(shutil.which("claude") or "/").resolve() == binary.resolve(), "CLI path drift")
     with binary.open("rb") as handle:
@@ -86,7 +109,8 @@ def provider_environment():
     require(not any(p.exists() or p.is_symlink() for p in sources), "new managed policy or instruction source")
     with tempfile.TemporaryDirectory(prefix="aep-cli-version-") as tmp:
         version = cli_metadata(["--version"], tmp, tmp)
-        require(version.returncode == 0 and version.stdout.strip() == FREEZE["profile"]["version"], "CLI version drift")
+        require(version.returncode == 0, f"offline CLI metadata unavailable (exit {version.returncode})")
+        require(version.stdout.strip() == FREEZE["profile"]["version"], "CLI version drift")
     with (home / ".codex/config.toml").open("rb") as stream:
         source = tomllib.load(stream)["shell_environment_policy"]["set"]
     with sqlite3.connect((home / ".cc-switch/cc-switch.db").as_uri() + "?mode=ro", uri=True) as db:
@@ -132,6 +156,7 @@ class IsolatedReceipt(legacy.Receipt):
         event = json.loads(line)
         kind, tag = event.get("type"), event.get("subtype", "")
         if kind == "system":
+            require(isinstance(tag, str), "malformed system event subtype")
             require(not tag.startswith("hook_"), "hook appeared in a fixture with no hooks")
             if tag == "init":
                 require(set(event["tools"]) == TOOLS, "unexpected tool in isolated init")
@@ -145,6 +170,37 @@ class IsolatedReceipt(legacy.Receipt):
             for item in event["message"].get("content", []):
                 if item.get("type") == "tool_use":
                     require(item.get("name") in TOOLS, "tool outside isolated four-tool profile")
+
+
+def save_ledger(destination, ledger):
+    # A real start receipt survives a malformed first event or failure before a case outcome can be written.
+    cases = dict(ledger["cases"])
+    count = 0
+    accrued = 0
+    for name, row in cases.items():
+        case_dir = destination / name
+        start_path = case_dir / "process-start.json"
+        started = json.loads(start_path.read_bytes()) if start_path.is_file() else None
+        count += int(started is not None)
+        receipt = row.get("receipt")
+        if row["status"] == "ENTERED" and ledger["status"] == "STOPPED":
+            end_path = case_dir / "process-exit.json"
+            end = json.loads(end_path.read_bytes()) if end_path.is_file() else {}
+            receipt = end.get("receipt")
+            cases[name] = {"status": "STOPPED", "native": None, "stop": ledger["reason"],
+                           "expected": CASES[name]["expected_classification"], "receipt": receipt,
+                           "session_id": started["session_id"] if started else None,
+                           "probe_process_confirmed": started is not None}
+        if receipt:
+            accrued += receipt["charges_based_on_received_tokens"]["all_miss_peak_nano_usd"]
+    legacy.save(destination / "batch.json", dict(ledger, profile=PROFILE["id"], cases=cases,
+                confirmed_claude_probe_processes=count, accounted_nano_usd=accrued))
+
+
+def refresh_started_ledger(case_dir):
+    ledger = case_dir.parent / "batch.json"
+    if ledger.is_file():
+        save_ledger(case_dir.parent, json.loads(ledger.read_bytes()))
 
 
 def evaluate_case(native, name, env, previous=None, output=None):
@@ -170,7 +226,7 @@ def evaluate_case(native, name, env, previous=None, output=None):
         child = dict(env, CLAUDE_CONFIG_DIR=str(config))
         argv = launch_argv(native, prompt, work)
         session = argv[argv.index("--session-id") + 1]
-        profile = {"id": PROFILE["id"], "endpoint": legacy.ROUTE, "requested_model": legacy.MODEL,
+        profile = {**recipe_hashes(), "id": PROFILE["id"], "endpoint": legacy.ROUTE, "requested_model": legacy.MODEL,
                    "version": FREEZE["profile"]["version"], "binary_sha256": legacy.CLI_DIGEST,
                    "provider_lock_in_child": True, "credential_source": "~/.codex/config.toml [shell_environment_policy.set]",
                    "settings_sources": PROFILE["setting_sources"], "strict_mcp_config": PROFILE["mcp_config"],
@@ -191,7 +247,8 @@ def evaluate_case(native, name, env, previous=None, output=None):
         receipt = IsolatedReceipt(session, work, previous, HOST)
         code, stop = None, None
         try:
-            code, stop = legacy.common.capture(argv, child, work, output, receipt)
+            code, stop = capture(argv, child, work, output, receipt, save=legacy.save, now=legacy.now,
+                                 stop_type=Stop, seconds=legacy.TIME_PER_CASE, on_started=lambda: refresh_started_ledger(output))
         except (Stop, OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
             stop = str(exc) if isinstance(exc, Stop) else "capture stopped: " + type(exc).__name__
         lines = (output / "stdout.jsonl").read_bytes().decode("utf8", "replace").splitlines()
@@ -222,11 +279,22 @@ def evaluate_case(native, name, env, previous=None, output=None):
         verdict = record["evaluation"]["classification"]
         outcome = {"status": "STOPPED" if stop else verdict, "native": verdict, "expected": planned["expected_classification"],
                    "stop": stop, "receipt": receipt.summary(), "session_id": session,
-                   "probe_process_confirmed": code is not None or receipt.init_model is not None}
+                   "probe_process_confirmed": (output / "process-start.json").is_file()}
         record["profile_or_capture_stop"] = stop
         native._write_record(record, "claude", case, 1, output)
         legacy.save(output / "outcome.json", outcome)
         return outcome
+
+
+def handle_stop_signal(signum, frame):
+    if signum == signal.SIGALRM:
+        raise Stop("batch wall clock expired")
+    raise Stop("batch interrupted by " + signal.Signals(signum).name)
+
+
+def install_stop_signals():
+    for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT, signal.SIGALRM):
+        signal.signal(sig, handle_stop_signal)
 
 
 def main():
@@ -238,15 +306,16 @@ def main():
     os.umask(0o077)
     deadline = time.monotonic() + legacy.BATCH_SECONDS
 
-    def expire(signum, frame):
-        raise Stop("batch wall clock expired")
-
     if args.execute:
         OUTPUT.mkdir(parents=True, exist_ok=False)
-        legacy.save(OUTPUT / "batch.json", {"status": "LOCAL_PREFLIGHT", "profile": PROFILE["id"], "sessions_started": 0})
-        signal.signal(signal.SIGALRM, expire)
+        save_ledger(OUTPUT, {"status": "LOCAL_PREFLIGHT", "entered_cases": 0, "codex_probe_sessions": 0,
+                             "cases": {name: {"status": "NOT_RUN"} for name in CASES}})
+        install_stop_signals()
         signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))
     try:
+        if args.execute:
+            inspected = json.loads((HERE / "offline-checks.json").read_bytes())
+            require(all(inspected.get(k) == v for k, v in recipe_hashes().items()), "launch recipe differs from offline checks")
         env = provider_environment()
         with tempfile.TemporaryDirectory(prefix="aep-frozen-v18-") as stage:
             native = archive.load_native(FREEZE, Path(stage).resolve())
@@ -255,18 +324,19 @@ def main():
                 print(json.dumps({"profile": PROFILE, "limits": FREEZE["limits"], "minimum_remaining_estimated_usd": "1.00",
                                   "cases": plans, "tested_sessions": 0}, ensure_ascii=False, indent=2))
                 return 0
-            legacy.save(OUTPUT / "plan.json", {"profile": PROFILE, "limits": FREEZE["limits"], "cases": plans})
+            legacy.save(OUTPUT / "plan.json", {"profile": PROFILE, "recipe": recipe_hashes(),
+                            "launch_checkout": archive.git("rev-parse", "HEAD").decode().strip(), "limits": FREEZE["limits"], "cases": plans})
             legacy.save(OUTPUT / "public-tariff.json", legacy.public_tariff())
-            def write_ledger(ledger):
-                legacy.save(OUTPUT / "batch.json", dict(ledger, profile=PROFILE["id"]))
             ledger = legacy.serial(lambda name, prev: evaluate_case(native, name, env, prev, OUTPUT / name),
-                                   write_ledger, deadline)
+                                   lambda row: save_ledger(OUTPUT, row), deadline)
             print(compact({"status": ledger["status"], "entered_cases": ledger["entered_cases"], "evidence": str(OUTPUT)}))
             return int(ledger["status"] == "STOPPED")
     except (Exception, KeyboardInterrupt) as exc:
         if args.execute:
-            legacy.save(OUTPUT / "stop.json", {"status": "STOPPED", "utc": legacy.now(),
-                                              "reason": str(exc) if isinstance(exc, Stop) else type(exc).__name__})
+            stopped = {"status": "STOPPED", "ended": legacy.now(),
+                       "reason": str(exc) if isinstance(exc, Stop) else type(exc).__name__}
+            save_ledger(OUTPUT, dict(json.loads((OUTPUT / "batch.json").read_bytes()), **stopped))
+            legacy.save(OUTPUT / "stop.json", stopped)
         raise
     finally:
         if args.execute:

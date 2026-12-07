@@ -3,7 +3,10 @@ import datetime
 import hashlib
 import json
 import mmap
+import sys
+import time
 from pathlib import Path
+import signal
 import tempfile
 from unittest.mock import patch
 
@@ -141,7 +144,7 @@ def fixture_checks(stage, env):
     # Enter the same capture path as the future batch with a Python stand-in. Never invoke Claude -p.
     locations = []
 
-    def stand_in(argv, child, work, output, receipt):
+    def stand_in(argv, child, work, output, receipt, **capture_options):
         config = Path(child["CLAUDE_CONFIG_DIR"])
         check("fresh per-case config", config.is_dir() and not any(config.iterdir()) and work not in config.parents and
               config not in work.parents and str(config) not in locations)
@@ -154,7 +157,7 @@ def fixture_checks(stage, env):
         return 1, "offline capture stand-in"
     fake = dict(batch.base_environment(), **{k: env[k] for k in batch.legacy.KEYS if k != batch.legacy.common.TOKEN})
     fake.update({batch.legacy.common.TOKEN: "offline_dummy", batch.legacy.LOCK: "1"})
-    with patch.object(batch.legacy.common, "capture", side_effect=stand_in):
+    with patch.object(batch, "capture", side_effect=stand_in):
         for index, case in enumerate(("negative_collision", "positive_root")):
             output = stage / ("synthetic-output-" + str(index))
             result = batch.evaluate_case(native, case, fake, output=output)
@@ -163,6 +166,70 @@ def fixture_checks(stage, env):
                   batch.CASES[case]["pre_run_manifest"])
     check("temporary configs cleaned up", len(locations) == 2 and not any(Path(p).exists() for p in locations))
     return rows, batch.evaluate_case(native, "negative_collision", env)["argv"]
+
+
+def resource_controls(stage):
+    batch.inspect_personal_constraints({})
+    batch.inspect_personal_constraints({"hooks": {"SessionStart": [{"hooks": [
+        {"type": "command", "command": "memoryctl hook claude session-start"}]}]}})
+    for changed in ({"permissions": {"deny": ["Read(example)"]}}, {"sandbox": {"enabled": True}},
+                    {"hooks": {"PreToolUse": [{"hooks": [{"type": "command", "command": "project-policy"}]}]}}):
+        try:
+            batch.inspect_personal_constraints(changed)
+        except batch.Stop:
+            continue
+        raise ValueError("an independent personal policy would have been silently dropped")
+
+    # Real local subprocess, synthetic output. No model CLI or provider configuration enters these processes.
+    def exercise(label, argv, fail_after=False):
+        destination = stage / label
+        destination.mkdir()
+        def run(name, previous):
+            output = destination / name
+            output.mkdir()
+            receipt = batch.IsolatedReceipt("offline-child", stage, previous, batch.HOST)
+            code, reason = batch.capture(argv, {"PATH": "/usr/bin:/bin"}, stage, output, receipt,
+                                         save=batch.legacy.save, now=batch.legacy.now, stop_type=batch.Stop, seconds=5,
+                                         on_started=lambda: batch.refresh_started_ledger(output))
+            assert code is not None and reason
+            if fail_after:
+                raise ValueError("offline post-processing failure")
+            return {"status": "STOPPED", "native": "UNVERIFIED", "stop": reason, "receipt": receipt.summary(),
+                    "session_id": receipt.session, "probe_process_confirmed": (output / "process-start.json").is_file()}
+        batch.legacy.serial(run, lambda row: batch.save_ledger(destination, row), time.monotonic() + 10)
+        result = json.loads((destination / "batch.json").read_bytes())
+        first = result["cases"]["negative_collision"]
+        check(label, result["entered_cases"] == 1 and result["status"] == first["status"] == "STOPPED"
+              and sum(case["status"] == "NOT_RUN" for case in result["cases"].values()) == 9)
+        return result["confirmed_claude_probe_processes"], first, destination / "negative_collision"
+    event = '{"type":"system","subtype":null}'
+    program = [sys.executable, "-I", "-c", "print(" + repr(event) + ", flush=True)"]
+    count, first, case = exercise("malformed-init", program)
+    check("malformed receipt lost launch", count == 1 and first["probe_process_confirmed"] and
+          first["stop"] == "malformed system event subtype" and (case / "stdout.jsonl").read_text().strip() == event)
+    count, first, case = exercise("failed-postprocessing", program, fail_after=True)
+    check("postprocessing lost launch or invented classification", count == 1 and first["probe_process_confirmed"]
+          and first["native"] is None and first["receipt"]["terminal_result_seen"] is False
+          and (case / "process-exit.json").is_file())
+    count, first, case = exercise("missing-executable", [str(stage / "nonexistent")])
+    check("uncreated process counted", count == 0 and not first["probe_process_confirmed"] and not (case / "process-start.json").exists())
+    signals = (signal.SIGTERM, signal.SIGHUP, signal.SIGINT, signal.SIGALRM)
+    previous_handlers = {sig: signal.getsignal(sig) for sig in signals}
+    try:
+        batch.install_stop_signals()
+        for sig in (signal.SIGTERM, signal.SIGHUP):
+            # The only recipient is this verifier while its real batch stop handler is installed.
+            cmd = [sys.executable, "-I", "-c", "import os,sys,time; os.kill(os.getppid(),int(sys.argv[1])); time.sleep(2)", str(sig.value)]
+            count, first, case = exercise(sig.name, cmd)
+            finish = json.loads((case / "process-exit.json").read_bytes())
+            check("child survived " + sig.name, count == 1 and first["stop"] == "batch interrupted by " + sig.name
+                  and finish["exit_code"] == -signal.SIGKILL)
+    finally:
+        for sig, handler in previous_handlers.items():
+            signal.signal(sig, handler)
+    return {"malformed_first_event": 1, "postprocessing_error": 1, "Popen_failed": 0,
+            "SIGTERM_and_SIGHUP": "both children killed and reaped, exit -9 and terminal ledger recorded",
+            "remaining_NOT_RUN_per_control": 9, "tested_model_sessions": 0}
 
 
 def main():
@@ -181,6 +248,7 @@ def main():
         metadata = native_controls(stage)
         native_paths = compiled_source_checks()
         controls = receipt_controls()
+        accounting = resource_controls(stage)
         fixtures, collision_argv = fixture_checks(stage, env)
     check("global config/instructions changed", before == personal_snapshot())
     check("batch output reservation changed", output_before == batch.OUTPUT.exists())
@@ -188,6 +256,8 @@ def main():
           "profile": batch.PROFILE["id"], "cli_sha256": batch.legacy.CLI_DIGEST,
           "launcher_sha256": hashlib.sha256((batch.HERE / "run_batch.py").read_bytes()).hexdigest(),
           "profile_sha256": hashlib.sha256((batch.HERE / "profile.json").read_bytes()).hexdigest(),
+          "collector_sha256": hashlib.sha256((batch.HERE / "capture.py").read_bytes()).hexdigest(),
+          "local_child_accounting_controls": accounting,
           "input_revision": batch.FREEZE["input_revision"], "fixture_tree": batch.FREEZE["fixture_tree"],
           "evaluator": batch.FREEZE["evaluator"], "global_files_unchanged": True, "global_snapshot_files": len(before),
           "excluded_local_sources_observed": {
