@@ -10,7 +10,7 @@
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-12-04T02:50:37Z`
+- **Updated UTC:** `2026-12-07T06:23:38Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -1020,9 +1020,9 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
     {
       "issue": "ISSUES/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md",
       "from": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
-      "to": "c2ce5694c02df656d3ff6b2362bb00845d1a7118",
+      "to": "56587819dbc5418a9e6ecb2fde4d7c58152102e0",
       "paths": [],
-      "recorded_utc": "2026-12-07T06:10:59Z",
+      "recorded_utc": "2026-12-07T06:23:38Z",
       "recorded_by": "agent:Codex-deepseek-batch-01"
     }
   ]
@@ -1127,6 +1127,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-04T02:50:37Z` | `agent:Codex-discovery-r2-attempt4` | `BLOCKED` | `IMPLEMENTING` | Pipeline BLOCKED_HUMAN_AUTHORITY -> IN_PROGRESS. Recorded owner decision in ISSUES/ISSUE-20261203T120436Z-claude-discovery-collision-authorization.md satisfies the human-authority blocker; implementation attempt 18 resumes. |
 | `2026-12-07T06:07:21Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Implementation handover for attempt 18 from agent:Codex-discovery-r2-attempt4 at 05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1. The owner assigned this bounded DeepSeek batch to the current coordinator. Recovered event 59, original base and previous target. Taking over evidence and publication with a distinct contributor identity. [Resource decision](ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization.md) and [fixed inputs](../EVIDENCE/discovery-deepseek-batch-01/freeze.json). |
 | `2026-12-07T06:19:23Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | DeepSeek batch stopped at first-case init with memoryd failed. Native v18 UNVERIFIED, one Claude process and nine NOT_RUN. Event 59 and the previous submitted target are preserved. [Ledger, receipts and offline replay](../EVIDENCE/discovery-deepseek-batch-01/README.md#terminal-outcome). |
+| `2026-12-07T06:23:38Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Extended the existing DeepSeek resource entry through its independently attributed closure at 56587819. Two signed parent-relative effects, zero outstanding. The discovery scope and machine state retain their accepted values. [Attribution](../EVIDENCE/ISSUE-20261207T060721Z-deepseek-discovery-batch-authorization-attribution.json) · [Offline verification](../EVIDENCE/discovery-deepseek-batch-01/offline-validation.json). |
 
 ## Closure checklist
 

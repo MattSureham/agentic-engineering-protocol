@@ -1,0 +1,118 @@
+{
+  "target": "56587819dbc5418a9e6ecb2fde4d7c58152102e0",
+  "checks": [
+    {
+      "name": "targeted_discovery",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_discovery.py",
+        "-v"
+      ],
+      "start_utc": "2026-12-07T06:20:29+00:00",
+      "end_utc": "2026-12-07T06:20:29+00:00",
+      "exit": 0,
+      "wall_seconds": 0.45,
+      "tail": [
+        "Ran 110 tests in 0.384s",
+        "",
+        "OK"
+      ],
+      "executed_tests": 110,
+      "verbose_output_sha256": "539a33610af918beaf8deff28d6bcf02959c6e68cd66f54bf29795c31f290b79"
+    },
+    {
+      "name": "full",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "start_utc": "2026-12-07T06:20:09+00:00",
+      "end_utc": "2026-12-07T06:22:03+00:00",
+      "exit": 0,
+      "wall_seconds": 113.584,
+      "tail": [
+        "Ran 246 tests in 113.493s",
+        "",
+        "OK"
+      ],
+      "executed_tests": 246,
+      "verbose_output_sha256": "89b7e0ef7415773a184836a704aaae5b29be4692f1f9cd2bc6fb32e39dbdfab7"
+    },
+    {
+      "name": "structure",
+      "argv": [
+        "python3",
+        "scripts/validate_protocol.py"
+      ],
+      "start_utc": "2026-12-07T06:22:03+00:00",
+      "end_utc": "2026-12-07T06:22:03+00:00",
+      "exit": 0,
+      "wall_seconds": 0.05,
+      "tail": [
+        "PASS structural protocol validation (package_files=10 handoffs=2)"
+      ]
+    },
+    {
+      "name": "replay",
+      "argv": [
+        "python3",
+        "-B",
+        "EVIDENCE/discovery-deepseek-batch-01/replay.py"
+      ],
+      "start_utc": "2026-12-07T06:22:03+00:00",
+      "end_utc": "2026-12-07T06:22:03+00:00",
+      "exit": 0,
+      "wall_seconds": 0.093,
+      "tail": [
+        "v18 UNVERIFIED; 15 unchanged files; 3 system events; 1 Claude, 0 Codex, 9 NOT_RUN.",
+        "Only frozen host mismatch: memoryd failed. No terminal usage, CLI cost or invoice."
+      ]
+    },
+    {
+      "name": "diff",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1..56587819dbc5418a9e6ecb2fde4d7c58152102e0"
+      ],
+      "start_utc": "2026-12-07T06:22:03+00:00",
+      "end_utc": "2026-12-07T06:22:03+00:00",
+      "exit": 0,
+      "wall_seconds": 0.011,
+      "tail": []
+    }
+  ],
+  "clean": true,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "checkout": "isolated detached worktree at target",
+    "tested_sessions": 0
+  },
+  "excluded_check": {
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_probe_discovery.py",
+      "-v"
+    ],
+    "found_tests": 0,
+    "reason": "The initial selector did not match a repository test filename. Replaced with test_discovery.py and checked the executed count."
+  }
+}
