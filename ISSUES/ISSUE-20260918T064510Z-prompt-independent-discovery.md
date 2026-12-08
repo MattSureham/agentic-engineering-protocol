@@ -10,7 +10,7 @@
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-12-08T01:53:35Z`
+- **Updated UTC:** `2026-12-08T01:56:02Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -1028,9 +1028,9 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
     {
       "issue": "ISSUES/ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization.md",
       "from": "18ac27152fbc12d9ea3e01fba3a1cdcb72949ec6",
-      "to": "3187d08b54f8343c4c0782a5c2b7386742156658",
+      "to": "92fbec3996f0d4c0b2cf875e575409e1149da581",
       "paths": [],
-      "recorded_utc": "2026-12-08T01:47:56Z",
+      "recorded_utc": "2026-12-08T01:56:02Z",
       "recorded_by": "agent:Codex-deepseek-batch-01"
     }
   ]
@@ -1142,6 +1142,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-08T01:44:00Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Continuing the recorded attempt-18 handover. Recorded the separate [batch 02 resource decision](ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization.md) and [exact preparation](../EVIDENCE/discovery-deepseek-batch-02/authorization-inputs.json) before any tested session. |
 | `2026-12-08T01:47:56Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Registered the [independently attributed grant](../EVIDENCE/ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization-attribution.json) for the single isolated batch. The approval covers the resource issue creation at 3187d08b. No tested session had started at registration. |
 | `2026-12-08T01:53:35Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Closed the separate batch 02 grant on the first terminal meter disagreement. Collision v18 UNVERIFIED. Nine cases unstarted, no retry, no new milestone target. [Raw evidence and offline replay](../EVIDENCE/discovery-deepseek-batch-02/outcome.md). |
+| `2026-12-08T01:56:02Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Extended the existing batch 02 resource entry through its observed terminal closure at 92fbec39. Both effects have [independent attribution](../EVIDENCE/ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization-attribution.json). Zero pending signatures. |
 
 ## Closure checklist
 
