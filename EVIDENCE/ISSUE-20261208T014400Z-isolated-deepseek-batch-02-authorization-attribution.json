@@ -1,15 +1,15 @@
 {
   "schema": "aep-change-attribution/v1",
   "issue": "ISSUES/ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization.md",
-  "source": "3187d08b54f8343c4c0782a5c2b7386742156658",
+  "source": "92fbec3996f0d4c0b2cf875e575409e1149da581",
   "decision_id": "DECISION-20261208T014400Z-isolated-deepseek-batch-02",
   "decision_anchor": "3187d08b54f8343c4c0782a5c2b7386742156658",
   "reviewer": "agent:Codex-cedar-batch02-attribution",
   "contributors": [
     "agent:Codex-deepseek-batch-01"
   ],
-  "recorded_utc": "2026-12-08T01:46:57Z",
-  "basis": "APPROVED for the one resource-issue creation effect below. I am a separate agent instance appointed for this review. My first participation in batch 02 is this attribution assessment. I compared the originating owner message with the entire added issue, its native decision and effective condition. I checked the issue object at all 242 reachable commits against every parent, including both sides of merges. The issue first appears at the single-parent source and has no earlier version. The commit trailer, resource-issue activity and discovery issue's traceable handover and activity identify agent:Codex-deepseek-batch-01 as the recorder. Of the three paths changed at the source, the input evidence and the discovery owning issue are already within discovery's accepted allowed_paths. This assessment covers exactly the resource issue's own effect. The owner requires registration to be completed before execution. The preparation review and milestone acceptance have distinct subjects.",
+  "recorded_utc": "2026-12-08T01:55:28Z",
+  "basis": "APPROVED for both listed effects on this resource issue. I signed its creation at 2026-12-08T01:46:57Z in 440764aa12680ed1f74ab25d47a433a3c4892067. My participation has been independent effect attribution. I reviewed the original human instruction, each complete version of the issue and its exact parent-relative diffs. The activity and commit trailers identify agent:Codex-deepseek-batch-01 as recorder of both effects. Comparing this path at all 245 reachable commits with every parent, including merged branches, yielded exactly the addition and modification below. The owner quote and HUMAN/EFFECTIVE empty-scope decision, anchor and satisfied permission field are preserved byte for byte at closure. The owner required recording the evidence, stopping on unverifiable metering and closing out an early stop. At the creation there are two other changed paths, and at closure there are 26. All of those are within discovery's existing allowed_paths. This assessment attributes the two resource-issue effects only.",
   "effects": [
     {
       "parent": "18ac27152fbc12d9ea3e01fba3a1cdcb72949ec6",
@@ -21,6 +21,17 @@
       "new_mode": "100644",
       "change": "A",
       "basis": "human:MattSureham explicitly approved this isolated batch and required the grant and its independent attribution to be registered before execution. The verbatim grant, the 01:44:00Z HUMAN/EFFECTIVE decision, its empty substantive scope and satisfied permission field agree. I compared the APPROVED / 0 target 691d020cea24722bad78595b1b77ef3d67380619 with the published parent and then the source. For run_batch.py, capture.py and profile.json every Git blob and SHA-256 matches the owner's named preparation and authorization-inputs.json. I verified the fixed evaluator and fixture tree at 05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1. All ten ordered case, start and expected-outcome triples and the limits match the freeze. The issue records collision first, nine required passes, final OBSERVE, per-case private configuration, project/local discovery, strict empty MCP, 600/6000 seconds, zero retries and zero tested Codex sessions. It preserves the first-terminal-stop rule and distinguishes CLI USD 0.75, receipt-based USD 1/5 with a full USD 1 reserve, and verifiable supplier charges. The owner expressly authorizes resulting evidence, offline review and publication in either outcome. This creation records those conditions before the first test. It leaves execution, receipts and the milestone gates to their designated records."
+    },
+    {
+      "parent": "b002a7e36d313eb977918cd03cb83f96be9e5d6b",
+      "commit": "92fbec3996f0d4c0b2cf875e575409e1149da581",
+      "path": "ISSUES/ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization.md",
+      "old_blob": "49a590d21750efbece55acf8a4abc6de694936fe",
+      "new_blob": "3b93145e634eb1de3c9772f3f9506f55e4e8d3bf",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "change": "M",
+      "basis": "The owner required retaining the first terminal outcome and completing its offline closeout. I checked the OPEN to CLOSED transition at 01:53:35Z against all 20 immutable capture and supervisor files, which matched the host originals byte for byte. The registered checkout b002a7e36d313eb977918cd03cb83f96be9e5d6b preceded the single tested Claude process (PID 42472, session 9446f2de-2b2b-43c1-8472-3cbc7e2f0e06). Its init, 50 assistant events and terminal model entry identified deepseek-v4-pro. The 75-event raw stream ended with a success result bearing incompatible aggregate and per-model input/output counts of 27068/13853 and 27332/14019, respectively. Both showed 384896 cache-read tokens. The collector applied the frozen stop, recorded exit -9 and the ledger kept the remaining nine cases NOT_RUN. Frozen v18 replayed UNVERIFIED. I reproduced the CLI receipt of USD 0.679583 and recomputed the all-miss estimate of USD 0.599656200 from recorded counts and tariff. The invoice remains unknown. Zero retries, zero tested Codex sessions and 133.398 seconds were recorded. This issue edit documents the consumed grant and accurately preserves the outstanding discovery evidence gap."
     }
   ]
 }
