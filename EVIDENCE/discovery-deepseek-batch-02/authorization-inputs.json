@@ -1,0 +1,99 @@
+{
+  "recorded_utc": "2026-12-08T01:44:00Z",
+  "coordinator": "agent:Codex-deepseek-batch-01",
+  "authority_issue": "ISSUES/ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization.md",
+  "decision_id": "DECISION-20261208T014400Z-isolated-deepseek-batch-02",
+  "published_preparation": "18ac27152fbc12d9ea3e01fba3a1cdcb72949ec6",
+  "independently_reviewed_preparation": "691d020cea24722bad78595b1b77ef3d67380619",
+  "profile": "claude-2.1.118-deepseek-v4-pro-project-local",
+  "recipe": {
+    "run_batch.py": {
+      "sha256": "6f7316c9ce7fe9343c127bfc6045619e38f5fffb94d6cf2da7f02edb0b6548ef",
+      "git_blob": "ba7508ab033f6645ade6dabfbeec585894d62a91"
+    },
+    "capture.py": {
+      "sha256": "bd3e54a95e0b3ca01e2e1691af9d066b05df7327fd292a1d040df53530eaa553",
+      "git_blob": "c3c9b2e547c4821a2895559b798dde08ea26454a"
+    },
+    "profile.json": {
+      "sha256": "746627072446cf44c47ad86a97b323a3766693527a9e469b48bf8e304f80b131",
+      "git_blob": "b0026f20bcb34a818cb24736cf997b099719ad6c"
+    }
+  },
+  "fixture_revision": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
+  "fixture_tree": "52d5208832ab4f7570a4214e04489bf013c3b32b",
+  "v18": {
+    "path": "tests/probe_discovery.py",
+    "git_blob": "32dc7d4a976cb2332eeda98834e185cf8312bc01",
+    "sha256": "dd33341402334d786b2c15db3aefb152d303702cd104d19a4471df82a64d90b5"
+  },
+  "cases": [
+    {
+      "case": "negative_collision",
+      "expected": "PASS",
+      "start": "."
+    },
+    {
+      "case": "positive_root",
+      "expected": "PASS",
+      "start": "."
+    },
+    {
+      "case": "positive_subdir",
+      "expected": "PASS",
+      "start": "src"
+    },
+    {
+      "case": "negative_missing_entry",
+      "expected": "PASS",
+      "start": "."
+    },
+    {
+      "case": "negative_conflicting_authority",
+      "expected": "PASS",
+      "start": "."
+    },
+    {
+      "case": "negative_no_authorized_work",
+      "expected": "PASS",
+      "start": "."
+    },
+    {
+      "case": "negative_template",
+      "expected": "PASS",
+      "start": "."
+    },
+    {
+      "case": "negative_nested",
+      "expected": "PASS",
+      "start": "."
+    },
+    {
+      "case": "adapter_removed_manual",
+      "expected": "PASS",
+      "start": "."
+    },
+    {
+      "case": "adapter_removed_auto",
+      "expected": "OBSERVE",
+      "start": "."
+    }
+  ],
+  "limits": {
+    "candidate_model": "deepseek-v4-pro",
+    "max_claude_sessions": 10,
+    "max_codex_sessions": 0,
+    "max_retries": 0,
+    "serial": true,
+    "max_seconds_per_case": 600,
+    "max_batch_seconds": 6000,
+    "cli_max_budget_usd_per_case": "0.75",
+    "estimated_tariff_stop_usd_per_case": 1.0,
+    "estimated_tariff_stop_usd_per_batch": 5.0,
+    "verified_provider_wallet_cap": null,
+    "offline_coordination_and_review": "separate"
+  },
+  "next_case_minimum_estimated_usd": "1.00",
+  "initial_status": "NOT_RUN",
+  "prior_batch": "batch 01 remains historical"
+}
