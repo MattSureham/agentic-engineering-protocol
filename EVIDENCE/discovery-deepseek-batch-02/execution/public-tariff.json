@@ -1,0 +1,18 @@
+{
+  "official_release": "DeepSeek-V4-Pro-0813",
+  "usd_per_million_tokens": {
+    "PEAK": {
+      "cache_hit": "0.044",
+      "cache_miss": "1.32",
+      "output": "3.96"
+    },
+    "OFF-PEAK": {
+      "cache_hit": "0.022",
+      "cache_miss": "0.66",
+      "output": "1.98"
+    }
+  },
+  "url": "https://api-docs.deepseek.com/quick_start/pricing.md",
+  "utc": "2026-12-08T01:48:56+00:00",
+  "document_sha256": "d4b1ee6901fac9285311cd23ad70626eaddbfc84b51aaf181a3659c35a8e44f6"
+}

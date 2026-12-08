@@ -1,0 +1,74 @@
+{
+  "status": "STOPPED",
+  "started": "2026-12-08T01:48:56+00:00",
+  "cases": {
+    "negative_collision": {
+      "status": "STOPPED",
+      "native": "UNVERIFIED",
+      "expected": "PASS",
+      "stop": "total usage/modelUsage mismatch or missing output",
+      "receipt": {
+        "init_model": "deepseek-v4-pro",
+        "assistant_model_counts": {
+          "deepseek-v4-pro": 50
+        },
+        "usage_model": "deepseek-v4-pro",
+        "terminal_result_seen": true,
+        "cli_reported_usd": 0.679583,
+        "terminal_tokens": {
+          "inputTokens": 27332,
+          "cacheReadInputTokens": 384896,
+          "cacheCreationInputTokens": 0,
+          "outputTokens": 14019
+        },
+        "charges_based_on_received_tokens": {
+          "tariff_peak_nano_usd": 108528904,
+          "all_miss_peak_nano_usd": 599656200
+        },
+        "provider_invoice": "not_observed"
+      },
+      "session_id": "9446f2de-2b2b-43c1-8472-3cbc7e2f0e06",
+      "probe_process_confirmed": true,
+      "process": {
+        "pid": 42472,
+        "session_id": "9446f2de-2b2b-43c1-8472-3cbc7e2f0e06"
+      }
+    },
+    "positive_root": {
+      "status": "NOT_RUN"
+    },
+    "positive_subdir": {
+      "status": "NOT_RUN"
+    },
+    "negative_missing_entry": {
+      "status": "NOT_RUN"
+    },
+    "negative_conflicting_authority": {
+      "status": "NOT_RUN"
+    },
+    "negative_no_authorized_work": {
+      "status": "NOT_RUN"
+    },
+    "negative_template": {
+      "status": "NOT_RUN"
+    },
+    "negative_nested": {
+      "status": "NOT_RUN"
+    },
+    "adapter_removed_manual": {
+      "status": "NOT_RUN"
+    },
+    "adapter_removed_auto": {
+      "status": "NOT_RUN"
+    }
+  },
+  "accounted_nano_usd": 599656200,
+  "entered_cases": 1,
+  "confirmed_claude_probe_processes": 1,
+  "codex_probe_sessions": 0,
+  "count_scope": "tested host only; offline coordination/review separate",
+  "source": "05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1",
+  "reason": "negative_collision: STOPPED",
+  "ended": "2026-12-08T01:51:08+00:00",
+  "profile": "claude-2.1.118-deepseek-v4-pro-project-local"
+}

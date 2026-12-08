@@ -10,7 +10,7 @@
 - **Authority:** `HUMAN`
 - **Review:** `INDEPENDENT`
 - **Created UTC:** `2026-09-18T06:45:10Z`
-- **Updated UTC:** `2026-12-08T01:47:56Z`
+- **Updated UTC:** `2026-12-08T01:53:35Z`
 - **Requirements:** Root [`PROJECT_SPEC.md`](../PROJECT_SPEC.md), `DISCOVERY-001`–`DISCOVERY-006`, discovery acceptance and order-5 contract
 - **ADRs:** Accepted [four-layer discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Authority/gap analysis](../EVIDENCE/EVIDENCE-20260918T064510Z-discovery-authority-analysis.md); [authority validation](../EVIDENCE/EVIDENCE-20260918T065750Z-discovery-authority-validation.md); [independent review round 1](../EVIDENCE/EVIDENCE-20260921T013125Z-discovery-review-round-1.md)
@@ -1141,6 +1141,7 @@ Per the owner-approved scope-accounting amendment ([ISSUE-20260929T020157Z-pipel
 | `2026-12-07T10:10:16Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Reconciled both [round-2 findings](../EVIDENCE/discovery-deepseek-batch-02/review-round-2.md). The [independent third review](../EVIDENCE/discovery-deepseek-batch-02/review-round-3.md) returned APPROVED / 0 for the offline profile at 691d020cea24722bad78595b1b77ef3d67380619. Zero new tested sessions. The formal round-18 live gap is still open. |
 | `2026-12-08T01:44:00Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Continuing the recorded attempt-18 handover. Recorded the separate [batch 02 resource decision](ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization.md) and [exact preparation](../EVIDENCE/discovery-deepseek-batch-02/authorization-inputs.json) before any tested session. |
 | `2026-12-08T01:47:56Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Registered the [independently attributed grant](../EVIDENCE/ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization-attribution.json) for the single isolated batch. The approval covers the resource issue creation at 3187d08b. No tested session had started at registration. |
+| `2026-12-08T01:53:35Z` | `agent:Codex-deepseek-batch-01` | `IMPLEMENTING` | `IMPLEMENTING` | Closed the separate batch 02 grant on the first terminal meter disagreement. Collision v18 UNVERIFIED. Nine cases unstarted, no retry, no new milestone target. [Raw evidence and offline replay](../EVIDENCE/discovery-deepseek-batch-02/outcome.md). |
 
 ## Closure checklist
 

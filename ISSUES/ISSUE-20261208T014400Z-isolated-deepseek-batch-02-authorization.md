@@ -4,13 +4,13 @@
 
 - **ID:** `ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization`
 - **Title:** Authorize the reviewed isolated Claude discovery batch 02
-- **Status:** `OPEN`
+- **Status:** `CLOSED`
 - **Severity:** `HIGH`
 - **Owner:** `human:MattSureham`
 - **Authority:** `HUMAN`
 - **Review:** `SELF`
 - **Created UTC:** `2026-12-08T01:44:00Z`
-- **Updated UTC:** `2026-12-08T01:44:00Z`
+- **Updated UTC:** `2026-12-08T01:53:35Z`
 - **Requirements:** [Discovery acceptance](../PROJECT_SPEC.md#discovery-acceptance-criteria), PIPELINE-010
 - **ADRs:** [Discovery boundary](../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md)
 - **Evidence:** [Bound inputs](../EVIDENCE/discovery-deepseek-batch-02/authorization-inputs.json) · [Independent preparation review](../EVIDENCE/discovery-deepseek-batch-02/review-round-3.md)
@@ -73,13 +73,15 @@ The recorded grant applies to one invocation of the reviewed isolated batch. The
 
 The local and directly read remote main both resolved to 18ac27152fbc12d9ea3e01fba3a1cdcb72949ec6. The exact three recipe files match the independently approved target 691d020cea24722bad78595b1b77ef3d67380619. Their digests and Git blob identities are in the input record.
 
+One supervised invocation at b002a7e36d313eb977918cd03cb83f96be9e5d6b started one tested Claude process. The terminal usage mismatch stopped the first case, negative_collision. Frozen v18 returned UNVERIFIED. The other nine cases stayed NOT_RUN. The CLI reported USD 0.679583. The conservative token estimate was USD 0.599656200, with supplier billing unknown. [Raw evidence, limits and replay](../EVIDENCE/discovery-deepseek-batch-02/outcome.md)
+
 ## Pipeline state (optional)
 
 The [discovery owning issue](ISSUE-20260918T064510Z-prompt-independent-discovery.md) carries attempt 18 at event 59.
 
 ## Self-review
 
-The coordinator checked the recorded decision and limits. The terminal outcome is pending.
+COMPLETE. The coordinator compared the real process, stop, raw and final files with the grant and replayed the original v18 result. Zero retries and zero tested Codex sessions. One terminal stop consumed this grant.
 
 ## Independent review rounds
 
@@ -94,10 +96,11 @@ The coordinator checked the recorded decision and limits. The terminal outcome i
 
 ## Residual uncertainty
 
-Actual service, discovery behavior, usage and supplier billing depend on receipts. The first terminal stop consumes this batch.
+The model label is supported by init, assistant and terminal receipts. The two terminal usage fields disagree. The supplier invoice and qualifying Claude discovery outcome remain unverified.
 
 ## Activity history
 
 | UTC time | Participant | From | To | Action, evidence, and reason |
 |---|---|---|---|---|
 | `2026-12-08T01:44:00Z` | `agent:Codex-deepseek-batch-01` | `NONE` | `OPEN` | Recorded the original owner decision and tied its resource limits to the approved inputs before launch. |
+| `2026-12-08T01:53:35Z` | `agent:Codex-deepseek-batch-01` | `OPEN` | `CLOSED` | Recorded one tested process, the terminal stop, the preserved evidence and nine unstarted cases. The owner decision reached its resource boundary. |

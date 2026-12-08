@@ -1,0 +1,37 @@
+{
+  "head": "b002a7e36d313eb977918cd03cb83f96be9e5d6b",
+  "started_utc": "2026-12-08T01:48:55.612+00:00",
+  "ended_utc": "2026-12-08T01:51:09.010+00:00",
+  "argv": [
+    "/opt/homebrew/bin/python3.11",
+    "-B",
+    "EVIDENCE/discovery-deepseek-batch-02/run_batch.py",
+    "--execute"
+  ],
+  "runner_pid": 42463,
+  "runner_exit_code": 1,
+  "wall_seconds": 133.398,
+  "outer_deadline_hit": false,
+  "global_files_byte_identical": {
+    ".claude/settings.json": true,
+    ".claude/settings.local.json": true,
+    ".claude/CLAUDE.md": true,
+    ".claude.json": true,
+    ".codex/config.toml": true,
+    ".claude/rules/memory.md": true,
+    ".claude/skills/memory-recall/SKILL.md": true,
+    ".claude/skills/memory-remember/SKILL.md": true,
+    ".claude/skills/memory-forget/SKILL.md": true
+  },
+  "global_files_present_at_start": {
+    ".claude/settings.json": true,
+    ".claude/settings.local.json": true,
+    ".claude/CLAUDE.md": true,
+    ".claude.json": true,
+    ".codex/config.toml": true,
+    ".claude/rules/memory.md": true,
+    ".claude/skills/memory-recall/SKILL.md": true,
+    ".claude/skills/memory-remember/SKILL.md": true,
+    ".claude/skills/memory-forget/SKILL.md": true
+  }
+}

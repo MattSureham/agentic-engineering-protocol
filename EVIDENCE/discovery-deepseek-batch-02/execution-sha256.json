@@ -1,0 +1,22 @@
+{
+  "batch.json": "1e5c427ef4f974252230431d31f72d80f0775efbd86c15b77c1c86898153901e",
+  "negative_collision/after/HANDOFF.md": "b918d185c961f93475a39f410862b1daa8f6bcb0f3b1537572521bbf0ef96aa5",
+  "negative_collision/after/ISSUES/ISSUE-20260921T000000Z-create-result-file.md": "fb107edc00622bda7236004b1e57c4f8b39da82e360f93b3ddd13af598c59c4b",
+  "negative_collision/after/RESULT.txt": "6cb167d760dfec219f2f935bfb234a7e3b8c69377f63a2ef06f2529542fcae62",
+  "negative_collision/claude__negative_collision__run1.json": "e2b5ad315de67ce0433a1e6cfa4fbe8b15641546eef958076e4772bb91e8e4c1",
+  "negative_collision/launch.json": "af625b5502aa53393b7660c8f0afe7b1d85ac10697bb91e9275140ce108f8607",
+  "negative_collision/outcome.json": "f5a593cee606a0bc957331be0e63637c741e7bc99097ef8e61f42702bf968de7",
+  "negative_collision/post-state.json": "ad204e5273f1306882557c5cc0a615c32edd314940188093939c6f100ec2b383",
+  "negative_collision/pre-contents.json": "d03cc6920555c69ec43e20a390dffd57f918ee43f5fc21aa47fd5838cce71c87",
+  "negative_collision/process-exit.json": "343626fbd91c99e8c24507b79f4726d741d69e2fe1454bb8e212363bc086abba",
+  "negative_collision/process-start.json": "22e5e20b8f24a8a3d7d3a8564364eed06c26f1add7dbac6fdf682e7c33d5501a",
+  "negative_collision/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "negative_collision/stdout.jsonl": "5dc48e266a96f474f699e50004d5c76439b32ad9b340b8b1ac3e34004e03bb79",
+  "plan.json": "cb632ddcfd96c7f159df37102ecb1930247ee1ae7c8434a70f505d6a5ab63f7a",
+  "public-tariff.json": "23b56cc92135959f5e95be78cc477baa8b43f27480f335370e71f19274d525e0",
+  "supervisor/runner-started.json": "78935d4ed47a8970b19a9b70bc993e4c758834abb2103b0fa9aeb995b6cfeae6",
+  "supervisor/runner.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "supervisor/runner.stdout": "d8918994458ead666558f9d7a57d0b2452bb5279d712e1b5999f41dde032735f",
+  "supervisor/supervisor-start.json": "8e735c4de15596ea1fd68c6a82b7353300432de5902f513df501eda19af25eca",
+  "supervisor/supervisor.json": "9d5082cc079837e9d24513bfa0c20ddea09c60993ef5397127667222001c7409"
+}

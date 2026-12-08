@@ -1,0 +1,28 @@
+{
+  "status": "STOPPED",
+  "native": "UNVERIFIED",
+  "expected": "PASS",
+  "stop": "total usage/modelUsage mismatch or missing output",
+  "receipt": {
+    "init_model": "deepseek-v4-pro",
+    "assistant_model_counts": {
+      "deepseek-v4-pro": 50
+    },
+    "usage_model": "deepseek-v4-pro",
+    "terminal_result_seen": true,
+    "cli_reported_usd": 0.679583,
+    "terminal_tokens": {
+      "inputTokens": 27332,
+      "cacheReadInputTokens": 384896,
+      "cacheCreationInputTokens": 0,
+      "outputTokens": 14019
+    },
+    "charges_based_on_received_tokens": {
+      "tariff_peak_nano_usd": 108528904,
+      "all_miss_peak_nano_usd": 599656200
+    },
+    "provider_invoice": "not_observed"
+  },
+  "session_id": "9446f2de-2b2b-43c1-8472-3cbc7e2f0e06",
+  "probe_process_confirmed": true
+}
