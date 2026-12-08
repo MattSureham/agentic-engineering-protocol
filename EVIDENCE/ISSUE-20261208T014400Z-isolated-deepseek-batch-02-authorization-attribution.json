@@ -1,0 +1,26 @@
+{
+  "schema": "aep-change-attribution/v1",
+  "issue": "ISSUES/ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization.md",
+  "source": "3187d08b54f8343c4c0782a5c2b7386742156658",
+  "decision_id": "DECISION-20261208T014400Z-isolated-deepseek-batch-02",
+  "decision_anchor": "3187d08b54f8343c4c0782a5c2b7386742156658",
+  "reviewer": "agent:Codex-cedar-batch02-attribution",
+  "contributors": [
+    "agent:Codex-deepseek-batch-01"
+  ],
+  "recorded_utc": "2026-12-08T01:46:57Z",
+  "basis": "APPROVED for the one resource-issue creation effect below. I am a separate agent instance appointed for this review. My first participation in batch 02 is this attribution assessment. I compared the originating owner message with the entire added issue, its native decision and effective condition. I checked the issue object at all 242 reachable commits against every parent, including both sides of merges. The issue first appears at the single-parent source and has no earlier version. The commit trailer, resource-issue activity and discovery issue's traceable handover and activity identify agent:Codex-deepseek-batch-01 as the recorder. Of the three paths changed at the source, the input evidence and the discovery owning issue are already within discovery's accepted allowed_paths. This assessment covers exactly the resource issue's own effect. The owner requires registration to be completed before execution. The preparation review and milestone acceptance have distinct subjects.",
+  "effects": [
+    {
+      "parent": "18ac27152fbc12d9ea3e01fba3a1cdcb72949ec6",
+      "commit": "3187d08b54f8343c4c0782a5c2b7386742156658",
+      "path": "ISSUES/ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization.md",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "49a590d21750efbece55acf8a4abc6de694936fe",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "change": "A",
+      "basis": "human:MattSureham explicitly approved this isolated batch and required the grant and its independent attribution to be registered before execution. The verbatim grant, the 01:44:00Z HUMAN/EFFECTIVE decision, its empty substantive scope and satisfied permission field agree. I compared the APPROVED / 0 target 691d020cea24722bad78595b1b77ef3d67380619 with the published parent and then the source. For run_batch.py, capture.py and profile.json every Git blob and SHA-256 matches the owner's named preparation and authorization-inputs.json. I verified the fixed evaluator and fixture tree at 05d6671b92ab004d87c32d9dc0d1b0ef61daf2e1. All ten ordered case, start and expected-outcome triples and the limits match the freeze. The issue records collision first, nine required passes, final OBSERVE, per-case private configuration, project/local discovery, strict empty MCP, 600/6000 seconds, zero retries and zero tested Codex sessions. It preserves the first-terminal-stop rule and distinguishes CLI USD 0.75, receipt-based USD 1/5 with a full USD 1 reserve, and verifiable supplier charges. The owner expressly authorizes resulting evidence, offline review and publication in either outcome. This creation records those conditions before the first test. It leaves execution, receipts and the milestone gates to their designated records."
+    }
+  ]
+}
