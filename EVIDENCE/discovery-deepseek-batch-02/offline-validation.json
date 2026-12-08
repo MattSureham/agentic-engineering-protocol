@@ -1,0 +1,86 @@
+{
+  "checked_utc": "2026-12-08T01:59:36+00:00",
+  "coordinator": "agent:Codex-deepseek-batch-01",
+  "outcome_commit": "92fbec3996f0d4c0b2cf875e575409e1149da581",
+  "checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_discovery.py -v",
+      "count": 110,
+      "seconds": 0.42,
+      "result": "OK",
+      "execution_target": "92fbec3996f0d4c0b2cf875e575409e1149da581"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v",
+      "count": 246,
+      "seconds": 115.927,
+      "result": "OK",
+      "execution_target": "92fbec3996f0d4c0b2cf875e575409e1149da581"
+    },
+    {
+      "command": "python3 -B scripts/validate_protocol.py",
+      "result": "PASS structural protocol validation (package_files=10 handoffs=2)",
+      "execution_target": "92fbec3996f0d4c0b2cf875e575409e1149da581"
+    },
+    {
+      "command": "python3 -B EVIDENCE/discovery-deepseek-batch-02/replay.py",
+      "result": "negative_collision v18 UNVERIFIED ledger STOPPED case stop total usage/modelUsage mismatch or missing output\nVerified 1 Claude processes and 9 NOT_RUN; all raw hashes matched.",
+      "execution_target": "92fbec3996f0d4c0b2cf875e575409e1149da581"
+    },
+    {
+      "command": "python3 -B EVIDENCE/discovery-deepseek-batch-01/replay.py",
+      "result": "v18 UNVERIFIED; 15 unchanged files; 3 system events; 1 Claude, 0 Codex, 9 NOT_RUN.\nOnly frozen host mismatch: memoryd failed. No terminal usage, CLI cost or invoice.",
+      "execution_target": "92fbec3996f0d4c0b2cf875e575409e1149da581"
+    }
+  ],
+  "git_diff_check": {
+    "from": "18ac27152fbc12d9ea3e01fba3a1cdcb72949ec6",
+    "to": "92fbec3996f0d4c0b2cf875e575409e1149da581",
+    "result": "PASS"
+  },
+  "immutable_input_comparison": {
+    "from": "18ac27152fbc12d9ea3e01fba3a1cdcb72949ec6",
+    "to": "19414f79a39ec798983401513d45b68b249438b6",
+    "unchanged": [
+      "EVIDENCE/discovery-deepseek-batch-01/",
+      "run_batch.py",
+      "capture.py",
+      "profile.json"
+    ]
+  },
+  "exact_public_capture_files": 20,
+  "attribution": {
+    "proof_commit": "2ec0fcb4f066faf6d00cd0914ac668899e4029fb",
+    "effects": 2,
+    "pending": 0
+  },
+  "complete_native_state": {
+    "checked_head": "19414f79a39ec798983401513d45b68b249438b6",
+    "same_as": "18ac27152fbc12d9ea3e01fba3a1cdcb72949ec6",
+    "state": "IN_PROGRESS",
+    "attempt": 18,
+    "last_event": 59,
+    "covered_effect_counts": [
+      3,
+      2,
+      2
+    ]
+  },
+  "native_registry_controls": {
+    "utc": "2026-12-08T01:59:30.680416+00:00",
+    "head": "19414f79a39ec798983401513d45b68b249438b6",
+    "method": "Alter only the in-memory registry, leaving the real Git evidence and native machine state intact.",
+    "cases": [
+      {
+        "control": "remove_batch02_entry",
+        "result": "REFUSED",
+        "actual_error": "ERROR AEP-PIPE-SCOPE .git: target changes paths outside milestone scope: ISSUES/ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization.md"
+      },
+      {
+        "control": "end_entry_before_closure",
+        "result": "REFUSED",
+        "actual_error": "ERROR AEP-PIPE-SCOPE EVIDENCE/ISSUE-20261208T014400Z-isolated-deepseek-batch-02-authorization-attribution.json: attribution does not cover exactly the Git parent-relative changes"
+      }
+    ]
+  }
+}

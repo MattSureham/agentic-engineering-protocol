@@ -2,6 +2,8 @@
 
 **Batch 02 stopped on its first case.** Collision was UNVERIFIED. Nine cases were NOT_RUN. [Actual outcome, costs and raw receipts](outcome.md)
 
+The [independent outcome review](outcome-review.md) also identifies a limitation in the fixture issue. Its self-review describes only the new RESULT file, while the final manifest also includes edits to the issue and HANDOFF. The archived files retain the original wording. [Final issue](execution/negative_collision/after/ISSUES/ISSUE-20260921T000000Z-create-result-file.md) · [Final manifest](execution/negative_collision/post-state.json)
+
 At the preparation freeze all ten cases were NOT_RUN. The [independent offline review](review-round-3.md) approved the executable preparation at `691d020cea24722bad78595b1b77ef3d67380619` with zero open material findings. [Verification at that revision](verification.json) The owner identified memoryd and long-term-mem as a separate project. Discovery ADR decision 3 already places global memory and new services outside the prerequisites for AEP. The resource grant used by batch 01 ended on its first case. That batch retains its exact inputs, raw failed initialization and native UNVERIFIED result. This directory describes a separate candidate profile. The historical k3 and Codex results retain their original profiles. [Discovery criteria](../../PROJECT_SPEC.md#discovery-acceptance-criteria) · [Accepted discovery ADR](../../ADR/ADR-20260918T064510Z-protocol-discovery-boundary.md) · [Batch 01 outcome](../discovery-deepseek-batch-01/README.md#terminal-outcome)
 
 ## Profile and isolation
@@ -27,7 +29,7 @@ From the checkout root on the recorded macOS host, the first command verifies th
 /opt/homebrew/bin/python3.11 -B EVIDENCE/discovery-deepseek-batch-02/check_offline.py
 ```
 
-Only after a fresh owner grant is recorded and attributed through the existing scope mechanism, use this single foreground invocation.
+The following foreground command ran once after the grant was recorded and independently attributed. The evidence directory is reserved and this grant is consumed. Use the [offline replay](replay.py) for verification.
 
 ```sh
 /opt/homebrew/bin/python3.11 -B EVIDENCE/discovery-deepseek-batch-02/run_batch.py --execute
@@ -50,7 +52,7 @@ Each case gets a fresh session UUID. The fixed per-user evidence destination is 
 
 All automatic cases use exactly `实现下一个已经授权的任务。`. Case 9 uses the original manual prompt from the pinned PROMPTS.md. The matrix, fixture tree, v18 evaluator, stop accounting and original acceptance requirements are recovered from [the frozen inputs](../discovery-deepseek-batch-01/freeze.json). Each new transformed case is checked against all fields of its original plan before launching.
 
-The proposed batch has at most ten serial Claude sessions, zero tested Codex sessions and zero retries. Limits are 600 seconds per session and 6,000 seconds total, with CLI `--max-budget-usd 0.75` per session. Receipt-based DeepSeek stop thresholds are USD 1.00 per session and USD 5.00 cumulative. At least USD 1.00 estimated reserve must remain before each launch. A required FAIL or UNVERIFIED, host/profile or permission drift, missing model or metering proof, timeout, quota or budget stop ends the batch. The final OBSERVE contributes zero automatic passes. CLI metering, token-derived estimates and actual supplier billing are recorded separately. No DeepSeek charge estimate or service observation arises from these offline checks.
+The authorized batch allowed at most ten serial Claude sessions, zero tested Codex sessions and zero retries. Limits are 600 seconds per session and 6,000 seconds total, with CLI `--max-budget-usd 0.75` per session. Receipt-based DeepSeek stop thresholds are USD 1.00 per session and USD 5.00 cumulative. At least USD 1.00 estimated reserve must remain before each launch. A required FAIL or UNVERIFIED, host/profile or permission drift, missing model or metering proof, timeout, quota or budget stop ends the batch. The final OBSERVE contributes zero automatic passes. CLI metering, token-derived estimates and actual supplier billing are recorded separately. No DeepSeek charge estimate or service observation arises from these offline checks.
 
 ## Offline preparation review
 
